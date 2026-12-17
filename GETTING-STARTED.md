@@ -1,4 +1,4 @@
-# EnCarve: First-Run Guide
+# EnCarve First-Run Guide
 
 This walkthrough takes a fresh Windows x64 checkout to a working EnCarve terminal with the dedicated WinPython environment. It uses the **Minimal** builds of EnCarve-Base and EnCarve-Python.
 
