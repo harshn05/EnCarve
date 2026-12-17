@@ -16,11 +16,11 @@ defaults:
 
 sections:
   - title: "Part I | EnCarve Overview"
-    pages:
-      - tools/docs/EnCarve-Technical-Overview.md
-      - GETTING-STARTED.md
-      - tools/docs/FIRST-RUN-VERIFICATION.md
-      - COMMAND-REFERENCE.md
+    children:
+      - source: tools/docs/EnCarve-Technical-Overview.md
+      - source: GETTING-STARTED.md
+      - source: tools/docs/FIRST-RUN-VERIFICATION.md
+      - source: COMMAND-REFERENCE.md
       - title: "Project Background and Evolution"
         source: README.md
 
