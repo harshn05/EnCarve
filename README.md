@@ -6,7 +6,7 @@ A Linux-inspired, modular Windows development environment for scientific computi
 
 EnCarve brings together development tools, compilers, scientific libraries, programming environments, terminals, and command-line utilities into one portable and integrated environment.
 
-EnCarve is a **source-first project**. This repository contains the builders, runtime configuration, launcher source, and optional packaging tools used to assemble the environment locally. Builders obtain required third-party components from their upstream sources and construct runtime modules on the user's machine. **EnCarve does not publish prebuilt runtime binaries or ISO images for download.**
+EnCarve is a **source-first project**. This repository contains the builders, runtime configuration, launcher source, and optional packaging tools used to assemble the environment locally. Builders obtain required third-party components from their upstream sources and construct runtime modules on the user's machine. **EnCarve does not publish prebuilt runtime module bundles or ISO images for download. Small project launcher and helper executables may be included where required.**
 
 The runtime is organized into independently maintained modules. Each module can be built, validated, updated, and deployed separately, without maintaining one large monolithic installation.
 
