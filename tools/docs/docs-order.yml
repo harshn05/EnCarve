@@ -18,7 +18,8 @@ sections:
   - title: "Part I | EnCarve Overview"
     children:
       - source: tools/docs/EnCarve-Technical-Overview.md
-      - source: GETTING-STARTED.md
+      - title: "EnCarve First-Run Guide"
+        source: GETTING-STARTED.md
       - source: tools/docs/FIRST-RUN-VERIFICATION.md
       - source: COMMAND-REFERENCE.md
       - title: "Project Background and Evolution"
@@ -35,34 +36,42 @@ sections:
       - Builders/EnCarve-DotNet/README.md
 
   - title: "Part III | EnCarve Runtime Modules"
-    pages:
-      - EnCarve-Base/README.md
-      - EnCarve-Base/Evolution.md
-      - EnCarve-MSYS2/README.md
-      - EnCarve-MSYS2/Evolution.md
-      - EnCarve-MSYS2/ITK_MSYS2_HDF5_Patches_README.md
-      - EnCarve-MSYS2/ITK_MSYS2_HDF5_Patches_COMPATIBILITY.md
-      - EnCarve-Python/README.md
-      - EnCarve-Python/Evolution.md
-      - EnCarve-ToolChains/README.md
-      - EnCarve-ToolChains/Evolution.md
-      - EnCarve-DotNet/README.md
-      - EnCarve-DotNet/Evolution.md
+    children:
+      - source: EnCarve-Base/README.md
+      - title: "EnCarve-Base Evolution"
+        source: EnCarve-Base/Evolution.md
+      - source: EnCarve-MSYS2/README.md
+      - title: "EnCarve-MSYS2 Evolution"
+        source: EnCarve-MSYS2/Evolution.md
+      - title: "ITK 5.4.x and HDF5 Compatibility Fix"
+        source: EnCarve-MSYS2/ITK_MSYS2_HDF5_Patches_README.md
+      - title: "ITK/HDF5 Patch Compatibility Note"
+        source: EnCarve-MSYS2/ITK_MSYS2_HDF5_Patches_COMPATIBILITY.md
+      - source: EnCarve-Python/README.md
+      - title: "EnCarve-Python Evolution"
+        source: EnCarve-Python/Evolution.md
+      - source: EnCarve-ToolChains/README.md
+      - title: "EnCarve-ToolChains Evolution"
+        source: EnCarve-ToolChains/Evolution.md
+      - source: EnCarve-DotNet/README.md
+      - title: "EnCarve-DotNet Evolution"
+        source: EnCarve-DotNet/Evolution.md
 
   - title: "Part IV | EnCarve-Base Components"
-    pages:
-      - EnCarve-Base/_GNU_Utils/README.md
-      - EnCarve-Base/_GNU_Utils/_BUSYBOX_64U/README.md
-      - EnCarve-Base/_GNU_Utils/_MSYS2/README.md
-      - EnCarve-Base/_OhMyPosh/README.md
-      - EnCarve-Base/_OhMyPosh/_fonts/README.md
-      - EnCarve-Base/_OhMyPosh/_themes/README.md
-      - EnCarve-Base/_Toolchains/README.md
-      - EnCarve-Base/_Tools/README.md
-      - EnCarve-Base/_Tools/vscode/frozen-extensions/README.md
-      - EnCarve-Base/alacritty/README.md
-      - EnCarve-Base/conemu/README.md
-      - EnCarve-Base/terminal/README.md
+    children:
+      - source: EnCarve-Base/_GNU_Utils/README.md
+      - source: EnCarve-Base/_GNU_Utils/_BUSYBOX_64U/README.md
+      - source: EnCarve-Base/_GNU_Utils/_MSYS2/README.md
+      - source: EnCarve-Base/_OhMyPosh/README.md
+      - source: EnCarve-Base/_OhMyPosh/_fonts/README.md
+      - source: EnCarve-Base/_OhMyPosh/_themes/README.md
+      - title: "Toolchain Helpers"
+        source: EnCarve-Base/_Toolchains/README.md
+      - source: EnCarve-Base/_Tools/README.md
+      - source: EnCarve-Base/_Tools/vscode/frozen-extensions/README.md
+      - source: EnCarve-Base/alacritty/README.md
+      - source: EnCarve-Base/conemu/README.md
+      - source: EnCarve-Base/terminal/README.md
 
   - title: "Part V | Local Packaging and Third-Party Notices"
     pages:
@@ -70,6 +79,7 @@ sections:
       - ThirdPartyNotices/README.md
 
   - title: "Part VI | Documentation and Developer Tooling"
-    pages:
-      - tools/docs/README.md
-      - EnCarveLauncherBuilder/README.md
+    children:
+      - title: "Documentation Site and PDF Pipeline"
+        source: tools/docs/README.md
+      - source: EnCarveLauncherBuilder/README.md
