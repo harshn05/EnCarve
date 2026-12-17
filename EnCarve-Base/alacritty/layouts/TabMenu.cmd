@@ -3,7 +3,7 @@ rem EnCarve new-tab menu: pick an environment for this tab.
 rem Runs in the same pane, so the environment stays loaded after init.
 chcp 65001 >nul
 
-set "WD_NAMES=MSYS2 Python MinGW MSVC ClangMinGW ClangMSVC Python+MSYS2 Python+MinGW Python+MSVC Python+ClangMinGW Python+ClangMSVC"
+set "ENCARVE_TAB_NAMES=MSYS2 Python MinGW MSVC ClangMinGW ClangMSVC Python+MSYS2 Python+MinGW Python+MSVC Python+ClangMinGW Python+ClangMSVC"
 
 echo.
 echo   Open which environment in this tab?
@@ -23,21 +23,21 @@ echo.
 echo     D  Default EnCarve shell
 echo.
 choice /c 1234567890AD /n /m "  Press a key: "
-set "WD_PICK=%errorlevel%"
+set "ENCARVE_TAB_PICK=%errorlevel%"
 
-set "WD_ENV="
-if %WD_PICK% lss 12 for /f "tokens=%WD_PICK%" %%e in ("%WD_NAMES%") do set "WD_ENV=%%e"
+set "ENCARVE_TAB_ENV="
+if %ENCARVE_TAB_PICK% lss 12 for /f "tokens=%ENCARVE_TAB_PICK%" %%e in ("%ENCARVE_TAB_NAMES%") do set "ENCARVE_TAB_ENV=%%e"
 
-set "WD_TAB=EnCarve"
-if defined WD_ENV set "WD_TAB=%WD_ENV%"
+set "ENCARVE_TAB_TITLE=EnCarve"
+if defined ENCARVE_TAB_ENV set "ENCARVE_TAB_TITLE=%ENCARVE_TAB_ENV%"
 
 where zellij >nul 2>&1 || set "PATH=%PATH%;%ALACRITTY%"
-zellij action rename-tab "%WD_TAB%" >nul 2>&1
+zellij action rename-tab "%ENCARVE_TAB_TITLE%" >nul 2>&1
 
-if defined WD_ENV (
-    call "%ENCARVE%\EnCarve.cmd" TerminalInit %WD_ENV%
+if defined ENCARVE_TAB_ENV (
+    call "%ENCARVE%\EnCarve.cmd" TerminalInit %ENCARVE_TAB_ENV%
 ) else (
     call "%ENCARVE%\EnCarve.cmd" TerminalInit
 )
 
-set "WD_NAMES=" & set "WD_PICK=" & set "WD_ENV=" & set "WD_TAB="
+set "ENCARVE_TAB_NAMES=" & set "ENCARVE_TAB_PICK=" & set "ENCARVE_TAB_ENV=" & set "ENCARVE_TAB_TITLE="
