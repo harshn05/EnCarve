@@ -1,4 +1,37 @@
+/* EnCarve website identity and layout. */
+:root,
+[data-md-color-scheme="default"],
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #111b35;
+  --md-primary-fg-color--dark: #0b1328;
+  --md-primary-fg-color--light: #26385c;
+  --md-accent-fg-color: #18bfd2;
+}
+
+/* Keep the square EnCarve mark crisp in the Material header. */
+.md-header__button.md-logo img {
+  width: 1.65rem;
+  height: 1.65rem;
+  object-fit: contain;
+}
+
+.md-header__title {
+  font-weight: 650;
+  letter-spacing: 0.015em;
+}
+
 /* Justify ordinary top-level body paragraphs only. */
 .md-typeset > p {
   text-align: justify;
+}
+
+.md-typeset a:hover {
+  color: #079caf;
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-content__inner {
+    max-width: 58rem;
+    margin-inline: auto;
+  }
 }

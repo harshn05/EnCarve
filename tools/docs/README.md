@@ -16,6 +16,14 @@ Every build deletes and recreates the generated root `docs/` directory.
 Locally referenced images and other assets are copied when their paths resolve
 inside the repository. Remote URLs are left unchanged.
 
+The same staging command also installs the website branding assets and
+stylesheet into the generated `docs/` tree. Their persistent sources live under
+`tools/docs/assets/` and `tools/docs/site.css`; they are never stored manually
+inside the disposable `docs/` directory. The EnCarve header mark uses an
+optimized PNG, while the browser favicon uses a multi-resolution ICO. MkDocs
+resolves both paths relative to `docs_dir`, so the same configuration works
+with the local preview server and the GitHub Pages project-site base path.
+
 ## Navigation ordering
 
 `tools/docs/docs-order.yml` optionally controls the order shown in MkDocs and

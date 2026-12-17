@@ -13,6 +13,8 @@ extra_css:
 
 theme:
   name: material
+  logo: assets/EnCarve-icon.png
+  favicon: assets/favicon.ico
   features:
     - navigation.instant
     - navigation.tracking
@@ -24,15 +26,15 @@ theme:
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: indigo
-      accent: indigo
+      primary: blue grey
+      accent: cyan
       toggle:
         icon: material/weather-night
         name: Switch to dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: indigo
-      accent: indigo
+      primary: blue grey
+      accent: cyan
       toggle:
         icon: material/weather-sunny
         name: Switch to light mode

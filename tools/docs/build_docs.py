@@ -425,17 +425,44 @@ def stage_documentation(root: Path = REPOSITORY_ROOT, markdown_files: list[Path]
     return len(files), assets
 
 
+def stage_website_assets(root: Path = REPOSITORY_ROOT):
+    """Copy persistent website branding and CSS into the disposable docs tree.
+
+    MkDocs resolves theme.logo and theme.favicon relative to docs_dir. Keep
+    their source files under tools/docs/assets so they survive docs/ cleanup.
+    """
+    source_assets = root / "tools" / "docs" / "assets"
+    docs = root / "docs"
+    required = {
+        source_assets / "EnCarve-icon.png": docs / "assets" / "EnCarve-icon.png",
+        source_assets / "favicon.ico": docs / "assets" / "favicon.ico",
+        root / "tools" / "docs" / "site.css": docs / "stylesheets" / "site.css",
+    }
+    missing = [source for source in required if not source.is_file()]
+    if missing:
+        formatted = ", ".join(str(path.relative_to(root)) for path in missing)
+        raise FileNotFoundError(
+            "Required website asset source file(s) are missing: " + formatted
+        )
+    for source, destination in required.items():
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, destination)
+    return len(required)
+
+
 def main():
     try:
         # One pruned traversal; reuse its inventory for navigation and staging.
         markdown_files = discover_markdown_files()
         config = prepare_navigation(markdown_files=markdown_files)
         count, assets = stage_documentation(markdown_files=markdown_files)
+        website_assets = stage_website_assets()
     except (ValueError, OSError) as exc:
         print(f"ERROR: {exc}")
         return 1
     print(f"Discovered and staged {count} Markdown files with source breadcrumbs and document titles.")
     print(f"Copied {assets} locally referenced assets.")
+    print(f"Staged {website_assets} website branding and stylesheet assets.")
     if config:
         print(f"Prepared explicit MkDocs navigation: {config.name}")
     else:

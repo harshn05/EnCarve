@@ -45,12 +45,10 @@ jobs:
       - name: Install Chromium for PDF export
         run: python -m playwright install --with-deps --only-shell chromium
 
-      - name: Discover, stage and configure repository Markdown
+      - name: Stage documentation, branding and website assets
         run: |
           python tools/docs/build_docs.py
           python tools/docs/prepare_pdf_content.py --docs-root docs
-          mkdir -p docs/stylesheets
-          cp tools/docs/site.css docs/stylesheets/site.css
 
       - name: Generate PDF build timestamp stylesheet
         run: python tools/docs/generate_pdf_timestamp.py

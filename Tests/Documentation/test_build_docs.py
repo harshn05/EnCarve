@@ -71,11 +71,48 @@ class DocumentationDiscoveryTests(unittest.TestCase):
             with patch.object(build_docs, "discover_markdown_files", return_value=inventory) as discover, \
                  patch.object(build_docs, "prepare_navigation", return_value=None) as nav, \
                  patch.object(build_docs, "stage_documentation", return_value=(1, 0)) as stage, \
+                 patch.object(build_docs, "stage_website_assets", return_value=3) as website_assets, \
                  patch.object(build_docs, "REPOSITORY_ROOT", root):
                 self.assertEqual(build_docs.main(), 0)
                 discover.assert_called_once_with()
                 nav.assert_called_once_with(markdown_files=inventory)
                 stage.assert_called_once_with(markdown_files=inventory)
+                website_assets.assert_called_once_with()
+
+
+class WebsiteAssetStagingTests(unittest.TestCase):
+    def test_mkdocs_theme_points_to_staged_logo_and_favicon(self):
+        config = (build_docs.REPOSITORY_ROOT / "mkdocs.yml").read_text(encoding="utf-8")
+        self.assertIn("logo: assets/EnCarve-icon.png", config)
+        self.assertIn("favicon: assets/favicon.ico", config)
+
+    def test_stages_logo_favicon_and_css_into_generated_docs_tree(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source_assets = root / "tools" / "docs" / "assets"
+            source_assets.mkdir(parents=True)
+            (source_assets / "EnCarve-icon.png").write_bytes(b"logo-png")
+            (source_assets / "favicon.ico").write_bytes(b"favicon-ico")
+            css = root / "tools" / "docs" / "site.css"
+            css.write_text("body { color: black; }", encoding="utf-8")
+
+            copied = build_docs.stage_website_assets(root)
+
+            self.assertEqual(copied, 3)
+            self.assertEqual((root / "docs" / "assets" / "EnCarve-icon.png").read_bytes(), b"logo-png")
+            self.assertEqual((root / "docs" / "assets" / "favicon.ico").read_bytes(), b"favicon-ico")
+            self.assertEqual((root / "docs" / "stylesheets" / "site.css").read_text(encoding="utf-8"), "body { color: black; }")
+
+    def test_missing_required_branding_asset_fails_clearly(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source_assets = root / "tools" / "docs" / "assets"
+            source_assets.mkdir(parents=True)
+            (source_assets / "EnCarve-icon.png").write_bytes(b"logo-png")
+            (root / "tools" / "docs" / "site.css").write_text("body {}", encoding="utf-8")
+
+            with self.assertRaisesRegex(FileNotFoundError, "favicon.ico"):
+                build_docs.stage_website_assets(root)
 
 
 class BreadcrumbTests(unittest.TestCase):
