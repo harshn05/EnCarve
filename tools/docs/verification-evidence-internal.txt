@@ -1,0 +1,108 @@
+EnCarve Internal Verification Evidence
+====================================
+
+Repository: https://github.com/harshn05/EnCarve
+
+Purpose
+-------
+Repository-side supporting evidence for the reader-facing summary in
+tools/docs/FIRST-RUN-VERIFICATION.md. This file is intentionally plain text
+and is not part of the published documentation navigation.
+
+Verification provenance
+-----------------------
+Documentation/PDF source commit:
+8536a04d17b11cef300023c0e00874737d56597a
+
+Earlier Minimal evidence baseline:
+ea781a792821522781f035e82e788bbf319fda10
+
+Full-mode build run source commit:
+e816c89b45c5c5dd135ec3ba5a2e5ab3e71513f4
+
+Reference system: Windows 11, 32 GB RAM. CPU model and Windows build number
+were not recorded.
+
+MINIMAL STARTER RUN
+-------------------
+Configuration: EnCarve-Base (Minimal) + EnCarve-Python (Minimal)
+
+Module          Build ID                  Build       Validation
+EnCarve-Base     20261216-171952-865377    Completed   Passed
+EnCarve-Python   20261216-172042-830413    Completed   Passed
+
+Python manifest details:
+- WinPython 2026-04
+- Python 3.14.10
+- Optional pip package inventory empty
+
+The Base manifest did not expose a build_mode field; Minimal mode was
+confirmed by the operator's selected build command. Both modules were
+deployed together and passed the operator-reported local smoke test.
+
+Approximate deployed footprint:
+- EnCarve-Base: 330 MB
+- EnCarve-Python: 75 MB
+- Combined: 405 MB
+
+These are observed deployed-directory sizes, not download or staging sizes.
+
+FULL-MODE BUILDS
+----------------
+Verification date: 16 December 2026
+Build profile: Full
+
+Module            Build ID                  Time     Staging size
+EnCarve-Base       20261216-184406-709864    15 min   5.3 GB
+EnCarve-MSYS2      20261216-192637-988060    29 min   7.3 GB
+EnCarve-Python     20261216-200048-235406    25 min   4.5 GB
+EnCarve-ToolChains 20261216-202520-179369    25 min   6.2 GB
+EnCarve-DotNet     20261216-205023-798695     9 min   3.6 GB
+
+All five Build-Status.json records reported:
+- status: completed
+- validation.status: passed
+- error: null
+
+Totals:
+- 5 builds completed
+- 5 builder validations passed
+- Approximate sum of build durations: 103 minutes
+- Approximate total staging size: 26.9 GB
+
+Times are approximate operator-reported wall-clock durations rounded to
+whole minutes. The sum is not necessarily the total elapsed session time if
+builds overlapped. Staging sizes are not deployed footprint, download size,
+or cache size.
+
+The Base Full-mode selection, duration and size were confirmed by the
+operator. Its supplied manifest did not expose a build_mode field.
+
+Additional manifest and validation details:
+- EnCarve-MSYS2: Full mode; 438 package entries in manifest inventory.
+- EnCarve-Python: Full mode; WinPython 2026-04, Python 3.14.10; 7 installed
+  package entries in manifest inventory.
+- EnCarve-ToolChains: GCC/G++ 16.2.0, MSVC toolset 14.52.37025,
+  Windows SDK 10.0.28000.0, Clang/clang-cl 23.1.7.
+- EnCarve-DotNet: .NET SDK 11.0.101; SDK layout, NuGet inventory and
+  overall validation passed.
+
+Inventory counts are builder-reported and are not directly comparable
+between module types.
+
+INTEGRATION CHECK
+-----------------
+Project: EvoSim computational microstructure simulation software.
+Environment: EnCarve MSYS2 + Python.
+Result: Operator successfully compiled EvoSim using this combined environment.
+
+This is an operator-reported local integration result, not an independently
+reproduced CI test and not proof that every project configuration was tested.
+
+Evidence interpretation
+-----------------------
+- Build completion and builder validation are separate outcomes.
+- Builder validation does not prove every application-level workflow.
+- Full-mode results do not replace the separate Minimal starter-path evidence.
+- Build durations and sizes are approximate observations, not guarantees.
+- Positive evidence should retain its build ID and source commit.

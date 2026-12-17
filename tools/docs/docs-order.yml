@@ -1,0 +1,74 @@
+# EnCarve Reference Manual navigation.
+# The six reader-oriented groups are the formal Parts of the book:
+#   Part I   -> Overview
+#   Part II  -> Builders
+#   Part III -> Runtime modules
+#   Part IV  -> Base components
+#   Part V   -> Local packaging and third-party notices
+#   Part VI  -> Documentation and developer tooling.
+#
+# Manual mode requires every discovered Markdown file to be listed exactly once.
+# Paths are repository-relative Markdown paths.
+version: 1
+
+defaults:
+  ordering: manual
+
+sections:
+  - title: "Part I | EnCarve Overview"
+    pages:
+      - tools/docs/EnCarve-Technical-Overview.md
+      - GETTING-STARTED.md
+      - tools/docs/FIRST-RUN-VERIFICATION.md
+      - COMMAND-REFERENCE.md
+      - README.md
+
+  - title: "Part II | EnCarve Builders"
+    pages:
+      # Keep the overview and implementation chapters adjacent.
+      - Builders/EnCarve-Base/README.md
+      - Builders/EnCarve-Base/Build/README.md
+      - Builders/EnCarve-MSYS2/README.md
+      - Builders/EnCarve-Python/README.md
+      - Builders/EnCarve-ToolChains/README.md
+      - Builders/EnCarve-DotNet/README.md
+
+  - title: "Part III | EnCarve Runtime Modules"
+    pages:
+      - EnCarve-Base/README.md
+      - EnCarve-Base/Evolution.md
+      - EnCarve-MSYS2/README.md
+      - EnCarve-MSYS2/Evolution.md
+      - EnCarve-MSYS2/ITK_MSYS2_HDF5_Patches_README.md
+      - EnCarve-MSYS2/ITK_MSYS2_HDF5_Patches_COMPATIBILITY.md
+      - EnCarve-Python/README.md
+      - EnCarve-Python/Evolution.md
+      - EnCarve-ToolChains/README.md
+      - EnCarve-ToolChains/Evolution.md
+      - EnCarve-DotNet/README.md
+      - EnCarve-DotNet/Evolution.md
+
+  - title: "Part IV | EnCarve-Base Components"
+    pages:
+      - EnCarve-Base/_GNU_Utils/README.md
+      - EnCarve-Base/_GNU_Utils/_BUSYBOX_64U/README.md
+      - EnCarve-Base/_GNU_Utils/_MSYS2/README.md
+      - EnCarve-Base/_OhMyPosh/README.md
+      - EnCarve-Base/_OhMyPosh/_fonts/README.md
+      - EnCarve-Base/_OhMyPosh/_themes/README.md
+      - EnCarve-Base/_Toolchains/README.md
+      - EnCarve-Base/_Tools/README.md
+      - EnCarve-Base/_Tools/vscode/frozen-extensions/README.md
+      - EnCarve-Base/alacritty/README.md
+      - EnCarve-Base/conemu/README.md
+      - EnCarve-Base/terminal/README.md
+
+  - title: "Part V | Local Packaging and Third-Party Notices"
+    pages:
+      - Packager/README.md
+      - ThirdPartyNotices/README.md
+
+  - title: "Part VI | Documentation and Developer Tooling"
+    pages:
+      - tools/docs/README.md
+      - EnCarveLauncherBuilder/README.md

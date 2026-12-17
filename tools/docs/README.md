@@ -1,0 +1,71 @@
+# Documentation Website
+
+The repository is the source of truth. `tools/docs/build_docs.py` recursively
+discovers `.md` files anywhere in the repository, preserving their relative
+folder structure. The root `README.md` becomes the website home page. Nested
+`README.md` files become section index pages.
+
+Discovery uses a pruned top-down directory walk. Generated and cache directories
+are removed from the walk before descent. The Markdown inventory is collected
+once and reused for navigation generation and documentation staging.
+
+The generated root `docs/` directory is disposable build output. It is excluded
+from discovery, while nested source directories named `docs` remain included.
+Every build deletes and recreates the generated root `docs/` directory.
+
+Locally referenced images and other assets are copied when their paths resolve
+inside the repository. Remote URLs are left unchanged.
+
+## Navigation ordering
+
+`tools/docs/docs-order.yml` optionally controls the order shown in MkDocs and
+the consolidated PDF. Its default is `auto`, which leaves native MkDocs
+automatic navigation unchanged. Markdown discovery and staging remain
+recursive in every mode, so the manifest does not control which files are
+included.
+
+Set `defaults.ordering` to `auto`, `manual`, or `mixed`. Manual mode requires
+every discovered Markdown document to be listed. Mixed mode places explicitly
+ordered entries first and appends unlisted pages in path order. Entries support
+`title`, `source`, `pages`, and nested `children`.
+
+When explicit navigation is requested, the build creates the temporary
+`mkdocs.generated.yml` configuration. It is generated output and must not be
+edited or committed. With auto ordering, the normal `mkdocs.yml` is used.
+
+## Local preview
+
+```cmd
+python -m pip install -r requirements-docs.txt
+python tools/docs/build_docs.py
+if exist mkdocs.generated.yml (python -m mkdocs serve --config-file mkdocs.generated.yml) else (python -m mkdocs serve)
+```
+
+## Generate a consolidated PDF locally
+
+Run `Build-PDF.cmd` from CMD at the repository root. It installs documentation
+and PDF requirements, ensures Playwright Chromium is installed, stages the
+repository Markdown, and builds the consolidated PDF.
+
+Local output: `site\pdf\EnCarve-Documentation.pdf`
+
+## Online reference manual
+
+The GitHub Actions documentation workflow generates the consolidated PDF and
+publishes it with the website:
+
+https://harshn05.github.io/EnCarve/pdf/EnCarve-Documentation.pdf
+
+The PDF is generated as part of the site build and is not committed.
+
+## Tests
+
+Run `Tests\Documentation\Run-Tests.cmd` from the repository root.
+
+## Deployment
+
+Every push to `main` triggers `.github/workflows/docs.yml`. The workflow stages
+Markdown, builds the MkDocs Material site and reference PDF, and deploys both
+to GitHub Pages.
+
+Set repository Settings → Pages → Build and deployment → Source to **GitHub Actions**.

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" role="img" aria-labelledby="title desc">
+<title id="title">EnCarve source-first modular architecture</title>
+<desc id="desc">Five independent builders obtain upstream components and produce five runtime modules in local timestamped staging. Staged modules feed path-based local deployment or optional local ISO packaging. EnCarve does not publish prebuilt runtime binaries or ISO images.</desc>
+<defs>
+  <style>
+    .heading{font:700 26px 'Segoe UI',Arial,sans-serif;fill:#18365f}
+    .sub{font:600 18px 'Segoe UI',Arial,sans-serif;fill:#18365f}
+    .body{font:15px 'Segoe UI',Arial,sans-serif;fill:#26364a}
+    .small{font:13px 'Segoe UI',Arial,sans-serif;fill:#46566b}
+    .builder{fill:#edf4fb;stroke:#4778a8;stroke-width:2}
+    .runtime{fill:#e8f6fa;stroke:#2397b5;stroke-width:2}
+    .stage{fill:#f4f6f9;stroke:#65758b;stroke-width:2}
+    .deploy{fill:#eef5ed;stroke:#638b5d;stroke-width:2}
+    .package{fill:#fff4e8;stroke:#c18443;stroke-width:2}
+    .note{fill:#f8fafc;stroke:#aab7c6;stroke-width:1.5}
+    .arrow{fill:none;stroke:#52677f;stroke-width:2.5;marker-end:url(#arrow)}
+    .branch{fill:none;stroke:#52677f;stroke-width:2.5}
+  </style>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+    <path d="M0,0 L10,5 L0,10 z" fill="#52677f"/>
+  </marker>
+</defs>
+<rect width="1200" height="850" fill="#fff"/>
+<text x="600" y="42" text-anchor="middle" class="heading">EnCarve source-first modular architecture</text>
+<text x="600" y="77" text-anchor="middle" class="small">Builders acquire upstream components and assemble runtime modules locally</text>
+
+<text x="600" y="119" text-anchor="middle" class="sub">Independent module builders</text>
+<g>
+  <rect class="builder" x="42" y="137" width="205" height="76" rx="9"/>
+  <rect class="builder" x="271" y="137" width="205" height="76" rx="9"/>
+  <rect class="builder" x="500" y="137" width="205" height="76" rx="9"/>
+  <rect class="builder" x="729" y="137" width="205" height="76" rx="9"/>
+  <rect class="builder" x="958" y="137" width="205" height="76" rx="9"/>
+  <g class="sub" text-anchor="middle">
+    <text x="144" y="168">EnCarve-Base</text><text x="144" y="191" class="small">Builder</text>
+    <text x="373" y="168">EnCarve-MSYS2</text><text x="373" y="191" class="small">Builder</text>
+    <text x="602" y="168">EnCarve-Python</text><text x="602" y="191" class="small">Builder</text>
+    <text x="831" y="168">EnCarve-ToolChains</text><text x="831" y="191" class="small">Builder</text>
+    <text x="1060" y="168">EnCarve-DotNet</text><text x="1060" y="191" class="small">Builder</text>
+  </g>
+</g>
+
+<g class="arrow">
+  <path d="M144 213 V284"/><path d="M373 213 V284"/><path d="M602 213 V284"/>
+  <path d="M831 213 V284"/><path d="M1060 213 V284"/>
+</g>
+<text x="600" y="264" text-anchor="middle" class="small">Build, configure and validate locally</text>
+
+<g>
+  <rect class="runtime" x="42" y="290" width="205" height="80" rx="9"/>
+  <rect class="runtime" x="271" y="290" width="205" height="80" rx="9"/>
+  <rect class="runtime" x="500" y="290" width="205" height="80" rx="9"/>
+  <rect class="runtime" x="729" y="290" width="205" height="80" rx="9"/>
+  <rect class="runtime" x="958" y="290" width="205" height="80" rx="9"/>
+  <g class="sub" text-anchor="middle">
+    <text x="144" y="322">EnCarve-Base</text><text x="144" y="347" class="small">Runtime module</text>
+    <text x="373" y="322">EnCarve-MSYS2</text><text x="373" y="347" class="small">Runtime module</text>
+    <text x="602" y="322">EnCarve-Python</text><text x="602" y="347" class="small">Runtime module</text>
+    <text x="831" y="322">EnCarve-ToolChains</text><text x="831" y="347" class="small">Runtime module</text>
+    <text x="1060" y="322">EnCarve-DotNet</text><text x="1060" y="347" class="small">Runtime module</text>
+  </g>
+</g>
+
+<g class="branch">
+  <path d="M144 370 V407 H600 V438"/>
+  <path d="M373 370 V407 H600"/>
+  <path d="M602 370 V438"/>
+  <path d="M831 370 V407 H600"/>
+  <path d="M1060 370 V407 H600"/>
+</g>
+<path class="arrow" d="M600 407 V438"/>
+
+<rect class="stage" x="365" y="443" width="470" height="88" rx="10"/>
+<text x="600" y="478" text-anchor="middle" class="sub">Local timestamped staging</text>
+<text x="600" y="505" text-anchor="middle" class="body">Build-Output / Staging / module payloads</text>
+
+<path class="branch" d="M600 531 V566 H300 V594"/>
+<path class="branch" d="M600 566 H900 V594"/>
+<path class="arrow" d="M300 566 V594"/>
+<path class="arrow" d="M900 566 V594"/>
+
+<rect class="deploy" x="65" y="600" width="470" height="184" rx="12"/>
+<text x="300" y="636" text-anchor="middle" class="sub">Path-based local deployment</text>
+<rect x="105" y="654" width="390" height="48" rx="7" fill="#fff" stroke="#8aa982"/>
+<text x="300" y="684" text-anchor="middle" class="body">Deploy.cmd / Deploy.PS1</text>
+<path class="arrow" d="M300 702 V720"/>
+<rect x="105" y="725" width="390" height="42" rx="7" fill="#fff" stroke="#8aa982"/>
+<text x="300" y="752" text-anchor="middle" class="body">EnCarve.exe + EnCarve-Modules.cmd</text>
+
+<rect class="package" x="665" y="600" width="470" height="184" rx="12"/>
+<text x="900" y="636" text-anchor="middle" class="sub">Optional local ISO packaging</text>
+<rect x="705" y="654" width="390" height="48" rx="7" fill="#fff" stroke="#d1a36e"/>
+<text x="900" y="684" text-anchor="middle" class="body">Packager</text>
+<path class="arrow" d="M900 702 V720"/>
+<rect x="705" y="725" width="390" height="42" rx="7" fill="#fff" stroke="#d1a36e"/>
+<text x="900" y="752" text-anchor="middle" class="body">ISO · .iso.zst · SHA-256 checksums</text>
+
+<rect class="note" x="220" y="800" width="760" height="34" rx="7"/>
+<text x="600" y="822" text-anchor="middle" class="small">Local outputs only. EnCarve does not publish prebuilt runtime binaries or ISO images.</text>
+</svg>

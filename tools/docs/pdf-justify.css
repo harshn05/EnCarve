@@ -1,0 +1,65 @@
+/* PDF: ordinary top-level body paragraphs only. */
+@media print {
+  .md-typeset > p {
+    text-align: justify;
+  }
+
+  /* Keep code identifiers intact while allowing line breaks at whitespace. */
+  .md-typeset pre,
+  .md-typeset pre code,
+  .md-typeset .highlight pre,
+  .md-typeset .highlight pre code,
+  .md-typeset code:not(pre code) {
+    word-break: keep-all;
+    overflow-wrap: normal;
+    hyphens: none;
+  }
+
+  /* Keep the Windows Terminal inventory within the printable page width. */
+  .md-typeset .encarve-terminal-inventory table {
+    display: table;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    table-layout: fixed;
+    box-sizing: border-box;
+    font-size: 0.78em;
+  }
+
+  .md-typeset .encarve-terminal-inventory th,
+  .md-typeset .encarve-terminal-inventory td {
+    box-sizing: border-box;
+    padding-left: 4pt;
+    padding-right: 4pt;
+  }
+
+  .md-typeset .encarve-terminal-inventory th:nth-child(1),
+  .md-typeset .encarve-terminal-inventory td:nth-child(1) {
+    width: 6%;
+    white-space: nowrap;
+  }
+
+  .md-typeset .encarve-terminal-inventory th:nth-child(2),
+  .md-typeset .encarve-terminal-inventory td:nth-child(2) {
+    width: 42%;
+    overflow-wrap: anywhere;
+  }
+
+  .md-typeset .encarve-terminal-inventory th:nth-child(3),
+  .md-typeset .encarve-terminal-inventory td:nth-child(3) {
+    width: 12%;
+    white-space: nowrap;
+  }
+
+  .md-typeset .encarve-terminal-inventory th:nth-child(4),
+  .md-typeset .encarve-terminal-inventory td:nth-child(4) {
+    width: 17%;
+    white-space: nowrap;
+  }
+
+  .md-typeset .encarve-terminal-inventory th:nth-child(5),
+  .md-typeset .encarve-terminal-inventory td:nth-child(5) {
+    width: 23%;
+    white-space: nowrap;
+  }
+}

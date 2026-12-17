@@ -1,0 +1,17 @@
+[discovery]
+repository = "winpython/winpython"
+api_url = "https://api.github.com/repos/winpython/winpython/releases?per_page=100"
+checksum_inventory_url = "https://raw.githubusercontent.com/winpython/winpython.github.io/master/md5_sha1.txt"
+channel = "stable"
+architecture = "64"
+
+[msys2]
+package_name = "mingw-w64-ucrt-x86_64-python"
+package_url = "https://packages.msys2.org/packages/mingw-w64-ucrt-x86_64-python"
+repository = "ucrt64"
+
+[build]
+module_name = "EnCarve-Python"
+source_directory = "EnCarve-Python"
+output_directory = "Build-Output"
+keep_downloads = true

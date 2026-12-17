@@ -1,0 +1,4 @@
+/* Justify ordinary top-level body paragraphs only. */
+.md-typeset > p {
+  text-align: justify;
+}

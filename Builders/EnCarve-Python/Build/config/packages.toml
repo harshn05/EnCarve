@@ -1,0 +1,11 @@
+# Required EnCarve-Python packages. Keep this list aligned with EnCarve-Python/README.md.
+[packages]
+required = [
+  "mayavi",
+  "art",
+  "pyvista",
+  "mkdocs-material",
+  "pyside6",
+  "pyinstaller",
+  "pytz",
+]

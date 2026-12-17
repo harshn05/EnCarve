@@ -1,0 +1,7 @@
+#include <windows.h>
+
+101 RCDATA "EnCarve.cmd"
+102 RCDATA "EnCarve-ConEmu.cmd"
+103 RCDATA "EnCarve-Alacritty.cmd"
+
+IDI_APP ICON "EnCarve.ico"

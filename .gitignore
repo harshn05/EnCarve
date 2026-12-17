@@ -1,0 +1,34 @@
+Build-Output/
+
+__pycache__/
+*.py[cod]
+
+EnCarve/
+/testit.cmd
+/Build-Output
+
+# EnCarve Packager generated files
+/Packager/.tools/
+/Packager/.encarve-manifests/
+/Packager/release/
+
+# Legacy local packaging tools
+/Packager/oscdimg.exe
+/Packager/zstd.exe
+
+/EnCarve-Base/_Tools/vscode/frozen-extensions/*
+!/EnCarve-Base/_Tools/vscode/frozen-extensions/README.md
+
+# Generated documentation website
+/docs/
+/site/
+/mkdocs.generated.yml
+
+# .cache of mkdocs pdf exporter
+/.cache/
+
+# Generated PDF build timestamp stylesheet
+/tools/docs/pdf-build.css
+
+# Builder-only shared CPython runtime, downloaded on first builder run
+/Builders/EnCarve-Base/Build/runtime/

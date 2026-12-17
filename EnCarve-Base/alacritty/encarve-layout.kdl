@@ -1,0 +1,70 @@
+// EnCarve Zellij layout
+//
+// Default startup: CMD + EnCarve
+// "+" / new tab: shows a menu (TabMenu.cmd) to pick the environment.
+// Other toolchains can be enabled below or opened on demand.
+//
+// Requirement: ENCARVE must be inherited by Zellij's environment.
+// /d disables cmd AutoRun; /k keeps the shell open.
+
+layout {
+    // Shared tab bar and status bar
+    default_tab_template {
+        pane size=1 borderless=true {
+            plugin location="zellij:tab-bar"
+        }
+        children
+        pane size=2 borderless=true {
+            plugin location="zellij:status-bar"
+        }
+    }
+
+    // Layout of every NEW tab (the "+" button, Ctrl+t then n).
+    // Instead of a fixed shell it runs a small menu; the chosen environment
+    // is loaded in this same pane and the tab is renamed to match.
+    new_tab_template {
+        pane size=1 borderless=true {
+            plugin location="zellij:tab-bar"
+        }
+        pane command="cmd.exe" {
+            args "/d" "/k" r"%ALACRITTY%\layouts\TabMenu.cmd"
+        }
+        pane size=2 borderless=true {
+            plugin location="zellij:status-bar"
+        }
+    }
+
+    // Common EnCarve shell.
+    // Consumers override args to select a specific environment.
+    pane_template name="encarve" {
+        command "cmd.exe"
+        args "/d" "/k" r"%ENCARVE%\EnCarve.cmd" "TerminalInit"
+    }
+
+    // Plain Windows CMD
+    tab name="CMD" {
+        pane command="cmd.exe" {
+            args "/d" "/k" "echo Hello from Windows cmd"
+        }
+    }
+
+    // Default EnCarve shell
+    tab name="EnCarve" focus=true {
+        encarve
+    }
+
+    // ---- Single toolchains: enable only if needed ----
+    // tab name="MSYS2"   { encarve { args "/d" "/k" r"%ENCARVE%\EnCarve.cmd" "TerminalInit" "MSYS2"; }; }
+    // tab name="MinGW"   { encarve { args "/d" "/k" r"%ENCARVE%\EnCarve.cmd" "TerminalInit" "MinGW"; }; }
+    // tab name="Python"  { encarve { args "/d" "/k" r"%ENCARVE%\EnCarve.cmd" "TerminalInit" "Python"; }; }
+    // tab name="MSVC"    { encarve { args "/d" "/k" r"%ENCARVE%\EnCarve.cmd" "TerminalInit" "MSVC"; }; }
+    // tab name="ClangMinGW" { encarve { args "/d" "/k" r"%ENCARVE%\EnCarve.cmd" "TerminalInit" "ClangMinGW"; }; }
+    // tab name="ClangMSVC" { encarve { args "/d" "/k" r"%ENCARVE%\EnCarve.cmd" "TerminalInit" "ClangMSVC"; }; }
+
+    // ---- Python + toolchains ----
+    // tab name="Python+MSYS2"   { encarve { args "/d" "/k" r"%ENCARVE%\EnCarve.cmd" "TerminalInit" "Python+MSYS2"; }; }
+    // tab name="Python+MinGW"   { encarve { args "/d" "/k" r"%ENCARVE%\EnCarve.cmd" "TerminalInit" "Python+MinGW"; }; }
+    // tab name="Python+MSVC"    { encarve { args "/d" "/k" r"%ENCARVE%\EnCarve.cmd" "TerminalInit" "Python+MSVC"; }; }
+    // tab name="Python+ClangMinGW" { encarve { args "/d" "/k" r"%ENCARVE%\EnCarve.cmd" "TerminalInit" "Python+ClangMinGW"; }; }
+    // tab name="Python+ClangMSVC" { encarve { args "/d" "/k" r"%ENCARVE%\EnCarve.cmd" "TerminalInit" "Python+ClangMSVC"; }; }
+}
