@@ -21,7 +21,8 @@ sections:
       - GETTING-STARTED.md
       - tools/docs/FIRST-RUN-VERIFICATION.md
       - COMMAND-REFERENCE.md
-      - README.md
+      - title: "Project Background and Evolution"
+        source: README.md
 
   - title: "Part II | EnCarve Builders"
     pages:
