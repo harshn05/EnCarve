@@ -25,18 +25,12 @@
     text-transform: uppercase;
   }
 
-  .cover-mark {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+  .cover-logo {
+    display: block;
+    flex: 0 0 auto;
     width: 1.05cm;
     height: 1.05cm;
-    border: 1px solid #718cff;
-    border-radius: .18cm;
-    color: #ffffff;
-    font-size: 15pt;
-    font-weight: 800;
-    letter-spacing: -1pt;
+    object-fit: contain;
   }
 
   .cover-main {
@@ -163,7 +157,9 @@
 
 <div class="encarve-cover">
   <div class="cover-top">
-    <span class="cover-mark">E</span>
+    <img class="cover-logo"
+         src="../EnCarveLauncherBuilder/logo_orig/EnCarve.svg"
+         alt="EnCarve logo">
     <span>EnCarve</span>
   </div>
 
