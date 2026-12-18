@@ -474,11 +474,11 @@ void PrintMenu() {
     const bool classic = forceClassic || isConEmu;
 
     const wchar_t* logoLines[] = {
-        L"  ██     ██  ██  ███    ██  ██████  ███████ ██    ██",
-        L"  ██     ██  ██  ████   ██  ██   ██ ██      ██    ██",
-        L"  ██  █  ██  ██  ██ ██  ██  ██   ██ █████   ██    ██",
-        L"  ██ ███ ██  ██  ██  ██ ██  ██   ██ ██       ██  ██ ",
-        L"   ███ ███   ██  ██   ████  ██████  ███████   ████  "
+        L"  ███████ ███    ██  ██████  █████  ██████  ██    ██ ███████ ",
+        L"  ██      ████   ██ ██      ██   ██ ██   ██ ██    ██ ██      ",
+        L"  █████   ██ ██  ██ ██      ███████ ██████  ██    ██ █████   ",
+        L"  ██      ██  ██ ██ ██      ██   ██ ██   ██  ██  ██  ██      ",
+        L"  ███████ ██   ████  ██████ ██   ██ ██   ██   ████   ███████ "
     };
 
     std::wstring menu;
@@ -495,25 +495,24 @@ void PrintMenu() {
         }
         menu += L"\n";
         menu += C16D;
-        menu += L"  ──────────────────────────────────────────────────";
+        menu += L"  ───────────────────────────────────────────────────────────";
         menu += RESET;
         menu += L"\n";
         menu += C16W;
-        menu += L"       PORTABLE  ·  SCIENTIFIC  ·  DEVELOPMENT";
+        menu += L"            PORTABLE  ·  SCIENTIFIC  ·  DEVELOPMENT";
         menu += RESET;
         menu += L"\n";
         menu += C16D;
-        menu += L"              © 2026 Harsh Kumar Narula";
+        menu += L"                   © 2026 Harsh Kumar Narula";
         menu += RESET;
         menu += L"\n";
         menu += C16D;
-        menu += L"  ──────────────────────────────────────────────────";
+        menu += L"  ───────────────────────────────────────────────────────────";
         menu += RESET;
         menu += L"\n\n";
     }
     else {
-        // The six letters are individually colour-coded across the logo.
-        // The supplied five-line block-letter artwork is retained verbatim.
+        // Each row of the five-line block-letter logo uses its own gradient colour.
         for (int row = 0; row < 5; ++row) {
             menu += L"  ";
             menu += body[row];
@@ -523,19 +522,19 @@ void PrintMenu() {
         }
         menu += L"\n";
         menu += LINE;
-        menu += L"  ──────────────────────────────────────────────────";
+        menu += L"  ───────────────────────────────────────────────────────────";
         menu += RESET;
         menu += L"\n";
         menu += TITLE;
-        menu += L"       PORTABLE  ·  SCIENTIFIC  ·  DEVELOPMENT";
+        menu += L"            PORTABLE  ·  SCIENTIFIC  ·  DEVELOPMENT";
         menu += RESET;
         menu += L"\n";
         menu += DIM;
-        menu += L"              © 2026 Harsh Kumar Narula";
+        menu += L"                   © 2026 Harsh Kumar Narula";
         menu += RESET;
         menu += L"\n";
         menu += LINE;
-        menu += L"  ──────────────────────────────────────────────────";
+        menu += L"  ───────────────────────────────────────────────────────────";
         menu += RESET;
         menu += L"\n\n";
     }

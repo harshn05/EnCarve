@@ -596,32 +596,32 @@ REM ============================================================
 
 echo.
 if defined WD_CLASSIC (
-    echo %C16A%  ██     ██  ██  ███    ██  ██████  ███████ ██    ██%RESET%
-    echo %C16A%  ██     ██  ██  ████   ██  ██   ██ ██      ██    ██%RESET%
-    echo %C16B%  ██  █  ██  ██  ██ ██  ██  ██   ██ █████   ██    ██%RESET%
-    echo %C16B%  ██ ███ ██  ██  ██  ██ ██  ██   ██ ██       ██  ██ %RESET%
-    echo %C16C%   ███ ███   ██  ██   ████  ██████  ███████   ████  %RESET%
+    echo %C16A%  ███████ ███    ██  ██████  █████  ██████  ██    ██ ███████%RESET%
+    echo %C16A%  ██      ████   ██ ██      ██   ██ ██   ██ ██    ██ ██%RESET%
+    echo %C16B%  █████   ██ ██  ██ ██      ███████ ██████  ██    ██ █████%RESET%
+    echo %C16B%  ██      ██  ██ ██ ██      ██   ██ ██   ██  ██  ██  ██%RESET%
+    echo %C16C%  ███████ ██   ████  ██████ ██   ██ ██   ██   ████   ███████%RESET%
     echo.
-    echo %C16D%  ──────────────────────────────────────────────────%RESET%
-    echo %C16W%       PORTABLE  ·  SCIENTIFIC  ·  DEVELOPMENT%RESET%
-    echo %C16A%              harsh.narula@iitbombay.org%RESET%
-    echo %C16D%              © 2026 Harsh Kumar Narula%RESET%
-    echo %C16D%  ──────────────────────────────────────────────────%RESET%
+    echo %C16D%  ───────────────────────────────────────────────────────────%RESET%
+    echo %C16W%            PORTABLE  ·  SCIENTIFIC  ·  DEVELOPMENT%RESET%
+    echo %C16A%                  harsh.narula@iitbombay.org%RESET%
+    echo %C16D%                   © 2026 Harsh Kumar Narula%RESET%
+    echo %C16D%  ───────────────────────────────────────────────────────────%RESET%
     echo.
     echo   %C16Y%›%C16D% Ctrl+Click an environment name to open it in a new tab.%RESET%
 ) else (
-    echo   %B1%██%S1%╗    %B1%██%S1%╗%B1%██%S1%╗%B1%███%S1%╗   %B1%██%S1%╗%B1%██████%S1%╗ %B1%███████%S1%╗%B1%██%S1%╗   %B1%██%S1%╗%RESET%
-    echo   %B2%██%S2%║    %B2%██%S2%║%B2%██%S2%║%B2%████%S2%╗  %B2%██%S2%║%B2%██%S2%╔══%B2%██%S2%╗%B2%██%S2%╔════╝%B2%██%S2%║   %B2%██%S2%║%RESET%
-    echo   %B3%██%S3%║ %B3%█%S3%╗ %B3%██%S3%║%B3%██%S3%║%B3%██%S3%╔%B3%██%S3%╗ %B3%██%S3%║%B3%██%S3%║  %B3%██%S3%║%B3%█████%S3%╗  %B3%██%S3%║   %B3%██%S3%║%RESET%
-    echo   %B4%██%S4%║%B4%███%S4%╗%B4%██%S4%║%B4%██%S4%║%B4%██%S4%║╚%B4%██%S4%╗%B4%██%S4%║%B4%██%S4%║  %B4%██%S4%║%B4%██%S4%╔══╝  ╚%B4%██%S4%╗ %B4%██%S4%╔╝%RESET%
-    echo   %S5%╚%B5%███%S5%╔%B5%███%S5%╔╝%B5%██%S5%║%B5%██%S5%║ ╚%B5%████%S5%║%B5%██████%S5%╔╝%B5%███████%S5%╗ ╚%B5%████%S5%╔╝ %RESET%
-    echo    %S6%╚══╝╚══╝ ╚═╝╚═╝  ╚═══╝╚═════╝ ╚══════╝  ╚═══╝  %RESET%
+    echo   %B1%███████%S1%╗%B1%███%S1%╗   %B1%██%S1%╗ %B1%██████%S1%╗ %B1%█████%S1%╗ %B1%██████%S1%╗ %B1%██%S1%╗   %B1%██%S1%╗%B1%███████%S1%╗%RESET%
+    echo   %B2%██%S2%╔════╝%B2%████%S2%╗  %B2%██%S2%║%B2%██%S2%╔════╝%B2%██%S2%╔══%B2%██%S2%╗%B2%██%S2%╔══%B2%██%S2%╗%B2%██%S2%║   %B2%██%S2%║%B2%██%S2%╔════╝%RESET%
+    echo   %B3%█████%S3%╗  %B3%██%S3%╔%B3%██%S3%╗ %B3%██%S3%║%B3%██%S3%║     %B3%███████%S3%║%B3%██████%S3%╔╝%B3%██%S3%║   %B3%██%S3%║%B3%█████%S3%╗%RESET%
+    echo   %B4%██%S4%╔══╝  %B4%██%S4%║╚%B4%██%S4%╗%B4%██%S4%║%B4%██%S4%║     %B4%██%S4%╔══%B4%██%S4%║%B4%██%S4%╔══%B4%██%S4%╗╚%B4%██%S4%╗ %B4%██%S4%╔╝%B4%██%S4%╔══╝%RESET%
+    echo   %B5%███████%S5%╗%B5%██%S5%║ ╚%B5%████%S5%║╚%B5%██████%S5%╗%B5%██%S5%║  %B5%██%S5%║%B5%██%S5%║  %B5%██%S5%║ ╚%B5%████%S5%╔╝ %B5%███████%S5%╗%RESET%
+    echo   %S6%╚══════╝╚═╝  ╚═══╝ ╚═════╝╚═╝  ╚═╝╚═╝  ╚═╝  ╚═══╝  ╚══════╝%RESET%
     echo.
-    echo %LINE%  ────────────────────────────────────────────────%RESET%
-    echo %TITLE%      PORTABLE  ·  SCIENTIFIC  ·  DEVELOPMENT%RESET%
-    echo %CYAN%             harsh.narula@iitbombay.org%RESET%
-    echo %DIM%             © 2026 Harsh Kumar Narula%RESET%
-    echo %LINE%  ────────────────────────────────────────────────%RESET%
+    echo %LINE%  ───────────────────────────────────────────────────────────%RESET%
+    echo %TITLE%            PORTABLE  ·  SCIENTIFIC  ·  DEVELOPMENT%RESET%
+    echo %CYAN%                  harsh.narula@iitbombay.org%RESET%
+    echo %DIM%                   © 2026 Harsh Kumar Narula%RESET%
+    echo %LINE%  ───────────────────────────────────────────────────────────%RESET%
     echo.
 )
 echo.
