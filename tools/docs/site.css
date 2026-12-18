@@ -35,3 +35,62 @@
     margin-inline: auto;
   }
 }
+
+
+/* Homepage introduction and architecture preview. */
+.encarve-home-hero {
+  margin: 1.5rem 0 1.25rem;
+  padding: 1.5rem 1.75rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-left: 4px solid var(--md-accent-fg-color);
+  border-radius: 0.5rem;
+  background: var(--md-code-bg-color);
+}
+
+.encarve-home-hero > p:first-child {
+  margin-top: 0;
+  color: var(--md-accent-fg-color);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.encarve-home-hero > p:nth-child(2) {
+  max-width: 54rem;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.encarve-home-hero .md-button {
+  margin: 0.35rem 0.45rem 0.2rem 0;
+}
+
+.encarve-architecture-preview {
+  margin: 1.5rem 0 2rem;
+  padding: 1rem 1.25rem 0.75rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.5rem;
+}
+
+.encarve-architecture-preview h3 {
+  margin-top: 0.25rem;
+}
+
+.encarve-architecture-preview img {
+  display: block;
+  width: 100%;
+  max-height: 34rem;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+@media screen and (max-width: 600px) {
+  .encarve-home-hero {
+    padding: 1.1rem;
+  }
+
+  .encarve-architecture-preview {
+    padding: 0.75rem;
+  }
+}

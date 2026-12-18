@@ -52,6 +52,12 @@
 }
 
 @media print {
+  /* Homepage-only promotional blocks belong on the website, not in the reference manual. */
+  .md-typeset .encarve-home-hero,
+  .md-typeset .encarve-architecture-preview {
+    display: none !important;
+  }
+
   /* The consolidated manual must not advertise a download link to itself. */
   .md-typeset .no-pdf {
     display: none !important;

@@ -16,6 +16,26 @@ The runtime is organized into independently maintained modules. Each module can 
 >
 > Currently targeting **Windows x64**.
 
+
+<section class="encarve-home-hero" markdown="1">
+
+**A modular Windows development environment**
+
+Build a portable, Linux-inspired workspace for scientific computing, C/C++, Python, .NET, and multiple native toolchains. EnCarve assembles independently maintained components locally, then brings them together through shared environment loaders and one launcher.
+
+[Get started](GETTING-STARTED.md){ .md-button .md-button--primary }
+[Explore the architecture](tools/docs/EnCarve-Technical-Overview.md){ .md-button }
+
+</section>
+
+<section class="encarve-architecture-preview" markdown="1">
+
+### Five independent modules. One integrated workflow.
+
+![EnCarve source-first modular architecture: independent builders produce staged runtime modules for local deployment or optional local image packaging](tools/docs/assets/encarve-architecture.svg)
+
+</section>
+
 ---
 
 ## Quick Start
@@ -242,8 +262,6 @@ The exact tools and package versions depend on the selected module build mode. E
 ## Architecture
 
 EnCarve separates its runtime modules from the infrastructure used to build them.
-
-![EnCarve modular architecture: independent builders produce staged runtime modules that are consumed by local deployment or optional local image packaging](tools/docs/assets/encarve-architecture.svg)
 
 ### Runtime modules
 
