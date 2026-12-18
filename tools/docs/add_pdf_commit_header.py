@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Add a centered, clickable source-commit label to every non-cover PDF page."""
+"""Add clickable source-commit and author-website links to the PDF manual."""
 
 from __future__ import annotations
 
@@ -14,6 +14,8 @@ import pymupdf
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_PDF = REPOSITORY_ROOT / "site" / "pdf" / "EnCarve-Documentation.pdf"
 REPOSITORY_URL = "https://github.com/harshn05/EnCarve"
+AUTHOR_NAME = "Dr. Harsh Kumar Narula"
+AUTHOR_WEBSITE_URL = "https://www.harshkumarnarula.com"
 FONT_SIZE = 7.5
 BASELINE_Y = 28.8
 PREFIX = "Source commit: "
@@ -46,7 +48,7 @@ def resolve_commit_sha(commit_sha: str | None = None) -> str:
 
 
 def add_commit_header(pdf_path: Path, commit_sha: str) -> int:
-    """Add centered header text and a URI link to each page after the cover."""
+    """Add centered header text and a source-commit URI link to each non-cover page."""
     sha = resolve_commit_sha(commit_sha)
     url = f"{REPOSITORY_URL}/tree/{sha}"
     short_sha = sha[:7]
@@ -71,41 +73,71 @@ def add_commit_header(pdf_path: Path, commit_sha: str) -> int:
             x_start = (page_width - total_width) / 2.0
             sha_x = x_start + prefix_width
 
-            # Place the label in the same top running-header row as the native
-            # left/right header text. This is a PDF-coordinate operation, not
-            # browser CSS positioning, so page wrappers/transforms cannot shift it.
             page.insert_text(
-                pymupdf.Point(x_start, BASELINE_Y),
-                PREFIX,
-                fontname="helv",
-                fontsize=FONT_SIZE,
-                color=TEXT_COLOR,
-                overlay=True,
+                pymupdf.Point(x_start, BASELINE_Y), PREFIX,
+                fontname="helv", fontsize=FONT_SIZE, color=TEXT_COLOR, overlay=True,
             )
             page.insert_text(
-                pymupdf.Point(sha_x, BASELINE_Y),
-                short_sha,
-                fontname="hebo",
-                fontsize=FONT_SIZE,
-                color=LINK_COLOR,
-                overlay=True,
+                pymupdf.Point(sha_x, BASELINE_Y), short_sha,
+                fontname="hebo", fontsize=FONT_SIZE, color=LINK_COLOR, overlay=True,
             )
 
             underline_y = BASELINE_Y + 1.1
             page.draw_line(
                 pymupdf.Point(sha_x, underline_y),
                 pymupdf.Point(sha_x + sha_width, underline_y),
-                color=LINK_COLOR,
-                width=0.45,
-                overlay=True,
+                color=LINK_COLOR, width=0.45, overlay=True,
             )
             link_rect = pymupdf.Rect(
-                sha_x - 1.0,
-                BASELINE_Y - FONT_SIZE - 1.0,
-                sha_x + sha_width + 1.0,
-                BASELINE_Y + 2.0,
+                sha_x - 1.0, BASELINE_Y - FONT_SIZE - 1.0,
+                sha_x + sha_width + 1.0, BASELINE_Y + 2.0,
             )
             page.insert_link({"kind": pymupdf.LINK_URI, "from": link_rect, "uri": url})
+            pages_updated += 1
+
+        with tempfile.NamedTemporaryFile(
+            prefix=f"{pdf_path.stem}.", suffix=".tmp.pdf", dir=pdf_path.parent, delete=False
+        ) as temporary:
+            temporary_path = Path(temporary.name)
+        document.save(temporary_path, garbage=4, deflate=True)
+    finally:
+        document.close()
+
+    os.replace(temporary_path, pdf_path)
+    return pages_updated
+
+
+def add_author_website_links(pdf_path: Path) -> int:
+    """Make the existing author footer text clickable on every non-cover page."""
+    pdf_path = pdf_path.resolve()
+    if not pdf_path.is_file():
+        raise FileNotFoundError(f"PDF not found: {pdf_path}")
+
+    document = pymupdf.open(pdf_path)
+    if len(document) < 2:
+        document.close()
+        raise ValueError("Expected a cover page followed by at least one content page.")
+
+    pages_updated = 0
+    try:
+        for page_number in range(1, len(document)):
+            page = document[page_number]
+            matches = page.search_for(AUTHOR_NAME)
+            if not matches:
+                raise RuntimeError(
+                    f"Author footer text {AUTHOR_NAME!r} was not found on PDF page {page_number + 1}."
+                )
+            for rect in matches:
+                # Slightly expand the hit area without changing the visible footer.
+                rect.x0 -= 1.0
+                rect.x1 += 1.0
+                rect.y0 -= 1.0
+                rect.y1 += 1.0
+                page.insert_link({
+                    "kind": pymupdf.LINK_URI,
+                    "from": rect,
+                    "uri": AUTHOR_WEBSITE_URL,
+                })
             pages_updated += 1
 
         with tempfile.NamedTemporaryFile(
@@ -128,8 +160,11 @@ def main(argv: list[str] | None = None) -> int:
 
     sha = resolve_commit_sha(args.commit_sha)
     pages_updated = add_commit_header(args.pdf, sha)
+    author_pages = add_author_website_links(args.pdf)
     print(f"Added centered source commit {sha[:7]} to {pages_updated} PDF pages.")
+    print(f"Added author website links to {author_pages} PDF pages.")
     print(f"Commit URL: {REPOSITORY_URL}/tree/{sha}")
+    print(f"Author website: {AUTHOR_WEBSITE_URL}")
     return 0
 
 
