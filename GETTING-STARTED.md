@@ -151,4 +151,3 @@ The native launcher offers these terminal choices:
 | 3 | Alacritty + Zellij |
 | Q | Exit |
 
-Windows Terminal is selected automatically if no selection is made within three seconds. The development environment shortcuts, including **Alt+P** for Python, are available inside the EnCarve terminal.

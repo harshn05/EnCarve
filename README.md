@@ -168,7 +168,7 @@ The objective became larger than simply collecting software:
 - Preserve custom terminal and shell configurations.
 - Automate installation and maintenance.
 - Keep build-time infrastructure separate from runtime payloads.
-- Make builds reproducible and verifiable.
+- Make builds consistent and verifiable.
 - Assemble and use the complete environment locally without requiring system-wide installations.
 
 The EnCarve Builder system and native launcher were developed as part of this effort. The result is the current modular EnCarve architecture.

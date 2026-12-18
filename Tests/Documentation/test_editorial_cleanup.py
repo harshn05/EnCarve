@@ -1,0 +1,57 @@
+from __future__ import annotations
+
+import importlib.util
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SCRIPT = ROOT / "tools" / "docs" / "build_docs.py"
+SPEC = importlib.util.spec_from_file_location("build_docs_editorial_cleanup", SCRIPT)
+build_docs = importlib.util.module_from_spec(SPEC)
+assert SPEC.loader is not None
+SPEC.loader.exec_module(build_docs)
+
+
+class EditorialCleanupTests(unittest.TestCase):
+    def test_verification_provenance_identifies_former_repository(self):
+        text = (ROOT / "tools" / "docs" / "FIRST-RUN-VERIFICATION.md").read_text(encoding="utf-8")
+        self.assertIn("ea781a792821522781f035e82e788bbf319fda10", text)
+        self.assertIn("e816c89b45c5c5dd135ec3ba5a2e5ab3e71513f4", text)
+        self.assertIn("These commits are in the former repository: `github.com/harshn05/WinDev-Builds`.", text)
+
+    def test_technical_overview_uses_consistency_and_human_readable_breadcrumb(self):
+        path = ROOT / "tools" / "docs" / "EnCarve-Technical-Overview.md"
+        text = path.read_text(encoding="utf-8")
+        self.assertTrue(text.startswith('---\ntitle: "EnCarve Technical Overview"\n---\n'))
+        self.assertIn("precision, modularity, integration, and consistency", text)
+        self.assertNotIn("precision, modularity, integration, and reproducibility", text)
+        breadcrumb = build_docs.source_breadcrumb(path, ROOT, markdown=text)
+        self.assertIn("EnCarve Technical Overview", breadcrumb)
+        self.assertNotIn("Encarve-Technical-Overview", breadcrumb)
+
+    def test_first_run_guide_does_not_repeat_terminal_selection_paragraph(self):
+        text = (ROOT / "GETTING-STARTED.md").read_text(encoding="utf-8")
+        self.assertNotIn("Windows Terminal is selected automatically if no selection is made within three seconds.", text)
+
+    def test_general_build_objective_uses_consistent_wording(self):
+        text = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("- Make builds consistent and verifiable.", text)
+        self.assertNotIn("- Make builds reproducible and verifiable.", text)
+
+    def test_base_design_principle_uses_consistent_wording(self):
+        text = (ROOT / "Builders" / "EnCarve-Base" / "Build" / "README.md").read_text(encoding="utf-8")
+        self.assertIn("- Keep modules independent and consistent.", text)
+        self.assertNotIn("- Keep modules independent and reproducible.", text)
+
+    def test_msys2_evolution_uses_consistent_wording(self):
+        text = (ROOT / "EnCarve-MSYS2" / "Evolution.md").read_text(encoding="utf-8")
+        self.assertIn("in a consistent, independently buildable, and portable module", text)
+        self.assertNotIn("in a reproducible, independently buildable, and portable module", text)
+
+    def test_pinned_bootstrap_reproducibility_claim_is_preserved(self):
+        text = (ROOT / "Builders" / "EnCarve-Base" / "Build" / "README.md").read_text(encoding="utf-8")
+        self.assertIn("pinned `bootstrap.cmd` for the reproducible normal builder path", text)
+
+
+if __name__ == "__main__":
+    unittest.main()

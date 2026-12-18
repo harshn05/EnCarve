@@ -373,7 +373,7 @@ This separation allows each module to evolve independently without disturbing th
 ## Design Principles
 
 - Keep build-time infrastructure separate from runtime distributions.
-- Keep modules independent and reproducible.
+- Keep modules independent and consistent.
 - Reuse verified downloads instead of downloading everything repeatedly.
 - Preserve user-maintained configurations and custom files.
 - Avoid modifying the source module during builds.

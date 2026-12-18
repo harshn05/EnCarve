@@ -42,4 +42,4 @@ The Builder uses a temporary cache arrangement during the build and restores the
 
 EnCarve-MSYS2 is the GNU and scientific-computing module in the EnCarve family. It provides the MSYS2 shell utilities and UCRT64 compiler and library environment required for native Windows development, especially C++-based scientific software.
 
-Its evolution has been driven by actual development requirements: first by EvoSim, then by the need to preserve that capable environment in a reproducible, independently buildable, and portable module.
+Its evolution has been driven by actual development requirements: first by EvoSim, then by the need to preserve that capable environment in a consistent, independently buildable, and portable module.

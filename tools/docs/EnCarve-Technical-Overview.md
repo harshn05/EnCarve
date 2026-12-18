@@ -1,3 +1,7 @@
+---
+title: "EnCarve Technical Overview"
+---
+
 # EnCarve Technical Overview
 
 EnCarve is a modular Windows development environment for scientific computing, native software development, Python, .NET, and general-purpose engineering work. It brings together development tools, compilers, libraries, programming environments, terminals, and command-line utilities while keeping the major runtime environments independently maintainable.
@@ -16,7 +20,7 @@ EnCarve approaches this complexity through a process of deliberate selection, co
 
 Much like carving transforms raw material into a carefully shaped form, EnCarve takes upstream software components and shapes them into a cohesive, portable, and modular development environment.
 
-The name therefore represents more than the assembly of software packages. It represents an engineering approach built around **precision, modularity, integration, and reproducibility**.
+The name therefore represents more than the assembly of software packages. It represents an engineering approach built around **precision, modularity, integration, and consistency**.
 
 ## 1. The Design: One Environment, Independent Modules
 

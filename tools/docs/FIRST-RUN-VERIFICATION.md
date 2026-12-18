@@ -65,6 +65,8 @@ The published documentation and the two verification runs refer to different rep
 - **Minimal verification baseline:** `ea781a792821522781f035e82e788bbf319fda10`
 - **Full-mode build run:** `e816c89b45c5c5dd135ec3ba5a2e5ab3e71513f4`
 
+These commits are in the former repository: `github.com/harshn05/WinDev-Builds`.
+
 The Minimal and Full results are retained as evidence from their respective runs; the documentation commit is not represented as the commit on which either build was performed.
 
 ## Scope and limitations
