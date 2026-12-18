@@ -229,8 +229,10 @@ class DocumentationStagingTests(unittest.TestCase):
 class PdfSelfLinkTests(unittest.TestCase):
     def test_reference_manual_download_link_is_marked_for_pdf_exclusion(self):
         readme = (build_docs.REPOSITORY_ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn("[Download the EnCarve Reference Manual (PDF)]", readme)
-        self.assertRegex(readme, r"\[Download the EnCarve Reference Manual \(PDF\)\]\([^\n]+\)\{\.no-pdf\}")
+        self.assertRegex(
+            readme,
+            r'<a class="no-pdf" href="[^"]+">Download the EnCarve Reference Manual \(PDF\)</a>',
+        )
 
     def test_pdf_stylesheet_hides_only_elements_marked_no_pdf(self):
         css = (build_docs.REPOSITORY_ROOT / "tools" / "docs" / "pdf.css").read_text(encoding="utf-8")
