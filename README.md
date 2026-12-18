@@ -90,7 +90,7 @@ This is an observed deployed-directory footprint from one recorded Windows 11 sy
 
 The complete EnCarve documentation is also available as a single PDF for offline reading, printing, and reference.
 
-**[Download the EnCarve Reference Manual (PDF)](https://harshn05.github.io/EnCarve/pdf/EnCarve-Documentation.pdf){.no-pdf}**
+**[Download the EnCarve Reference Manual (PDF)](https://harshn05.github.io/EnCarve/pdf/EnCarve-Documentation.pdf){: .no-pdf}**
 
 The PDF is regenerated and published automatically with the documentation website. Publishing documentation does not imply distribution of prebuilt runtime modules.
 
