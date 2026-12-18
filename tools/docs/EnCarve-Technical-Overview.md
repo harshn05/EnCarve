@@ -4,6 +4,20 @@ EnCarve is a modular Windows development environment for scientific computing, n
 
 This chapter provides the system-level view needed to understand the rest of this manual. It explains the boundaries between runtime modules and their builders, how a build produces a locally deployable module, and where to find the detailed instructions for each part of EnCarve.
 
+## The Meaning Behind EnCarve
+
+The name **EnCarve** is derived from *Environment Carving*.
+
+The idea reflects the central philosophy behind the project: transforming a collection of independent software components into a carefully structured and integrated development environment.
+
+Modern development environments are rarely built from a single tool. They bring together compilers, libraries, interpreters, package managers, build systems, utilities, and supporting applications, each evolving independently.
+
+EnCarve approaches this complexity through a process of deliberate selection, configuration, integration, and validation.
+
+Much like carving transforms raw material into a carefully shaped form, EnCarve takes upstream software components and shapes them into a cohesive, portable, and modular development environment.
+
+The name therefore represents more than the assembly of software packages. It represents an engineering approach built around **precision, modularity, integration, and reproducibility**.
+
 ## 1. The Design: One Environment, Independent Modules
 
 EnCarve is not built as one monolithic installation. Its capabilities are divided into runtime modules, each with its own builder and documentation. This separation allows a module to be built, validated, updated, and deployed independently without rebuilding every other module.
