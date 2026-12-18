@@ -11,7 +11,7 @@ echo.
 rem Remove the obsolete CSS file from the earlier browser-injected header approach.
 if exist "tools\docs\pdf-build-header.css" del /q "tools\docs\pdf-build-header.css"
 
-echo [1/6] Installing documentation dependencies...
+echo [1/7] Installing documentation dependencies...
 python -m pip install -r requirements-docs.txt
 if errorlevel 1 goto :error
 
@@ -19,17 +19,17 @@ python -m pip install -r requirements-docs-pdf.txt
 if errorlevel 1 goto :error
 
 echo.
-echo [2/6] Running documentation regression tests...
+echo [2/7] Running documentation regression tests...
 call Tests\Documentation\Run-Tests.cmd
 if errorlevel 1 goto :error
 
 echo.
-echo [3/6] Ensuring Playwright Chromium is installed...
+echo [3/7] Ensuring Playwright Chromium is installed...
 python -m playwright install chromium
 if errorlevel 1 goto :error
 
 echo.
-echo [4/6] Staging documentation...
+echo [4/7] Staging documentation...
 python tools/docs/build_docs.py
 if errorlevel 1 goto :error
 
@@ -44,7 +44,7 @@ python tools/docs/generate_pdf_timestamp.py
 if errorlevel 1 goto :error
 
 echo.
-echo [5/6] Generating consolidated PDF...
+echo [5/7] Generating consolidated PDF...
 set "MKDOCS_EXPORTER_PDF=true"
 if exist "mkdocs.generated.yml" (
     python -m mkdocs build --strict --config-file mkdocs.generated.yml
@@ -56,8 +56,13 @@ if errorlevel 1 goto :error
 if not exist "site\pdf\EnCarve-Documentation.pdf" goto :missing
 
 echo.
-echo [6/6] Adding centered clickable source-commit header...
+echo [6/7] Adding centered clickable source-commit header...
 python tools/docs/add_pdf_commit_header.py --pdf site/pdf/EnCarve-Documentation.pdf
+if errorlevel 1 goto :error
+
+echo.
+echo [7/7] Adding EnCarve logo to PDF header...
+python tools/docs/add_pdf_header_logo.py --pdf site/pdf/EnCarve-Documentation.pdf
 if errorlevel 1 goto :error
 
 python tools/docs/validate_pdf_layout.py --pdf site/pdf/EnCarve-Documentation.pdf

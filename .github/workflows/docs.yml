@@ -68,6 +68,9 @@ jobs:
           ENCARVE_PDF_COMMIT_SHA: ${{ github.sha }}
         run: python tools/docs/add_pdf_commit_header.py --pdf site/pdf/EnCarve-Documentation.pdf
 
+      - name: Add EnCarve icon to PDF running header
+        run: python tools/docs/add_pdf_header_logo.py --pdf site/pdf/EnCarve-Documentation.pdf
+
       - name: Validate PDF text integrity and layout
         run: python tools/docs/validate_pdf_layout.py --pdf site/pdf/EnCarve-Documentation.pdf
 
