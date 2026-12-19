@@ -256,15 +256,43 @@ EnCarve separates its runtime modules from the infrastructure used to build them
 
 ### Runtime modules
 
-<div class="module-summary-table" markdown="1">    
-| Module | Purpose | Origin / Background |
-|---|---|---|
-| **EnCarve-Base** | Shared terminals, utilities, configurations, environment loaders, and workflow helpers | More than a decade of personal manual development environment setup |
-| **EnCarve-MSYS2** | MSYS2 UCRT64, GNU toolchain, and scientific/development packages | C++ and scientific computing requirements during EvoSim development |
-| **EnCarve-Python** | Dedicated WinPython distribution and scientific Python packages | Python requirements from EvoSim and the research workflow |
-| **EnCarve-ToolChains** | LLVM/Clang, MinGW-w64, portable MSVC, and Windows SDK | Expansion towards multiple independently accessible native toolchains |
-| **EnCarve-DotNet** | Portable .NET SDK and NuGet dependency environment | Recent addition, developed primarily for MicrostructureStudio |
-
+<div class="module-summary-table">
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Purpose</th>
+<th>Origin / Background</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>EnCarve-Base</strong></td>
+<td>Shared terminals, utilities, configurations, environment loaders, and workflow helpers</td>
+<td>More than a decade of personal manual development environment setup</td>
+</tr>
+<tr>
+<td><strong>EnCarve-MSYS2</strong></td>
+<td>MSYS2 UCRT64, GNU toolchain, and scientific/development packages</td>
+<td>C++ and scientific computing requirements during EvoSim development</td>
+</tr>
+<tr>
+<td><strong>EnCarve-Python</strong></td>
+<td>Dedicated WinPython distribution and scientific Python packages</td>
+<td>Python requirements from EvoSim and the research workflow</td>
+</tr>
+<tr>
+<td><strong>EnCarve-ToolChains</strong></td>
+<td>LLVM/Clang, MinGW-w64, portable MSVC, and Windows SDK</td>
+<td>Expansion towards multiple independently accessible native toolchains</td>
+</tr>
+<tr>
+<td><strong>EnCarve-DotNet</strong></td>
+<td>Portable .NET SDK and NuGet dependency environment</td>
+<td>Recent addition, developed primarily for MicrostructureStudio</td>
+</tr>
+</tbody>
+</table>
 </div>
 All five modules have independent builders maintained under the `Builders/` directory.
 
@@ -390,15 +418,43 @@ EnCarve has independent builders for its five runtime modules.
 
 **All five module builders use Minimal mode by default.** The `--full` flag explicitly opts into the complete package or toolchain workflow configured for that module.
 
-<div class="module-summary-table" markdown="1">    
-| Module | Default / Minimal | Full (`--full`) |
-|---|---|---|
-| **EnCarve-Base** | Installs packages marked both enabled and required | Includes all enabled packages |
-| **EnCarve-MSYS2** | Fresh MSYS2 installation, initialization, `/etc/profile` setup, and two system-update passes | Installs the configured package inventory and performs the additional full-mode integration and validation steps |
-| **EnCarve-Python** | Matching WinPython `dot` distribution and pip upgrade; no additional pip packages | Matching WinPython `slim` distribution, pip upgrade, and configured pip packages |
-| **EnCarve-ToolChains** | MinGW-w64, portable MSVC, and Windows SDK | Adds LLVM/Clang |
-| **EnCarve-DotNet** | .NET SDK only; creates the NuGet directory layout without restoring or installing NuGet packages | Runs the project dependency workflow and populates the portable NuGet package cache |
-
+<div class="module-summary-table">
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Default / Minimal</th>
+<th>Full (<code>--full</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>EnCarve-Base</strong></td>
+<td>Installs packages marked both enabled and required</td>
+<td>Includes all enabled packages</td>
+</tr>
+<tr>
+<td><strong>EnCarve-MSYS2</strong></td>
+<td>Fresh MSYS2 installation, initialization, <code>/etc/profile</code> setup, and two system-update passes</td>
+<td>Installs the configured package inventory and performs the additional full-mode integration and validation steps</td>
+</tr>
+<tr>
+<td><strong>EnCarve-Python</strong></td>
+<td>Matching WinPython <code>dot</code> distribution and pip upgrade; no additional pip packages</td>
+<td>Matching WinPython <code>slim</code> distribution, pip upgrade, and configured pip packages</td>
+</tr>
+<tr>
+<td><strong>EnCarve-ToolChains</strong></td>
+<td>MinGW-w64, portable MSVC, and Windows SDK</td>
+<td>Adds LLVM/Clang</td>
+</tr>
+<tr>
+<td><strong>EnCarve-DotNet</strong></td>
+<td>.NET SDK only; creates the NuGet directory layout without restoring or installing NuGet packages</td>
+<td>Runs the project dependency workflow and populates the portable NuGet package cache</td>
+</tr>
+</tbody>
+</table>
 </div>
 
 The meaning of **Full** is module-specific. It enables the additional components and operations defined by that module's builder; it does not mean that every module installs the same type or quantity of software.
