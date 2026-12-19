@@ -113,7 +113,8 @@
   }
 
   .cover-contact a,
-  .project-link {
+  .project-link,
+  .project-docs {
     color: #ffffff;
     text-decoration: none;
   }
@@ -134,9 +135,19 @@
     text-transform: uppercase;
   }
 
-  .project-link {
+  .project-link,
+  .project-docs {
     font-size: 8.5pt;
     font-weight: 700;
+  }
+
+  .project-docs {
+    display: inline-block;
+    margin-top: .16cm;
+  }
+
+  .project-documentation {
+    margin-top: .38cm;
   }
 
   .project-note {
@@ -182,6 +193,14 @@
     <div class="cover-project">
       <span class="project-label">Project repository</span>
       <a class="project-link" href="{{ config.repo_url }}">github.com/harshn05/EnCarve</a>
+
+      <div class="project-documentation">
+        <span class="project-label">Project documentation</span>
+        <a class="project-docs" href="https://harshn05.github.io/EnCarve/">
+          harshn05.github.io/EnCarve/
+        </a>
+      </div>
+
       <div class="project-note">EnCarve Project · Documentation</div>
     </div>
   </section>
