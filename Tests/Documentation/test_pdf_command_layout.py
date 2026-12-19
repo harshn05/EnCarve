@@ -82,9 +82,13 @@ class PdfCommandLayoutTests(unittest.TestCase):
 
     def test_msys2_pacman_command_wraps_only_between_package_items(self):
         markdown = MSYS2_README.read_text(encoding="utf-8")
-        block = fenced_block_after(markdown, "Install these packages")
+        # The manual procedure is now explicitly numbered. Keep the test
+        # anchored to the semantic step heading rather than the old wording.
+        block = fenced_block_after(
+            markdown, "4. **Install the required packages.**"
+        )
         self.assert_lines_fit_pdf_code_width(block)
-        joined = re.sub(r"\\\\\\n\s*", "", block)
+        joined = re.sub(r"\\\n\s*", "", block)
         for package in (
             "mingw-w64-ucrt-x86_64-{vtk,itk,muparser",
             "gcc-fortran",
