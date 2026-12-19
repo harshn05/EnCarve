@@ -1,10 +1,10 @@
 # EnCarve First-Run Guide
 
-This walkthrough takes a fresh Windows x64 checkout to a working EnCarve terminal with the dedicated WinPython environment. It uses the **Minimal** builds of EnCarve-Base and EnCarve-Python.
+This walkthrough takes a fresh Windows x64 checkout to a working EnCarve development environment with the Base foundation, MSYS2 shell and package manager, and dedicated WinPython runtime. It uses the **Minimal** builds of EnCarve-Base, EnCarve-MSYS2, and EnCarve-Python.
 
-> **Recommended starter path:** Begin with EnCarve-Base (Minimal) + EnCarve-Python (Minimal). This is the smallest configuration covered by the first-run verification.
+> **Recommended starter path:** Begin with **EnCarve-Base (Minimal) + EnCarve-MSYS2 (Minimal) + EnCarve-Python (Minimal)**. This provides the common Base environment, an initialized MSYS2 environment with `pacman`, and a dedicated Python runtime with `pip`.
 >
-> EnCarve-MSYS2, EnCarve-ToolChains, and EnCarve-DotNet are optional additions, not prerequisites for this starter path. All five modules have also completed separate Full-mode builds and builder validation. The Full-mode results and the EvoSim integration check are summarized in the [Verification Summary](tools/docs/FIRST-RUN-VERIFICATION.md).
+> EnCarve-ToolChains and EnCarve-DotNet are optional additions. Install them when your development work requires the corresponding compiler toolchains or .NET SDK. All five modules have separate Minimal and Full build configurations.
 
 Run the commands below in **Command Prompt (`cmd.exe`) from the repository root**, unless stated otherwise.
 
@@ -65,7 +65,31 @@ Build-Output\
 
 The exact build ID is generated at runtime. Do not rename or move the staging directory after deployment, because the generated module map stores its absolute path.
 
-## 4. Build EnCarve-Python (Minimal)
+## 4. Build EnCarve-MSYS2 (Minimal)
+
+Build the dedicated MSYS2 environment:
+
+```bat
+Builders\EnCarve-MSYS2\Build\Build.cmd plan
+Builders\EnCarve-MSYS2\Build\Build.cmd build
+```
+
+Minimal mode initializes the MSYS2 shell, bootstraps and populates the pacman keyring, performs the required system update passes, and installs the EnCarve profile loader.
+
+It skips the Full-mode configured package installation and additional integrations. This keeps the initial environment smaller while providing the MSYS2 foundation and package manager.
+
+The completed module is staged under a timestamped directory similar to:
+
+```text
+Build-Output\
+└── Staging\
+    └── EnCarve-MSYS2-<build-id>\
+        └── EnCarve-MSYS2\
+```
+
+The builder uses the shared build-time CPython runtime supplied by EnCarve-Base. This runtime is build infrastructure and is not included as part of the staged MSYS2 module.
+
+## 5. Build EnCarve-Python (Minimal)
 
 Build the dedicated WinPython runtime:
 
@@ -74,7 +98,9 @@ Builders\EnCarve-Python\Build\Build.cmd plan
 Builders\EnCarve-Python\Build\Build.cmd build
 ```
 
-Minimal mode selects a compatible WinPython `dot` archive and upgrades pip. It does not install the optional package inventory. The builder uses the shared build-time CPython only to run the builder; the WinPython distribution produced here is a separate runtime module.
+Minimal mode selects a compatible WinPython `dot` archive and upgrades pip. It does not install the optional package inventory.
+
+The builder uses the shared build-time CPython only to run the builder; the WinPython distribution produced here is a separate runtime module.
 
 The completed module is staged under:
 
@@ -82,9 +108,9 @@ The completed module is staged under:
 Build-Output\Staging\EnCarve-Python-<build-id>\EnCarve-Python\
 ```
 
-## 5. Deploy the staged modules
+## 6. Deploy the staged modules
 
-Once both builds have completed, run from the repository root:
+Once all three builds have completed, run from the repository root:
 
 ```bat
 Deploy.cmd
@@ -108,9 +134,15 @@ Inspect the generated module map:
 type EnCarve\EnCarve-Modules.cmd
 ```
 
-You should see non-empty paths for both `ENCARVE_MODULE_BASE_DIR` and `ENCARVE_MODULE_PYTHON_DIR`.
+You should see non-empty paths for all three variables:
 
-## 6. Launch EnCarve and verify Python
+- `ENCARVE_MODULE_BASE_DIR`
+- `ENCARVE_MODULE_MSYS2_DIR`
+- `ENCARVE_MODULE_PYTHON_DIR`
+
+The runtime modules remain in their respective staging directories. Deployment writes their paths into the module map rather than copying the complete module payloads into the launcher directory.
+
+## 7. Launch EnCarve and verify the environments
 
 Launch the deployed executable:
 
@@ -120,23 +152,48 @@ EnCarve\EnCarve.exe
 
 Choose Windows Terminal from the terminal selection menu. If you do not make a selection, Windows Terminal is selected automatically after three seconds.
 
-When the EnCarve terminal opens, use the **Alt+P** shortcut to activate the Python environment. Then run:
+### Verify MSYS2
+
+Open the EnCarve MSYS2 environment and run:
+
+```bash
+pacman --version
+```
+
+This confirms that the MSYS2 package manager is available.
+
+You can inspect installed packages with:
+
+```bash
+pacman -Q
+```
+
+Use `pacman` to install additional MSYS2 packages as required by your development work.
+
+### Verify Python
+
+Use the **Alt+P** shortcut to activate the Python environment. Then run:
 
 ```bat
 python --version
+python -m pip --version
 where python
 python -c "import sys; print(sys.executable)"
 ```
 
 The interpreter path should resolve inside the staged `EnCarve-Python` module, not to the shared build-time CPython under `Builders\EnCarve-Base\Build\runtime\`.
 
-At this point, you have a locally built and deployed EnCarve environment with its Base foundation and dedicated WinPython runtime.
+Use `python -m pip install <package>` to install additional Python packages as required.
+
+At this point, you have a locally built and deployed EnCarve starter environment with its Base foundation, MSYS2 package management, and dedicated WinPython runtime.
 
 ## Troubleshooting the first run
 
 - **The Base build reports that 7-Zip was not found:** Check `where 7z.exe`. Ensure the directory containing both `7z.exe` and `7z.dll` is on PATH, or place both files in `EnCarve-Base\_Tools\`, then rerun the build.
+- **The MSYS2 builder reports a pacman keyring error:** Check the build log for keyring initialization and population failures. The builder requires successful keyring initialization and repository synchronization; do not disable package signature verification.
+- **The MSYS2 package manager is unavailable:** Confirm that `ENCARVE_MODULE_MSYS2_DIR` points to the completed MSYS2 staging directory in `EnCarve\EnCarve-Modules.cmd`.
 - **The Python builder cannot bootstrap CPython:** Check internet connectivity and confirm that `curl.exe`, `certutil.exe`, and `%SystemRoot%\System32\tar.exe` are available.
-- **Deployment says EnCarve-Base staging is missing:** Confirm that the Base build completed successfully and that `Build-Output\Staging\` contains a `EnCarve-Base-<build-id>\EnCarve-Base\` directory.
+- **Deployment says EnCarve-Base staging is missing:** Confirm that the Base build completed successfully and that `Build-Output\Staging\` contains an `EnCarve-Base-<build-id>\EnCarve-Base\` directory.
 - **Deployment says the launcher is missing:** Confirm that `EnCarveLauncherBuilder\EnCarve.exe` exists in the checkout. A normal fresh clone includes this tracked executable; rebuilding it is only necessary if it is absent or you changed its source.
 - **The Python environment is unavailable:** Inspect `EnCarve\EnCarve-Modules.cmd` and confirm that `ENCARVE_MODULE_PYTHON_DIR` points to the completed Python staging directory. Re-run `Deploy.cmd` after rebuilding or moving a module.
 
@@ -150,4 +207,3 @@ The native launcher offers these terminal choices:
 | 2 | ConEmu |
 | 3 | Alacritty + Zellij |
 | Q | Exit |
-
