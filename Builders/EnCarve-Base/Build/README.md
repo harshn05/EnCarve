@@ -381,9 +381,3 @@ This separation allows each module to evolve independently without disturbing th
 - Prefer official upstream releases and package repositories.
 
 ---
-
-**EnCarve-Base Builder**
-
-Part of the modular EnCarve development environment.
-
-[EnCarve Repository](https://github.com/harshn05/EnCarve)
