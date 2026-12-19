@@ -1,21 +1,45 @@
 # EnCarve-MSYS2
 
-EnCarve-MSYS2 is the portable MSYS2 UCRT64 development environment
-used by EnCarve for native Windows development.
+EnCarve-MSYS2 is the portable MSYS2 UCRT64 development environment used by EnCarve for native Windows development.
 
-The environment can be created automatically using the
-[EnCarve-MSYS2 Builder](../Builders/EnCarve-MSYS2/README.md).
+## Current workflow: use the EnCarve-MSYS2 Builder
 
-The instructions below document the original manual setup
-and customization process. For new builds, the automated
-builder is the recommended approach.
+Before the EnCarve-MSYS2 Builder was introduced, this runtime was assembled manually. The process involved installing MSYS2, configuring its shell profile, updating the package database and system, installing the required MSYS2 and UCRT64 packages, cleaning up unnecessary files, applying ITK/HDF5 compatibility patches, and correcting the placement of the ITK MINC2 runtime DLL.
 
+Those steps are retained below as a record of the original manual setup and as a reference for understanding how the environment was assembled and customized.
+
+**The manual procedure is no longer the recommended way to create an EnCarve-MSYS2 runtime.** The EnCarve-MSYS2 Builder now performs the corresponding setup and integration tasks automatically, including fresh MSYS2 extraction, pacman keyring initialization and population, system updates, configured package installation, the EnCarve profile loader, ITK/HDF5 patches, MINC2 runtime DLL correction, validation, and third-party notices.
+
+For current builds, use the [EnCarve-MSYS2 Builder documentation](../Builders/EnCarve-MSYS2/README.md).
+
+From the repository root, preview and build the Minimal runtime:
+
+```bat
+Builders\EnCarve-MSYS2\Build\Build.cmd plan
+Builders\EnCarve-MSYS2\Build\Build.cmd build
+```
+
+To build the complete configured package inventory and integrations, use Full mode:
+
+```bat
+Builders\EnCarve-MSYS2\Build\Build.cmd plan --full
+Builders\EnCarve-MSYS2\Build\Build.cmd build --full
+```
+
+Minimal mode creates and initializes a clean MSYS2 runtime but skips the configured development-package installation and the ITK-specific integrations. Full mode installs the configured package inventory and applies those integrations. Both modes initialize the pacman keyring, perform the required system-update passes, install the EnCarve profile loader, and run their corresponding runtime validation.
+
+The Builder keeps the source runtime directory untouched. It creates the new runtime in a separate work area and finalizes successful output under `Build-Output\Staging`. Build configuration, package targets, cache behaviour, lifecycle records, validation, and troubleshooting are documented in the Builder guide.
+
+## Historical manual setup
+
+The following numbered steps describe the procedure used before the Builder existed. They are preserved for historical reference and for anyone who needs to understand or reproduce the original manual customization process. They are **not** required when creating a runtime with the current Builder.
+
+The original manual procedure began with installing MSYS2 into the EnCarve-MSYS2 location, then configuring the shell, updating the system, installing packages, and applying the environment-specific fixes described below.
 
 1. Install msys2 here
 1. Add the following content to /etc/profile
 
     ```bash
-
     # ============================================================
     # EnCarve - Load MSYS2 Custom Profile
     # ============================================================
@@ -36,33 +60,22 @@ builder is the recommended approach.
 
     if [[ -n "$ENCARVE_BASE" ]]; then
 
-        # Convert the resolved Base path to MSYS2 path format.
         encarve_base_path="$(cygpath -u "$ENCARVE_BASE")"
-
-        # Construct the path to the custom MSYS2 profile.
         encarve_profile="$encarve_base_path/_Toolchains/msys2-profile.sh"
 
-        # Load the custom profile if it exists.
         if [[ -f "$encarve_profile" ]]; then
-
             source "$encarve_profile"
-
         else
-
             echo "[EnCarve] WARNING: MSYS2 profile not found:" >&2
             echo "          $encarve_profile" >&2
-
         fi
 
-        # Clean up temporary variables.
         unset encarve_base_path
         unset encarve_profile
 
     else
-
         echo "[EnCarve] WARNING: ENCARVE_BASE is not defined." >&2
         echo "          Custom MSYS2 profile was not loaded." >&2
-
     fi
 
     # ============================================================
