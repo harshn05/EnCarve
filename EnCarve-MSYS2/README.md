@@ -39,7 +39,7 @@ The original manual procedure began with installing MSYS2 into the EnCarve-MSYS2
 1. Install msys2 here
 1. Add the following content to /etc/profile
 
-    ```bash
+   ```bash
     # ============================================================
     # EnCarve - Load MSYS2 Custom Profile
     # ============================================================
@@ -60,29 +60,39 @@ The original manual procedure began with installing MSYS2 into the EnCarve-MSYS2
 
     if [[ -n "$ENCARVE_BASE" ]]; then
 
+        # Convert the resolved Base path to MSYS2 path format.
         encarve_base_path="$(cygpath -u "$ENCARVE_BASE")"
+
+        # Construct the path to the custom MSYS2 profile.
         encarve_profile="$encarve_base_path/_Toolchains/msys2-profile.sh"
 
+        # Load the custom profile if it exists.
         if [[ -f "$encarve_profile" ]]; then
+
             source "$encarve_profile"
+
         else
+
             echo "[EnCarve] WARNING: MSYS2 profile not found:" >&2
             echo "          $encarve_profile" >&2
+
         fi
 
+        # Clean up temporary variables.
         unset encarve_base_path
         unset encarve_profile
 
     else
+
         echo "[EnCarve] WARNING: ENCARVE_BASE is not defined." >&2
         echo "          Custom MSYS2 profile was not loaded." >&2
+
     fi
 
     # ============================================================
     # End of EnCarve Custom Profile Loader
     # ============================================================
     ```
-
 1. Update with `pacman -Syu` (do it 2-3 times).
 1. Install these packages:
 
