@@ -18,7 +18,7 @@ from .itk_runtime import ensure_itk_runtime_dll
 from .logging_utils import make_logger
 from .manifest import write_manifest
 from .pacman_config import temporary_pacman_config
-from .process import initialize, install_packages, query_packages, update_system
+from .process import initialize, initialize_keyring, install_packages, query_packages, update_system
 from .validator import validate
 
 
@@ -127,6 +127,7 @@ def run(args) -> int:
             print("EnCarve /etc/profile:        YES (profile loader)")
             print("Full integrations:         disabled")
         print(f"System update:              {config['build']['update_system']} (two passes)")
+        print("Pacman keyring:             initialized and populated before synchronization")
         return 0
 
     if args.action == "validate":
@@ -186,8 +187,8 @@ def _run_build(args, repo_root: Path, config: dict, output_root: Path, cache_dir
         msys_work = extract_sfx(installer_path, work_parent, logger)
 
         # Keep the cache path and download tuning active for every pacman
-        # operation, including the two system-update passes. Restore the exact
-        # stock config before staging so no machine-specific path is embedded.
+        # operation, including keyring bootstrap and both update passes.
+        # Restore the exact stock config before staging.
         with temporary_pacman_config(
             msys_work,
             cache_dir,
@@ -201,6 +202,8 @@ def _run_build(args, repo_root: Path, config: dict, output_root: Path, cache_dir
             )
             if config["build"]["initialize_shell"]:
                 initialize(msys_work, logger)
+            logger.info("Initializing pacman keyring using configured GPGDir")
+            initialize_keyring(msys_work, logger)
             if config["build"]["update_system"]:
                 update_system(msys_work, logger)
 
@@ -212,14 +215,12 @@ def _run_build(args, repo_root: Path, config: dict, output_root: Path, cache_dir
         itk_patch_result = {"status": "skipped", "reason": "minimal build"} 
         itk_runtime_dll_result = {"status": "skipped", "reason": "minimal build"}
         if args.full:
-            # ITK exports HDF5 library names that do not match MSYS2 UCRT64.
             itk_version = _installed_package_version(
                 inventory, "mingw-w64-ucrt-x86_64-itk"
             )
             itk_patch_result = apply_itk_hdf5_patches(
                 msys_work, logger, itk_package_version=itk_version,
             )
-            # Preserve the package DLL and provide a verified UCRT64/bin copy.
             itk_runtime_dll_result = ensure_itk_runtime_dll(msys_work, logger)
 
         added_loader = install_profile_loader(msys_work)

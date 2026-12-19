@@ -33,15 +33,45 @@ def initialize(msys_root: Path, logger) -> None:
     run_msys_command(msys_root, " ", logger)
 
 
+def initialize_keyring(msys_root: Path, logger) -> None:
+    """Initialize and populate pacman's official MSYS2 keyring.
+
+    pacman-key must use the GPG directory selected by pacman.conf. MSYS2's
+    own post-install hook exports that directory as GNUPGHOME before running
+    these commands. --init is designed to ensure the keyring is initialized
+    with the required access permissions; it does not disable signature checks.
+    """
+    command = (
+        'export GNUPGHOME="$(pacman-conf.exe gpgdir)"'
+        ' && test -n "$GNUPGHOME"'
+        ' && pacman-key --init'
+        ' && pacman-key --populate msys2'
+        ' && test -d "$GNUPGHOME"'
+        ' && test -w "$GNUPGHOME"'
+    )
+    run_msys_command(msys_root, command, logger)
+
+
 def update_system(msys_root: Path, logger) -> None:
-    # A core update can terminate its own shell. Run a fresh login shell for
-    # the second pass, matching the official MSYS2 CI update pattern.
-    for pass_number in (1, 2):
-        logger.info("MSYS2 system update pass %d/2", pass_number)
-        run_msys_command(
-            msys_root, "pacman --noconfirm -Syuu", logger, allow_failure=True
+    # A core update can terminate its own shell. A nonzero first-pass exit is
+    # therefore allowed only as a restart boundary: the fresh second pass
+    # must complete successfully before the build can continue.
+    logger.info("MSYS2 system update pass 1/2")
+    first_status = run_msys_command(
+        msys_root, "pacman --noconfirm -Syuu", logger, allow_failure=True
+    )
+    if first_status:
+        logger.warning(
+            "MSYS2 system update pass 1 exited with status %d; "
+            "checking completion from a fresh login shell.",
+            first_status,
         )
-    # Verify that pacman is operational and its local database can be queried.
+
+    logger.info("MSYS2 system update pass 2/2")
+    run_msys_command(msys_root, "pacman --noconfirm -Syuu", logger)
+
+    # This query is an additional local-package sanity check. Successful
+    # completion of pass 2 above is the required repository-sync check.
     run_msys_command(msys_root, "pacman -Q pacman", logger)
 
 
