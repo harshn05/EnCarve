@@ -231,7 +231,7 @@ class PdfSelfLinkTests(unittest.TestCase):
         readme = (build_docs.REPOSITORY_ROOT / "README.md").read_text(encoding="utf-8")
         self.assertRegex(
             readme,
-            r'\[PDF Reference Manual\]\(https://harshn05\.github\.io/EnCarve/pdf/EnCarve-Documentation\.pdf\)\{[^}]*\.md-button[^}]*\}',
+            r'\[!\[PDF Reference Manual\]\(https://img\.shields\.io/badge/PDF_Reference_Manual-[^)]+\)\]\(https://harshn05\.github\.io/EnCarve/pdf/EnCarve-Documentation\.pdf\)',
         )
         pdf_css = (build_docs.REPOSITORY_ROOT / "tools" / "docs" / "pdf.css").read_text(encoding="utf-8")
         print_rules = pdf_css.split("@media print", 1)[1]
