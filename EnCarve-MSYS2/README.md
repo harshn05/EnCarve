@@ -28,7 +28,7 @@ Builders\EnCarve-MSYS2\Build\Build.cmd build --full
 
 Minimal mode creates and initializes a clean MSYS2 runtime but skips the configured development-package installation and the ITK-specific integrations. Full mode installs the configured package inventory and applies those integrations. Both modes initialize the pacman keyring, perform the required system-update passes, install the EnCarve profile loader, and run their corresponding runtime validation.
 
-The Builder keeps the source runtime directory untouched. It creates the new runtime in a separate work area and finalizes successful output under `Build-Output\Staging`. Build configuration, package targets, cache behaviour, lifecycle records, validation, and troubleshooting are documented in the Builder guide.
+The Builder operates in a separate work area and finalizes successful output under `Build-Output\Staging`. Build configuration, package targets, cache behaviour, lifecycle records, validation, and troubleshooting are documented in the Builder guide.
 
 ## Historical manual setup
 
@@ -36,11 +36,11 @@ The following numbered steps describe the procedure used before the Builder exis
 
 The original manual procedure began with installing MSYS2 into the EnCarve-MSYS2 location, then configuring the shell, updating the system, installing packages, and applying the environment-specific fixes described below.
 
-1. Install msys2 here (into the designated EnCarve-MSYS2 directory). Complete the initial installation and open the MSYS2 shell before proceeding with the configuration steps below.
-   
-1. Add the following content to /etc/profile
+1. **Install MSYS2.** Install it into the designated EnCarve-MSYS2 directory. Complete the initial installation and open the MSYS2 shell before proceeding with the configuration steps below.
 
-   ```bash
+2. **Configure the EnCarve profile loader.** Add the following content to `/etc/profile`:
+
+    ```bash
     # ============================================================
     # EnCarve - Load MSYS2 Custom Profile
     # ============================================================
@@ -94,8 +94,10 @@ The original manual procedure began with installing MSYS2 into the EnCarve-MSYS2
     # End of EnCarve Custom Profile Loader
     # ============================================================
     ```
-1. Update with `pacman -Syu` (do it 2-3 times).
-1. Install these packages:
+
+3. **Update the MSYS2 system.** Run `pacman -Syu` (repeat 2-3 times, as required by the update process).
+
+4. **Install the required packages.** The following package command records the package selection used by the original manual setup. It is a historical reference, not the authoritative package inventory for current Builder builds. The current package targets are maintained in the Builder configuration.
 
     ```bash
     pacman -S \
@@ -107,14 +109,15 @@ The original manual procedure began with installing MSYS2 into the EnCarve-MSYS2
       llvm-openmp,conduit}
     ```
 
-1. **Remove large and unnecessary packages:**
+5. **Remove large and unnecessary packages:**
 
     ```bash
     pacman -R mingw-w64-ucrt-x86_64-qt6-doc
     ```
 
-1. Clear the pacman cache located in `/var/cache/pacman/pkg/`.
-1. This directory roughly looks like: (historical installation snapshot)
+6. **Clear the pacman cache.** The cache is located in `/var/cache/pacman/pkg/`.
+
+    The original installation directory roughly looked like this (historical installation snapshot, not a guaranteed layout for every MSYS2 installation):
 
     ```text
     .
@@ -161,7 +164,7 @@ The original manual procedure began with installing MSYS2 into the EnCarve-MSYS2
     16 directories, 27 files
     ```
 
-1. **Apply the ITK/HDF5 patches:** The patches should be applied as described in the [ITK MSYS2 HDF5 patch guide](ITK_MSYS2_HDF5_Patches_README.md). The guide provides one command for each of the three patch targets.
+7. **Apply the ITK/HDF5 patches.** The patches should be applied as described in the [ITK MSYS2 HDF5 patch guide](ITK_MSYS2_HDF5_Patches_README.md). The guide provides one command for each of the three patch targets.
 
     ```bash
     sed -i \
@@ -200,7 +203,7 @@ The original manual procedure began with installing MSYS2 into the EnCarve-MSYS2
 
     For manual MSYS2 installations, apply the three commands in the detailed patch guide and retain the `.bak` files for rollback.
 
-1. **ITK MINC2 runtime DLL placement:** The MSYS2 UCRT64 ITK package places `libitkminc2.dll` in `/ucrt64/lib/`, while runtime DLLs should be discoverable from `/ucrt64/bin/` (the UCRT64 runtime search path). Copy it with:
+8. **Correct ITK MINC2 runtime DLL placement.** The MSYS2 UCRT64 ITK package places `libitkminc2.dll` in `/ucrt64/lib/`, while runtime DLLs should be discoverable from `/ucrt64/bin/` (the UCRT64 runtime search path). Copy it with:
 
     ```bash
     cp -p /ucrt64/lib/libitkminc2.dll /ucrt64/bin/libitkminc2.dll
