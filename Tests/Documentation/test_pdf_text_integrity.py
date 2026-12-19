@@ -29,7 +29,7 @@ class PdfTextIntegrityTests(unittest.TestCase):
             module_docs.mkdir()
             readme = module_docs / "README.md"
             readme.write_text(
-                "Install these packages:\n\n"
+                "4. **Install the required packages.**\n\n"
                 "    ```bash\n"
                 "    pacman -S \\\n"
                 "      mingw-w64-ucrt-x86_64-{gcc,gcc-fortran,anari-sdk,git-gui,clang-tools-extra,llvm-openmp,conduit}\n"

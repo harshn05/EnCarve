@@ -25,6 +25,59 @@ REQUIRED_PACKAGES = (
     "conduit",
 )
 MAX_CODE_LINE_LENGTH = 68
+PACKAGE_STEP_HEADING = "4. **Install the required packages.**"
+
+
+def _find_package_command_block(markdown: str) -> "_OffsetMatch":
+    """Find the bash block belonging to the numbered package-install step."""
+    heading = re.search(
+        rf"(?m)^[ \t]*{re.escape(PACKAGE_STEP_HEADING)}(?:[ \t]+.*)?$",
+        markdown,
+    )
+    if heading is None:
+        raise ValueError(
+            f"Could not locate the MSYS2 package-install step: "
+            f"{PACKAGE_STEP_HEADING!r}."
+        )
+
+    # Do not drift into a later step if the expected command is missing.
+    next_step = re.search(
+        r"(?m)^[ \t]*5\.\s",
+        markdown[heading.end():],
+    )
+    section_end = heading.end() + next_step.start() if next_step else len(markdown)
+    section = markdown[heading.end():section_end]
+    block = re.search(
+        r"(?ms)(^[ \t]*```bash[ \t]*\n)(.*?)(\n[ \t]*```[ \t]*$)",
+        section,
+    )
+    if block is None:
+        raise ValueError(
+            "Could not locate a fenced bash command within the MSYS2 "
+            "package-install step."
+        )
+
+    # Rebase the match offsets to the original Markdown string.
+    start = heading.end() + block.start()
+    end = heading.end() + block.end()
+    return _OffsetMatch(
+        start, end, block.group(1), block.group(2), block.group(3)
+    )
+
+
+class _OffsetMatch:
+    def __init__(self, start: int, end: int, prefix: str, body: str, suffix: str):
+        self.start_offset = start
+        self.end_offset = end
+        self.prefix = prefix
+        self.body = body
+        self.suffix = suffix
+
+    def start(self, group: int = 0) -> int:
+        return self.start_offset if group == 0 else self.start_offset + len(self.prefix)
+
+    def end(self, group: int = 0) -> int:
+        return self.end_offset if group == 0 else self.end_offset - len(self.suffix)
 
 
 def prepare_documentation(docs_root: Path) -> bool:
@@ -34,14 +87,9 @@ def prepare_documentation(docs_root: Path) -> bool:
         raise FileNotFoundError(f"Staged MSYS2 documentation not found: {readme}")
 
     markdown = readme.read_text(encoding="utf-8")
-    pattern = re.compile(
-        r"(?ms)(Install these packages:\s*\n\s*```bash\s*\n)(.*?)(\n\s*```)",
-    )
-    match = pattern.search(markdown)
-    if match is None:
-        raise ValueError("Could not locate the fenced 'Install these packages' command.")
+    match = _find_package_command_block(markdown)
 
-    current = match.group(2)
+    current = match.body
     replacement = PACKAGE_COMMAND
     for package in REQUIRED_PACKAGES:
         if package not in replacement:
@@ -54,7 +102,7 @@ def prepare_documentation(docs_root: Path) -> bool:
     if current.strip() == replacement.strip():
         return False
 
-    updated = markdown[: match.start(2)] + replacement + markdown[match.end(2) :]
+    updated = markdown[: match.start(1)] + replacement + markdown[match.end(1) :]
     readme.write_text(updated, encoding="utf-8", newline="\n")
     return True
 
