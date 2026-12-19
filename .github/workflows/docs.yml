@@ -71,6 +71,9 @@ jobs:
       - name: Add EnCarve icon to PDF running header
         run: python tools/docs/add_pdf_header_logo.py --pdf site/pdf/EnCarve-Documentation.pdf
 
+      - name: Fix external cover documentation hyperlink
+        run: python tools/docs/fix_pdf_cover_documentation_link.py --pdf site/pdf/EnCarve-Documentation.pdf
+
       - name: Validate PDF text integrity and layout
         run: python tools/docs/validate_pdf_layout.py --pdf site/pdf/EnCarve-Documentation.pdf
 
