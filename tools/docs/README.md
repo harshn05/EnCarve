@@ -1,45 +1,22 @@
 # Documentation Website
 
-The repository is the source of truth. `tools/docs/build_docs.py` recursively
-discovers `.md` files anywhere in the repository, preserving their relative
-folder structure. The root `README.md` becomes the website home page. Nested
-`README.md` files become section index pages.
+The repository is the source of truth. `tools/docs/build_docs.py` recursively discovers `.md` files anywhere in the repository, preserving their relative folder structure. The root `README.md` becomes the website home page. Nested `README.md` files become section index pages.
 
-Discovery uses a pruned top-down directory walk. Generated and cache directories
-are removed from the walk before descent. The Markdown inventory is collected
-once and reused for navigation generation and documentation staging.
+Discovery uses a pruned top-down directory walk. Generated and cache directories are removed from the walk before descent. The Markdown inventory is collected once and reused for navigation generation and documentation staging.
 
-The generated root `docs/` directory is disposable build output. It is excluded
-from discovery, while nested source directories named `docs` remain included.
-Every build deletes and recreates the generated root `docs/` directory.
+The generated root `docs/` directory is disposable build output. It is excluded from discovery, while nested source directories named `docs` remain included. Every build deletes and recreates the generated root `docs/` directory.
 
-Locally referenced images and other assets are copied when their paths resolve
-inside the repository. Remote URLs are left unchanged.
+Locally referenced images and other assets are copied when their paths resolve inside the repository. Remote URLs are left unchanged.
 
-The same staging command also installs the website branding assets and
-stylesheet into the generated `docs/` tree. Their persistent sources live under
-`tools/docs/assets/` and `tools/docs/site.css`; they are never stored manually
-inside the disposable `docs/` directory. The EnCarve header mark uses an
-optimized PNG, while the browser favicon uses a multi-resolution ICO. MkDocs
-resolves both paths relative to `docs_dir`, so the same configuration works
-with the local preview server and the GitHub Pages project-site base path.
+The same staging command also installs the website branding assets and stylesheet into the generated `docs/` tree. Their persistent sources live under `tools/docs/assets/` and `tools/docs/site.css`; they are never stored manually inside the disposable `docs/` directory. The EnCarve header mark uses an optimized PNG, while the browser favicon uses a multi-resolution ICO. MkDocs resolves both paths relative to `docs_dir`, so the same configuration works with the local preview server and the GitHub Pages project-site base path.
 
 ## Navigation ordering
 
-`tools/docs/docs-order.yml` optionally controls the order shown in MkDocs and
-the consolidated PDF. Its default is `auto`, which leaves native MkDocs
-automatic navigation unchanged. Markdown discovery and staging remain
-recursive in every mode, so the manifest does not control which files are
-included.
+`tools/docs/docs-order.yml` optionally controls the order shown in MkDocs and the consolidated PDF. Its default is `auto`, which leaves native MkDocs automatic navigation unchanged. Markdown discovery and staging remain recursive in every mode, so the manifest does not control which files are included.
 
-Set `defaults.ordering` to `auto`, `manual`, or `mixed`. Manual mode requires
-every discovered Markdown document to be listed. Mixed mode places explicitly
-ordered entries first and appends unlisted pages in path order. Entries support
-`title`, `source`, `pages`, and nested `children`.
+Set `defaults.ordering` to `auto`, `manual`, or `mixed`. Manual mode requires every discovered Markdown document to be listed. Mixed mode places explicitly ordered entries first and appends unlisted pages in path order. Entries support `title`, `source`, `pages`, and nested `children`.
 
-When explicit navigation is requested, the build creates the temporary
-`mkdocs.generated.yml` configuration. It is generated output and must not be
-edited or committed. With auto ordering, the normal `mkdocs.yml` is used.
+When explicit navigation is requested, the build creates the temporary `mkdocs.generated.yml` configuration. It is generated output and must not be edited or committed. With auto ordering, the normal `mkdocs.yml` is used.
 
 ## Local preview
 
@@ -51,16 +28,23 @@ if exist mkdocs.generated.yml (python -m mkdocs serve --config-file mkdocs.gener
 
 ## Generate a consolidated PDF locally
 
-Run `Build-PDF.cmd` from CMD at the repository root. It installs documentation
-and PDF requirements, ensures Playwright Chromium is installed, stages the
-repository Markdown, and builds the consolidated PDF.
+Run `Build-PDF.cmd` from CMD at the repository root. The script performs the following sequence:
+
+1. Installs the website and PDF documentation dependencies.
+2. Runs the documentation regression test suite.
+3. Ensures Playwright Chromium is installed.
+4. Stages repository Markdown, generates navigation when configured, copies local assets, and prepares the staged documentation for PDF output.
+5. Builds the consolidated site and PDF with MkDocs.
+6. Adds the centered, clickable source-commit header to the generated PDF.
+7. Adds the EnCarve logo to the PDF header and runs the PDF layout validator.
+
+The PDF build also prepares the staged MSYS2 package-install command for reliable line wrapping. This preparation changes generated files under `docs/`, not the repository's source Markdown.
 
 Local output: `site\pdf\EnCarve-Documentation.pdf`
 
 ## Online reference manual
 
-The GitHub Actions documentation workflow generates the consolidated PDF and
-publishes it with the website:
+The GitHub Actions documentation workflow generates the consolidated PDF and publishes it with the website:
 
 https://harshn05.github.io/EnCarve/pdf/EnCarve-Documentation.pdf
 
@@ -72,8 +56,6 @@ Run `Tests\Documentation\Run-Tests.cmd` from the repository root.
 
 ## Deployment
 
-Every push to `main` triggers `.github/workflows/docs.yml`. The workflow stages
-Markdown, builds the MkDocs Material site and reference PDF, and deploys both
-to GitHub Pages.
+Every push to `main` triggers `.github/workflows/docs.yml`. The workflow stages Markdown, builds the MkDocs Material site and reference PDF, and deploys both to GitHub Pages.
 
 Set repository Settings → Pages → Build and deployment → Source to **GitHub Actions**.

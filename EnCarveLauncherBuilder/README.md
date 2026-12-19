@@ -2,6 +2,10 @@
 
 This project builds a native Win32 launcher for EnCarve.
 
+## Runtime prerequisite
+
+**The directory containing `EnCarve.exe` must be writable by the user who launches it.** On every launch, the executable extracts the embedded CMD launchers beside itself and overwrites any existing copies. If the executable directory is read-only, launcher startup may fail when those files cannot be written.
+
 The launcher embeds the following resources directly into `EnCarve.exe`:
 
 - `EnCarve.cmd`
