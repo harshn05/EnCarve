@@ -65,16 +65,18 @@
   margin: 0.35rem 0.45rem 0.2rem 0;
 }
 
-/* Keep the secondary hero button readable in both color schemes. */
+/* Secondary hero button: readable in light and dark modes. */
 .encarve-home-hero .md-button:not(.md-button--primary) {
-  color: var(--md-default-fg-color);
-  border-color: var(--md-default-fg-color--light);
+  color: var(--md-default-fg-color) !important;
+  border-color: var(--md-default-fg-color--light) !important;
+  background-color: transparent !important;
 }
 
 .encarve-home-hero .md-button:not(.md-button--primary):hover,
 .encarve-home-hero .md-button:not(.md-button--primary):focus-visible {
-  color: var(--md-accent-fg-color);
-  border-color: var(--md-accent-fg-color);
+  color: #18bfd2 !important;
+  border-color: #18bfd2 !important;
+  background-color: transparent !important;
 }
 
 .encarve-architecture-preview {
