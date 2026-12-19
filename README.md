@@ -379,7 +379,7 @@ call "%ENCARVE_BASE%\_Toolchains\loadenv_DotNet.cmd"
 
 EnCarve is built locally from this source repository. There are no prebuilt runtime bundles or public binary releases to download.
 
-For a complete first-run walkthrough using the Minimal EnCarve-Base and EnCarve-Python builds, see the **[EnCarve First-Run Guide](GETTING-STARTED.md)**.
+For a complete first-run walkthrough using the Minimal EnCarve-Base, EnCarve-MSYS2, and EnCarve-Python builds, see the **[EnCarve First-Run Guide](GETTING-STARTED.md)**.
 
 ### 1. Get the source
 
