@@ -13,11 +13,21 @@ SPEC.loader.exec_module(build_docs)
 
 
 class EditorialCleanupTests(unittest.TestCase):
-    def test_verification_provenance_identifies_former_repository(self):
+    def test_verification_record_uses_current_project_evidence_only(self):
         text = (ROOT / "tools" / "docs" / "FIRST-RUN-VERIFICATION.md").read_text(encoding="utf-8")
-        self.assertIn("ea781a792821522781f035e82e788bbf319fda10", text)
-        self.assertIn("e816c89b45c5c5dd135ec3ba5a2e5ab3e71513f4", text)
-        self.assertIn("These commits are in the former repository: `github.com/harshn05/WinDev-Builds`.", text)
+        internal = (ROOT / "tools" / "docs" / "verification-evidence-internal.txt").read_text(encoding="utf-8")
+
+        for document in (text, internal):
+            self.assertNotIn("windev", document.casefold())
+            self.assertNotIn("WinDev-Builds", document)
+
+        self.assertIn("EnCarve-Base (Minimal) + EnCarve-MSYS2 (Minimal) + EnCarve-Python (Minimal)", text)
+        self.assertIn("Approx. 654 MB", text)
+        self.assertIn("4.5 min", text)
+        self.assertIn("EnCarve-Base (Minimal)", internal)
+        self.assertIn("EnCarve-MSYS2 (Minimal)", internal)
+        self.assertIn("EnCarve-Python (Minimal)", internal)
+        self.assertIn("19 December 2026", internal)
 
     def test_technical_overview_uses_consistency_and_human_readable_breadcrumb(self):
         path = ROOT / "tools" / "docs" / "EnCarve-Technical-Overview.md"
