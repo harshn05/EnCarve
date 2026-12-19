@@ -25,6 +25,7 @@ Build a portable, Linux-inspired workspace for scientific computing, C/C++, Pyth
 
 [Get started](GETTING-STARTED.md){ .md-button .md-button--primary }
 [Explore the architecture](tools/docs/EnCarve-Technical-Overview.md){ .md-button }
+[PDF Reference Manual](https://harshn05.github.io/EnCarve/pdf/EnCarve-Documentation.pdf){ .md-button }
 
 </section>
 
@@ -83,16 +84,6 @@ For the full procedure and troubleshooting, follow the [First-Run Guide](GETTING
 | **Combined** | **Minimal + Minimal** | **405 MB** |
 
 This is an observed deployed-directory footprint from one recorded Windows 11 system, not a universal minimum disk-space requirement. It excludes build downloads, caches, temporary work, and other build-time storage. Actual sizes can vary with upstream versions and selected components. See the [First-Run Verification Record](tools/docs/FIRST-RUN-VERIFICATION.md) for the evidence and its limitations.
-
----
-
-## EnCarve Reference Manual
-
-The complete EnCarve documentation is also available as a single PDF for offline reading, printing, and reference.
-
-<strong><a class="no-pdf" href="https://harshn05.github.io/EnCarve/pdf/EnCarve-Documentation.pdf">Download the EnCarve Reference Manual (PDF)</a></strong>
-
-The PDF is regenerated and published automatically with the documentation website. Publishing documentation does not imply distribution of prebuilt runtime modules.
 
 ---
 
