@@ -56,7 +56,7 @@ if errorlevel 1 goto :error
 if not exist "site\pdf\EnCarve-Documentation.pdf" goto :missing
 
 echo.
-echo [6/7] Adding clickable PDF metadata...
+echo [6/7] Adding centered clickable source-commit header...
 python tools/docs/add_pdf_commit_header.py --pdf site/pdf/EnCarve-Documentation.pdf
 if errorlevel 1 goto :error
 
