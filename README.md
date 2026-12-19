@@ -41,17 +41,21 @@ Build a portable, Linux-inspired workspace for scientific computing, C/C++, Pyth
 
 ## Quick Start
 
-EnCarve is built locally from this source repository. There are no prebuilt runtime bundles or public binary releases to download. The shortest verified first-run path is to build **EnCarve-Base (Minimal)** and **EnCarve-Python (Minimal)**, deploy them together, and launch the native executable.
+EnCarve is built locally from this source repository. There are no prebuilt runtime bundles or public binary releases to download.
+
+The recommended starter configuration consists of **EnCarve-Base (Minimal) + EnCarve-MSYS2 (Minimal) + EnCarve-Python (Minimal)**. Together, these modules provide the common Base environment, MSYS2 shell and `pacman` package manager, and a dedicated WinPython runtime with `pip`.
 
 **Start here:**
 
-- [EnCarve First-Run Guide](GETTING-STARTED.md) — complete step-by-step instructions, including prerequisites and verification.
-- [First-Run Verification Record](tools/docs/FIRST-RUN-VERIFICATION.md) — recorded build IDs, validation results, deployment outcome, and observed footprint.
+- [EnCarve First-Run Guide](GETTING-STARTED.md) — step-by-step instructions for building, deploying, launching, and checking the recommended three-module environment.
+- [First-Run Verification Record](tools/docs/FIRST-RUN-VERIFICATION.md) — currently available build measurements, their evidence sources, and the limitations of the existing verification evidence.
 - [EnCarve Command Reference](COMMAND-REFERENCE.md) — builder, deployment, packaging, testing, and documentation commands.
 
-### Minimal Base + Python path
+### Recommended Minimal starter configuration
 
-On a fresh Windows x64 checkout, first install 7-Zip and make sure `7z.exe` is available on `PATH` (or place `7z.exe` and `7z.dll` in `EnCarve-Base\_Tools\`). The Base Minimal build needs it to extract selected MSYS2 utility packages. The builders bootstrap their shared build-time CPython runtime automatically; a separate system Python installation is not required.
+On a fresh Windows x64 checkout, install 7-Zip and make sure `7z.exe` is available on `PATH` (or place `7z.exe` and `7z.dll` in `EnCarve-Base\_Tools\`). The Base Minimal build needs it to extract selected MSYS2 utility packages.
+
+The builders bootstrap their shared build-time CPython runtime automatically. A separate system Python installation is not required.
 
 Run the following from Command Prompt:
 
@@ -60,31 +64,48 @@ git clone https://github.com/harshn05/EnCarve.git
 cd EnCarve
 
 Builders\EnCarve-Base\Build\Build.cmd build
+Builders\EnCarve-MSYS2\Build\Build.cmd build
 Builders\EnCarve-Python\Build\Build.cmd build
 
 Deploy.cmd
 EnCarve\EnCarve.exe
 ```
 
-In the launched EnCarve terminal, use **Alt+P** to activate Python, then verify it:
+In the launched EnCarve terminal, verify the MSYS2 environment:
+
+```bash
+pacman --version
+```
+
+Use **Alt+P** to activate Python, then verify the dedicated Python runtime:
 
 ```bat
 python --version
+python -m pip --version
 where python
 python -c "import sys; print(sys.executable)"
 ```
 
-For the full procedure and troubleshooting, follow the [First-Run Guide](GETTING-STARTED.md).
+The Python interpreter should resolve inside the staged EnCarve-Python module, rather than the shared build-time CPython runtime.
 
-### Observed Minimal deployment footprint
+For the complete procedure, including deployment checks and troubleshooting, follow the [First-Run Guide](GETTING-STARTED.md).
 
-| Component | Build mode | Approximate deployed size |
-|---|---|---:|
-| EnCarve-Base | Minimal | 330 MB |
-| EnCarve-Python | Minimal | 75 MB |
-| **Combined** | **Minimal + Minimal** | **405 MB** |
+### Observed Minimal build measurements
 
-This is an observed deployed-directory footprint from one recorded Windows 11 system, not a universal minimum disk-space requirement. It excludes build downloads, caches, temporary work, and other build-time storage. Actual sizes can vary with upstream versions and selected components. See the [First-Run Verification Record](tools/docs/FIRST-RUN-VERIFICATION.md) for the evidence and its limitations.
+The currently recorded Minimal build measurements are:
+
+| Module | Approx. build time | Approx. reported size |
+|---|---:|---:|
+| EnCarve-Base | 1 min | 327 MB |
+| EnCarve-MSYS2 | 2.5 min | 252 MB |
+| EnCarve-Python | 1 min | 75 MB |
+| **Recommended starter set** | **4.5 min** | **Approx. 654 MB** |
+
+These totals are arithmetic sums of the individual module measurements. They are not measured combined deployment footprints, download sizes, or guarantees of actual build time.
+
+The measurements were reported using cached downloads. The available screenshots do not contain build IDs, manifests, validation results, or evidence of a combined three-module deployment. Therefore, they should be treated as preliminary build observations, not as proof of a verified first-run installation.
+
+See the [First-Run Verification Record](tools/docs/FIRST-RUN-VERIFICATION.md) for the evidence and its limitations. A fresh verification run is required before claiming successful integrated deployment.
 
 ---
 
