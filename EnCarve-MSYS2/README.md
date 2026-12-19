@@ -36,7 +36,8 @@ The following numbered steps describe the procedure used before the Builder exis
 
 The original manual procedure began with installing MSYS2 into the EnCarve-MSYS2 location, then configuring the shell, updating the system, installing packages, and applying the environment-specific fixes described below.
 
-1. Install msys2 here
+1. Install msys2 here (into the designated EnCarve-MSYS2 directory). Complete the initial installation and open the MSYS2 shell before proceeding with the configuration steps below.
+   
 1. Add the following content to /etc/profile
 
    ```bash
@@ -113,7 +114,7 @@ The original manual procedure began with installing MSYS2 into the EnCarve-MSYS2
     ```
 
 1. Clear the pacman cache located in `/var/cache/pacman/pkg/`.
-1. This directory roughly looks like:
+1. This directory roughly looks like: (historical installation snapshot)
 
     ```text
     .
