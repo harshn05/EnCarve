@@ -25,7 +25,7 @@ Build a portable, Linux-inspired workspace for scientific computing, C/C++, Pyth
 
 [Get started](GETTING-STARTED.md){ .md-button .md-button--primary }
 [Explore the architecture](tools/docs/EnCarve-Technical-Overview.md){ .md-button }
-[PDF Reference Manual](https://harshn05.github.io/EnCarve/pdf/EnCarve-Documentation.pdf){ .md-button }
+[PDF Reference Manual](https://harshn05.github.io/EnCarve/pdf/EnCarve-Documentation.pdf){ .md-button .no-pdf }
 
 </section>
 

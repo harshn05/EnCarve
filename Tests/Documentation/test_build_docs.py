@@ -231,8 +231,13 @@ class PdfSelfLinkTests(unittest.TestCase):
         readme = (build_docs.REPOSITORY_ROOT / "README.md").read_text(encoding="utf-8")
         self.assertRegex(
             readme,
-            r'<a class="no-pdf" href="[^"]+">Download the EnCarve Reference Manual \(PDF\)</a>',
+            r'\[PDF Reference Manual\]\(https://harshn05\.github\.io/EnCarve/pdf/EnCarve-Documentation\.pdf\)\{[^}]*\.md-button[^}]*\}',
         )
+        pdf_css = (build_docs.REPOSITORY_ROOT / "tools" / "docs" / "pdf.css").read_text(encoding="utf-8")
+        print_rules = pdf_css.split("@media print", 1)[1]
+        self.assertIn(".md-typeset .encarve-home-hero,", print_rules)
+        self.assertIn(".md-typeset .encarve-architecture-preview", print_rules)
+        self.assertIn("display: none !important;", print_rules)
 
     def test_pdf_stylesheet_hides_only_elements_marked_no_pdf(self):
         css = (build_docs.REPOSITORY_ROOT / "tools" / "docs" / "pdf.css").read_text(encoding="utf-8")
