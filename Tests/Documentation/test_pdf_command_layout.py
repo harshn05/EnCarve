@@ -37,24 +37,24 @@ class PdfCommandLayoutTests(unittest.TestCase):
                 f"Code line {number} is too long for reliable PDF rendering: {line}",
             )
 
-    def test_module_summary_tables_use_markdown_html_wrappers(self):
-        for path in (ROOT_README, TECHNICAL_OVERVIEW):
-            markdown = path.read_text(encoding="utf-8")
-            self.assertEqual(markdown.count('<div class="module-summary-table" markdown="1">'), 2)
-            self.assertEqual(markdown.count("</div>"), 2)
-            self.assertNotIn("{: .module-summary-table", markdown)
+    def test_module_summary_tables_use_github_compatible_html_tables(self):
+        root_markdown = ROOT_README.read_text(encoding="utf-8")
+        overview_markdown = TECHNICAL_OVERVIEW.read_text(encoding="utf-8")
 
-            lines = markdown.splitlines()
-            for index, line in enumerate(lines):
-                if line == '<div class="module-summary-table" markdown="1">':
-                    self.assertEqual(lines[index + 1], "")
-                    self.assertTrue(lines[index + 2].startswith("|"))
-                    closing = next(
-                        (position for position in range(index + 2, len(lines)) if lines[position] == "</div>"),
-                        None,
-                    )
-                    self.assertIsNotNone(closing)
-                    self.assertTrue(lines[closing - 1].startswith("|"))
+        # GitHub does not process Markdown tables nested inside HTML divs.
+        self.assertEqual(root_markdown.count('<div class="module-summary-table">'), 2)
+        self.assertEqual(root_markdown.count("<table>"), 2)
+        self.assertEqual(root_markdown.count("</table>"), 2)
+        self.assertNotIn('<div class="module-summary-table" markdown="1">', root_markdown)
+
+        # The MkDocs-only Technical Overview intentionally retains its
+        # Markdown-in-HTML wrappers.
+        self.assertEqual(
+            overview_markdown.count('<div class="module-summary-table" markdown="1">'),
+            2,
+        )
+        self.assertEqual(overview_markdown.count("</div>"), 2)
+        self.assertNotIn("{: .module-summary-table", overview_markdown)
 
     def test_pdf_css_scopes_no_wrap_to_summary_table_first_columns(self):
         css = PDF_CSS.read_text(encoding="utf-8")
@@ -84,7 +84,7 @@ class PdfCommandLayoutTests(unittest.TestCase):
         markdown = MSYS2_README.read_text(encoding="utf-8")
         block = fenced_block_after(markdown, "Install these packages")
         self.assert_lines_fit_pdf_code_width(block)
-        joined = re.sub(r"\\\\\\n\\s*", "", block)
+        joined = re.sub(r"\\\\\\n\s*", "", block)
         for package in (
             "mingw-w64-ucrt-x86_64-{vtk,itk,muparser",
             "gcc-fortran",
@@ -103,7 +103,7 @@ class PdfCommandLayoutTests(unittest.TestCase):
             markdown,
             re.DOTALL,
         )
-        blocks = [textwrap.dedent(block).strip("\\n") for block in blocks]
+        blocks = [textwrap.dedent(block).strip("\n") for block in blocks]
         sed_blocks = [block for block in blocks if block.startswith("sed -i")]
         self.assertEqual(len(sed_blocks), 3)
 
@@ -115,7 +115,7 @@ class PdfCommandLayoutTests(unittest.TestCase):
         for block, expected in zip(sed_blocks, expected_expressions):
             self.assert_lines_fit_pdf_code_width(block)
             self.assertIn("\\\n", block)
-            joined = block.replace("\'\\\n\'", "")
+            joined = block.replace("'\\\n'", "")
             self.assertIn("'" + expected + "'", joined)
 
     def test_sed_examples_keep_each_expression_semantically_contiguous(self):
@@ -131,10 +131,10 @@ class PdfCommandLayoutTests(unittest.TestCase):
         for block in sed_blocks:
             self.assert_lines_fit_pdf_code_width(block)
         for block in (sed_blocks[0], sed_blocks[2]):
-            joined = block.replace("\'\\\n\'", "")
+            joined = block.replace("'\\\n'", "")
             self.assertEqual(joined.count("'"), 2)
-        first_expression = sed_blocks[0].replace("\'\\\n\'", "")
-        third_expression = sed_blocks[2].replace("\'\\\n\'", "")
+        first_expression = sed_blocks[0].replace("'\\\n'", "")
+        third_expression = sed_blocks[2].replace("'\\\n'", "")
         self.assertIn("hdf5_cpp-shared;hdf5-shared;hdf5_hl-shared", first_expression)
         self.assertIn('"hdf5_cpp;hdf5;hdf5_hl"/g', first_expression)
         self.assertIn("hdf5_cpp-shared;hdf5-shared;hdf5_hl-shared", third_expression)
