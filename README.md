@@ -23,9 +23,9 @@ The runtime is organized into independently maintained modules. Each module can 
 
 Build a portable, Linux-inspired workspace for scientific computing, C/C++, Python, .NET, and multiple native toolchains. EnCarve assembles independently maintained components locally, then brings them together through shared environment loaders and one launcher.
 
-[Get started](GETTING-STARTED.md){ .md-button .md-button--primary }
-[Explore the architecture](tools/docs/EnCarve-Technical-Overview.md){ .md-button }
-[PDF Reference Manual](https://harshn05.github.io/EnCarve/pdf/EnCarve-Documentation.pdf){ .md-button .no-pdf }
+[![Get started](https://img.shields.io/badge/Get_Started-1976D2?style=for-the-badge)](GETTING-STARTED.md)
+[![Explore the architecture](https://img.shields.io/badge/Explore_the_Architecture-455A64?style=for-the-badge)](tools/docs/EnCarve-Technical-Overview.md)
+[![PDF Reference Manual](https://img.shields.io/badge/PDF_Reference_Manual-B71C1C?style=for-the-badge)](https://harshn05.github.io/EnCarve/pdf/EnCarve-Documentation.pdf)
 
 </section>
 
