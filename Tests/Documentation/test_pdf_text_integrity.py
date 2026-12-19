@@ -54,6 +54,40 @@ class PdfTextIntegrityTests(unittest.TestCase):
             self.assertIn(package, source)
         self.assertIn("unrar\\s+\\\\", source)
 
+    def test_quick_start_pdf_links_are_required_and_ordered_within_section(self):
+        validator = load_module(VALIDATOR_PATH, "validate_pdf_layout_quick_start")
+        # Earlier references elsewhere in the manual must not affect this section.
+        good = (
+            "Related documentation\n"
+            "EnCarve Command Reference\n"
+            "EnCarve First-Run Guide\n"
+            "Quick Start\n"
+            "EnCarve First-Run Guide\n"
+            "First-Run Verification Record\n"
+            "EnCarve Command Reference\n"
+            "Minimal Base + Python path\n"
+        )
+        self.assertEqual(validator.quick_start_link_errors(good), [])
+
+        reversed_items = (
+            "Quick Start\n"
+            "EnCarve Command Reference\n"
+            "First-Run Verification Record\n"
+            "EnCarve First-Run Guide\n"
+            "Minimal Base + Python path\n"
+        )
+        self.assertIn(
+            "Quick Start navigation items are not in their documented order.",
+            validator.quick_start_link_errors(reversed_items),
+        )
+
+    def test_quick_start_links_are_separated_from_intro_paragraph(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn(
+            "**Start here:**\n\n- [EnCarve First-Run Guide]",
+            readme,
+        )
+
     def test_github_pages_build_runs_pdf_integrity_validation(self):
         workflow = WORKFLOW_PATH.read_text(encoding="utf-8")
         self.assertIn("python tools/docs/prepare_pdf_content.py --docs-root docs", workflow)

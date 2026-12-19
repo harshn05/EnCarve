@@ -29,6 +29,46 @@ REQUIRED_MSYS2_PACKAGES = (
     "git-gui",
     "clang-tools-extra",
 )
+QUICK_START_LINK_LABELS = (
+    "EnCarve First-Run Guide",
+    "First-Run Verification Record",
+    "EnCarve Command Reference",
+)
+
+
+def quick_start_link_errors(full_text: str) -> list[str]:
+    """Check Quick Start links only within their own PDF section.
+
+    Other sections may legitimately mention these links in a different order.
+    PDF text extraction preserves creator order, so scope this check to the
+    bounded Quick Start section rather than searching the entire document.
+    """
+    heading = re.search(r"(?m)^\s*Quick Start\s*$", full_text)
+    if heading is None:
+        return ["Could not locate the Quick Start section in the PDF."]
+
+    section_start = heading.end()
+    next_heading = re.search(
+        r"(?m)^\s*Minimal Base \+ Python path\s*$",
+        full_text[section_start:],
+    )
+    section_end = (
+        section_start + next_heading.start()
+        if next_heading is not None
+        else len(full_text)
+    )
+    section_text = full_text[section_start:section_end]
+
+    positions = [section_text.find(label) for label in QUICK_START_LINK_LABELS]
+    errors = []
+    for label, position in zip(QUICK_START_LINK_LABELS, positions):
+        if position < 0:
+            errors.append(f"Quick Start navigation item is missing from the PDF: {label}")
+
+    present = [position for position in positions if position >= 0]
+    if len(present) == len(QUICK_START_LINK_LABELS) and present != sorted(present):
+        errors.append("Quick Start navigation items are not in their documented order.")
+    return errors
 
 
 def validate_pdf(pdf_path: Path) -> list[str]:
@@ -52,6 +92,8 @@ def validate_pdf(pdf_path: Path) -> list[str]:
             errors.append(
                 "PDF text contains Unicode replacement characters (U+FFFD)."
             )
+
+        errors.extend(quick_start_link_errors(full_text))
 
         for marker in VISIBLE_MARKERS:
             if marker in full_text:
@@ -101,7 +143,7 @@ def main() -> int:
 
     print(
         "PDF validation passed: text integrity, MSYS2 package command, "
-        "and module-summary content are intact."
+        "Quick Start links, and module-summary content are intact."
     )
     return 0
 

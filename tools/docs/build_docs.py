@@ -46,6 +46,12 @@ def breadcrumb_for(source: Path, root: Path = REPOSITORY_ROOT, title: str | None
     file_label = title or Path(filename).stem.replace("_", " ").replace("-", " ").title()
     if relative.casefold() == "readme.md":
         return ["EnCarve", "EnCarve Overview"], relative
+    part_one_documents = {
+        "tools/docs/encarve-technical-overview.md": title or "EnCarve Technical Overview",
+        "tools/docs/first-run-verification.md": title or "First-Run Verification",
+    }
+    if relative.casefold() in part_one_documents:
+        return ["EnCarve", "EnCarve Overview", part_one_documents[relative.casefold()]], relative
     if directories and directories[0].casefold() == "builders":
         module = directories[1] if len(directories) > 1 else "Builders"
         labels = ["EnCarve", "EnCarve Builders", f"{module} Builder"]

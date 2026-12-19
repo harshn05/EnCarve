@@ -143,6 +143,22 @@ class BreadcrumbTests(unittest.TestCase):
             self.assertEqual(build_docs.breadcrumb_for(history, root)[0], ["EnCarve", "EnCarve Runtime Modules", "EnCarve-MSYS2", "Evolution"])
             self.assertEqual(build_docs.breadcrumb_for(nested, root)[0], ["EnCarve", "EnCarve-Base Components", "Command-Line Utilities", "MSYS2 Utilities", "Component Guide"])
 
+    def test_part_one_documents_use_overview_breadcrumbs(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            technical = root / "tools" / "docs" / "EnCarve-Technical-Overview.md"
+            verification = root / "tools" / "docs" / "FIRST-RUN-VERIFICATION.md"
+            technical.parent.mkdir(parents=True)
+            expected = ["EnCarve", "EnCarve Overview"]
+            self.assertEqual(
+                build_docs.breadcrumb_for(technical, root, title="EnCarve Technical Overview")[0],
+                expected + ["EnCarve Technical Overview"],
+            )
+            self.assertEqual(
+                build_docs.breadcrumb_for(verification, root)[0],
+                expected + ["First-Run Verification"],
+            )
+
 
 class DocumentTitleTests(unittest.TestCase):
     def test_front_matter_title_has_highest_priority(self):

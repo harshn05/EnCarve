@@ -44,6 +44,7 @@ Build a portable, Linux-inspired workspace for scientific computing, C/C++, Pyth
 EnCarve is built locally from this source repository. There are no prebuilt runtime bundles or public binary releases to download. The shortest verified first-run path is to build **EnCarve-Base (Minimal)** and **EnCarve-Python (Minimal)**, deploy them together, and launch the native executable.
 
 **Start here:**
+
 - [EnCarve First-Run Guide](GETTING-STARTED.md) — complete step-by-step instructions, including prerequisites and verification.
 - [First-Run Verification Record](tools/docs/FIRST-RUN-VERIFICATION.md) — recorded build IDs, validation results, deployment outcome, and observed footprint.
 - [EnCarve Command Reference](COMMAND-REFERENCE.md) — builder, deployment, packaging, testing, and documentation commands.
