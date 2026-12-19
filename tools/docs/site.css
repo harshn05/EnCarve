@@ -36,7 +36,6 @@
   }
 }
 
-
 /* Homepage introduction and architecture preview. */
 .encarve-home-hero {
   margin: 1.5rem 0 1.25rem;
@@ -64,6 +63,18 @@
 
 .encarve-home-hero .md-button {
   margin: 0.35rem 0.45rem 0.2rem 0;
+}
+
+/* Keep the secondary hero button readable in both color schemes. */
+.encarve-home-hero .md-button:not(.md-button--primary) {
+  color: var(--md-default-fg-color);
+  border-color: var(--md-default-fg-color--light);
+}
+
+.encarve-home-hero .md-button:not(.md-button--primary):hover,
+.encarve-home-hero .md-button:not(.md-button--primary):focus-visible {
+  color: var(--md-accent-fg-color);
+  border-color: var(--md-accent-fg-color);
 }
 
 .encarve-architecture-preview {
