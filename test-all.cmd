@@ -20,7 +20,8 @@ rem      4. EnCarve-ToolChains
 rem      5. EnCarve-DotNet
 rem      6. ThirdPartyNotices
 rem      7. Documentation
-rem      8. Shared CPython contract (PowerShell)
+rem      8. Orchestration
+rem      9. Shared CPython contract (PowerShell)
 rem
 rem  Exit codes:
 rem      0 = All test groups passed
@@ -92,7 +93,7 @@ rem ------------------------------------------------------------
 rem  4. Define Python test suites
 rem ------------------------------------------------------------
 
-set "SUITES=Builders\EnCarve-Base\Build\tests Builders\EnCarve-MSYS2\Build\tests Builders\EnCarve-Python\Build\tests Builders\EnCarve-ToolChains\Build\tests Builders\EnCarve-DotNet\Build\tests ThirdPartyNotices\tests Tests\Documentation"
+set "SUITES=Builders\EnCarve-Base\Build\tests Builders\EnCarve-MSYS2\Build\tests Builders\EnCarve-Python\Build\tests Builders\EnCarve-ToolChains\Build\tests Builders\EnCarve-DotNet\Build\tests ThirdPartyNotices\tests Tests\Documentation Tests\Orchestration"
 
 rem ------------------------------------------------------------
 rem  5. Execute Python unittest suites
