@@ -62,6 +62,34 @@ class EditorialCleanupTests(unittest.TestCase):
         text = (ROOT / "Builders" / "EnCarve-Base" / "Build" / "README.md").read_text(encoding="utf-8")
         self.assertIn("pinned `bootstrap.cmd` for the reproducible normal builder path", text)
 
+    def test_first_run_record_has_stable_commit_provenance_without_commit_count(self):
+        verification = (ROOT / "tools" / "docs" / "FIRST-RUN-VERIFICATION.md").read_text(encoding="utf-8")
+        internal = (ROOT / "tools" / "docs" / "verification-evidence-internal.txt").read_text(encoding="utf-8")
+        for document in (verification, internal):
+            self.assertIn("8defbeffbe61c918a72dc7dee0429aadd4825d99", document)
+            self.assertNotIn("0bffd13754a4b67aca9953850ba37398ea66fa34", document)
+            self.assertNotIn("PDF generation commit", document)
+            self.assertIn("PDF regeneration", document)
+            self.assertIn("builder", document.casefold())
+            self.assertIn("runtime", document.casefold())
+            self.assertIn("repeat the relevant verification", document)
+
+    def test_readme_reflects_completed_five_module_minimal_verification(self):
+        text = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("20 December 2026 PASS record", text)
+        self.assertIn("successful build and integrated deployment of all five Minimal modules", text)
+        self.assertNotIn("A fresh verification run is required", text)
+        self.assertNotIn("preliminary build observations", text)
+
+    def test_pdf_markdown_lists_are_separated_from_prose(self):
+        command_reference = (ROOT / "COMMAND-REFERENCE.md").read_text(encoding="utf-8")
+        tools = (ROOT / "EnCarve-Base" / "_Tools" / "README.md").read_text(encoding="utf-8")
+        verification = (ROOT / "tools" / "docs" / "FIRST-RUN-VERIFICATION.md").read_text(encoding="utf-8")
+        self.assertIn("exit code `2`.\n\n- A failed build", command_reference)
+        self.assertIn("It:\n\n- Launches the local", tools)
+        self.assertIn("It defines:\n\n- Package enablement", tools)
+        self.assertIn("The operator additionally confirmed:\n\n-", verification)
+
 
 if __name__ == "__main__":
     unittest.main()

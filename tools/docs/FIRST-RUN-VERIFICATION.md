@@ -2,7 +2,7 @@
 
 **Verification date:** 20 December 2026  
 **Repository:** https://github.com/harshn05/EnCarve  
-**Source commit:** `8defbeffbe61c918a72dc7dee0429aadd4825d99`  
+**Evidence source revision:** `8defbeffbe61c918a72dc7dee0429aadd4825d99`  
 **Profile verified:** All five modules, Minimal mode  
 **Overall result:** PASS
 
@@ -30,14 +30,15 @@ The operator supplied terminal screenshots showing these executable resolutions 
 
 | Environment | Executable selected from EnCarve | Reported version |
 |---|---|---|
-| Python | `EnCarve-Python\\python\\python.exe` | Python 3.14.10 |
-| MinGW | `EnCarve-ToolChains\\mingw64\\bin\\gcc.exe` | GCC 16.2.0 |
-| MSVC | `EnCarve-ToolChains\\msvc\\...\\Hostx64\\x64\\cl.exe` | MSVC toolset 14.52.37025 |
-| .NET | `EnCarve-DotNet\\dotnet.exe` | .NET SDK 11.0.101 |
+| Python | `EnCarve-Python\python\python.exe` | Python 3.14.10 |
+| MinGW | `EnCarve-ToolChains\mingw64\bin\gcc.exe` | GCC 16.2.0 |
+| MSVC | `EnCarve-ToolChains\msvc\...\Hostx64\x64\cl.exe` | MSVC toolset 14.52.37025 |
+| .NET | `EnCarve-DotNet\dotnet.exe` | .NET SDK 11.0.101 |
 
 The screenshots showed EnCarve's staged executable paths ahead of system-installed Python and .NET executables in `where` output.
 
 The operator additionally confirmed:
+
 - The EnCarve launcher starts successfully.
 - All five modules are detected and work together.
 - The configured environment entries are available.
@@ -47,7 +48,7 @@ MSYS2 was also opened and exercised as part of the integrated environment verifi
 
 ## Minimal build measurements
 
-The previously reported build-time and size figures are retained unchanged.
+The following approximate build-time and size figures are carried forward from the earlier project record.
 
 | Module | Approx. build time | Approx. reported size |
 |---|---:|---:|
@@ -96,6 +97,7 @@ This run therefore demonstrates successful operation with the available local ca
 ## Evidence and scope
 
 The verification is based on:
+
 - Five uploaded `Build-Status.json` records.
 - Five corresponding uploaded `Build-Manifest.json` records.
 - Launcher and environment terminal screenshots supplied by the operator.
@@ -105,7 +107,13 @@ The uploaded status records show successful completion and passed builder valida
 
 The operator's sample-code compilation and execution confirmation is recorded as operator attestation. The individual source files, compiler command transcripts, and program output logs were not included in the evidence package.
 
-Build times and sizes remain approximate reported measurements. They are preserved exactly from the existing record as requested; the uploaded manifests do not provide per-module size measurements.
+Build times and sizes remain approximate reported measurements carried forward from the earlier project record. The uploaded manifests do not provide per-module size measurements.
+
+## Verification baseline and maintenance
+
+This verification record is anchored to the EnCarve source revision `8defbeffbe61c918a72dc7dee0429aadd4825d99`, which identifies the builder and runtime source state covered by the supplied build and integration evidence. The PDF generation revision is intentionally not recorded here: rebuilding the documentation or regenerating the PDF does not create a new runtime verification result and should not change this evidence reference.
+
+If a later repository change modifies a builder, runtime module, build configuration, or deployment logic covered by this record, assess the impact and repeat the relevant verification before continuing to rely on this result. Documentation-only changes and PDF regeneration do not, by themselves, invalidate the recorded runtime evidence.
 
 ## Verification conclusion
 

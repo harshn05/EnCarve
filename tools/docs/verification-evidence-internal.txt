@@ -3,7 +3,7 @@ EnCarve First-Run Verification Evidence
 
 Repository: https://github.com/harshn05/EnCarve
 Verification date: 20 December 2026
-Source commit: 8defbeffbe61c918a72dc7dee0429aadd4825d99
+Verification evidence baseline: 8defbeffbe61c918a72dc7dee0429aadd4825d99
 Profile: All five modules, Minimal mode
 Overall result: PASS
 
@@ -105,8 +105,8 @@ Full-mode reference figures, unchanged and not rerun in this verification:
   DotNet: 9 min / 3.6 GB
   All-five arithmetic total: 103 min / approximately 26.9 GB
 
-All time and size figures above are approximate previously reported
-measurements, preserved as requested. The supplied manifests do not include
+All time and size figures above are approximate measurements carried forward
+from the earlier project record. The supplied manifests do not include
 per-module size measurements. Size totals are arithmetic sums, not measured
 combined deployed footprints.
 
@@ -124,6 +124,21 @@ SCOPE AND LIMITATIONS
   verification.
 - No claim is made that this documentation process independently executed
   the user's sample programs.
+
+VERIFICATION BASELINE AND MAINTENANCE
+------------------------------------
+Evidence source revision: 8defbeffbe61c918a72dc7dee0429aadd4825d99
+
+This revision identifies the builder and runtime source state covered by the
+supplied build and integration evidence. Do not record the PDF-generation
+revision here: rebuilding documentation or regenerating the PDF does not
+create a new runtime verification result and must not change this reference.
+
+If a later repository change modifies a builder, runtime module, build
+configuration, or deployment logic covered by this record, assess the impact
+and repeat the relevant verification before relying on this result.
+Documentation-only changes and PDF regeneration do not, by themselves,
+invalidate the recorded runtime evidence.
 
 CONCLUSION
 ----------

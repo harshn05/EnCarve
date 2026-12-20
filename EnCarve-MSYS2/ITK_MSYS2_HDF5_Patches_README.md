@@ -371,7 +371,7 @@ libhdf5_hl.dll.a
 
 ## Result
 
-After the three patches and a clean CMake configuration:
+Applying the three compatibility patches and configuring CMake from a clean build directory produces the dependency chain shown below. The corrected library names are resolved through the installed ITK metadata, so generated build files no longer need manual edits:
 
 ```text
 ITK

@@ -48,7 +48,7 @@ The recommended starter configuration consists of **EnCarve-Base (Minimal) + EnC
 **Start here:**
 
 - [EnCarve First-Run Guide](GETTING-STARTED.md) — step-by-step instructions for building, deploying, launching, and checking the recommended three-module environment.
-- [First-Run Verification Record](tools/docs/FIRST-RUN-VERIFICATION.md) — currently available build measurements, their evidence sources, and the limitations of the existing verification evidence.
+- [First-Run Verification Record](tools/docs/FIRST-RUN-VERIFICATION.md) — the 20 December 2026 PASS record for the five-module Minimal profile, including build IDs, validation results, runtime checks, and evidence limitations.
 - [EnCarve Command Reference](COMMAND-REFERENCE.md) — builder, deployment, packaging, testing, and documentation commands.
 
 ### Recommended Minimal starter configuration
@@ -92,9 +92,9 @@ For the complete procedure, including deployment checks and troubleshooting, fol
 
 **Prefer a single command?** Run `Build-All.cmd --starter` to build and deploy the recommended Base + MSYS2 + Python Starter Pack. For Full builds, optional packaging, and repeat packaging from existing staging, see the [Build-All Orchestrator reference](COMMAND-REFERENCE.md#build-all-orchestrator).
 
-### Observed Minimal build measurements
+### Recorded Minimal build measurements
 
-The currently recorded Minimal build measurements are:
+The following approximate measurements are recorded for the Minimal builds:
 
 | Module | Approx. build time | Approx. reported size |
 |---|---:|---:|
@@ -105,9 +105,9 @@ The currently recorded Minimal build measurements are:
 
 These totals are arithmetic sums of the individual module measurements. They are not measured combined deployment footprints, download sizes, or guarantees of actual build time.
 
-The measurements were reported using cached downloads. The available screenshots do not contain build IDs, manifests, validation results, or evidence of a combined three-module deployment. Therefore, they should be treated as preliminary build observations, not as proof of a verified first-run installation.
+The 20 December 2026 verification record documents a successful build and integrated deployment of all five Minimal modules. The recorded build times and sizes remain approximate module-level figures; their totals are arithmetic sums, not measurements of a combined deployment footprint. The run used available local caches and does not establish fully offline build capability.
 
-See the [First-Run Verification Record](tools/docs/FIRST-RUN-VERIFICATION.md) for the evidence and its limitations. A fresh verification run is required before claiming successful integrated deployment.
+See the [First-Run Verification Record](tools/docs/FIRST-RUN-VERIFICATION.md) for the build IDs, builder validation results, runtime checks, operator-attested sample-program testing, and evidence limitations.
 
 ---
 

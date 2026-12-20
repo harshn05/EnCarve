@@ -106,6 +106,7 @@ These launchers use paths relative to their own location, rather than relying on
 `code.cmd` provides additional integration for the portable VS Code distribution.
 
 It:
+
 - Launches the local `Code.exe`.
 - Uses a separate user-data directory under `%ENCARVETEMP%`.
 - Uses the frozen extension collection.
@@ -215,6 +216,7 @@ See:
 The EnCarve-Base Builder uses `config/packages.toml` as the authoritative source for automated package management.
 
 It defines:
+
 - Package enablement and required or optional status.
 - Upstream repositories and direct download URLs.
 - Release asset matching rules.

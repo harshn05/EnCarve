@@ -299,6 +299,7 @@ The following argument combinations are invalid:
 - `--full` with `--package-only`, because package-only does not build modules.
 
 Repeated options and unknown arguments are also rejected. Invalid arguments and missing required entry points return exit code `2`.
+
 - A failed build, deployment, or packaging stage returns a non-zero exit code and prevents later stages from running.
 - Successful completion returns exit code `0`.
 
