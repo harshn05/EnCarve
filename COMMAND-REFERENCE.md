@@ -226,7 +226,19 @@ Builders\EnCarve-DotNet\Build\Build.cmd [build|plan|validate|clean] [options]
 Build-All.cmd [--full] [--starter] [--package | --package-only]
 ```
 
-Options can be supplied in either order unless they conflict.
+Options can be supplied in either order. The following combinations are invalid:
+
+- `--package` with `--package-only`.
+- `--full` with `--package-only`.
+
+The following combinations are valid, including when supplied in the opposite order:
+
+- `--starter --full`
+- `--starter --package`
+- `--full --package`
+- `--starter --package-only`
+
+Repeated options and unknown arguments are also rejected. Invalid invocations return exit code `2`; see [Invalid argument combinations and exit status](#invalid-argument-combinations-and-exit-status).
 
 | Option | Purpose |
 |---|---|
@@ -281,10 +293,12 @@ Packaging requires the shared CPython runtime created by EnCarve-Base and the Pa
 
 ### Invalid argument combinations and exit status
 
-- `--package` and `--package-only` cannot be used together.
-- `--full` cannot be combined with `--package-only`, because package-only does not build modules.
-- Repeated options and unknown arguments are rejected.
-- Invalid arguments and missing required entry points return exit code `2`.
+The following argument combinations are invalid:
+
+- `--package` with `--package-only`.
+- `--full` with `--package-only`, because package-only does not build modules.
+
+Repeated options and unknown arguments are also rejected. Invalid arguments and missing required entry points return exit code `2`.
 - A failed build, deployment, or packaging stage returns a non-zero exit code and prevents later stages from running.
 - Successful completion returns exit code `0`.
 
