@@ -1,4 +1,3 @@
-
 @echo off
 rem ============================================================
 rem  EnCarve - Run All Unit and Contract Tests
@@ -22,6 +21,7 @@ rem      6. ThirdPartyNotices
 rem      7. Documentation
 rem      8. Orchestration
 rem      9. Shared CPython contract (PowerShell)
+rem     10. EnCarve-Base TLS tests
 rem
 rem  Exit codes:
 rem      0 = All test groups passed
@@ -110,7 +110,13 @@ rem ------------------------------------------------------------
 call :RunPowerShellTest "Builders\EnCarve-Base\Build\tests\test_shared_cpython.ps1"
 
 rem ------------------------------------------------------------
-rem  7. Final summary
+rem  7. Execute dedicated TLS test runner
+rem ------------------------------------------------------------
+
+call :RunBatchTest "Builders\EnCarve-Base\Build\tests\Run-TLS-Tests.cmd"
+
+rem ------------------------------------------------------------
+rem  8. Final summary
 rem ------------------------------------------------------------
 
 echo.
@@ -227,6 +233,39 @@ if errorlevel 1 (
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~1"
 
 if errorlevel 1 (
+    echo [FAILED] %~1
+    set /a FAILED+=1
+    set "FAILED_LIST=%FAILED_LIST% %~1"
+) else (
+    echo [PASSED] %~1
+    set /a PASSED+=1
+)
+
+exit /b 0
+
+
+rem ============================================================
+rem  Subroutine: Run CMD test runner
+rem ============================================================
+
+:RunBatchTest
+
+echo.
+echo ============================================================
+echo  Running CMD test runner: %~1
+echo ============================================================
+
+if not exist "%~1" (
+    echo [MISSING] CMD test runner not found.
+    set /a FAILED+=1
+    set "FAILED_LIST=%FAILED_LIST% %~1 (missing)"
+    exit /b 0
+)
+
+call "%~1"
+set "TEST_RC=%ERRORLEVEL%"
+
+if not "%TEST_RC%"=="0" (
     echo [FAILED] %~1
     set /a FAILED+=1
     set "FAILED_LIST=%FAILED_LIST% %~1"

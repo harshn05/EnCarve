@@ -64,6 +64,27 @@ Unlike the pinned `bootstrap.cmd` path, `bootstrap.py` fetches the Python for Wi
 
 Treat these as two distinct workflows: use `Build.cmd` and its pinned `bootstrap.cmd` for the reproducible normal builder path; use `bootstrap.py` only when deliberately choosing its dynamic, page-driven behaviour.
 
+## HTTPS Certificate Trust
+
+The builder vendors **Truststore 0.10.4** under `encarve_build/_vendor/truststore` and
+initializes it at the beginning of `build.py`, before importing the package-resolution,
+download, or VS Code extension modules.
+
+On Windows, Truststore validates HTTPS peer certificates against the native Windows
+certificate stores. This allows the embedded CPython runtime to use the machine's
+trusted root certificates, including roots managed by Windows, rather than depending
+on the OpenSSL CA bundle bundled with or configured for a separate Python installation.
+
+Certificate validation is not disabled: hostname checking and certificate verification
+remain enabled. The builder does not use `CERT_NONE`, an unverified SSL context, or a
+global TLS bypass. The vendored dependency includes its MIT licence beside the source.
+
+Run the focused regression tests from the repository root:
+
+```bat
+Builders\EnCarve-Base\Build\tests\Run-TLS-Tests.cmd
+```
+
 ## Requirements
 
 - Windows x64.

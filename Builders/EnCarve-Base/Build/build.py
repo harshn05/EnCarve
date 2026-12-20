@@ -4,6 +4,12 @@ import argparse
 import sys
 from pathlib import Path
 
+from encarve_build.tls import initialize_tls
+
+# Configure native OS certificate trust before importing builder modules that
+# perform HTTPS requests. Certificate and hostname verification remain enabled.
+initialize_tls()
+
 from encarve_build.cli import run
 
 
