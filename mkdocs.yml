@@ -1,3 +1,4 @@
+
 site_name: EnCarve Documentation
 site_description: Documentation for the EnCarve modular Windows development environment.
 site_url: https://harshn05.github.io/EnCarve/
@@ -71,6 +72,10 @@ plugins:
           books:
             - output: pdf/EnCarve-Documentation.pdf
               covers: limits
+              metadata:
+                title: "EnCarve Documentation"
+                author: "Dr. Harsh Kumar Narula"
+                subject: "Technical Reference Manual for the EnCarve Development Environment"
               toc:
                 enabled: true
                 template: tools/docs/pdf-toc.html.j2
