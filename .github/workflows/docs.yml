@@ -77,6 +77,12 @@ jobs:
       - name: Validate PDF text integrity and layout
         run: python tools/docs/validate_pdf_layout.py --pdf site/pdf/EnCarve-Documentation.pdf
 
+      - name: Inject release notice into website homepage only
+        run: >-
+          python tools/docs/inject_release_notice.py
+          --site-dir site
+          --release-url https://github.com/harshn05/EnCarve/releases/tag/v0.1.0-alpha.1
+
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
