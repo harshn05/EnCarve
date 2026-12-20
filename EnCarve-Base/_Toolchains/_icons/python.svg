@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><rect x="12" y="12" width="232" height="232" rx="54" fill="#101827"/>
+<rect x="18" y="18" width="220" height="220" rx="48" fill="none" stroke="#26364B" stroke-width="5"/>
+<!-- Original modular-language mark: two interlocking code modules, not the Python logo. -->
+<path d="M76 91c0-18 14-32 32-32h36c16 0 28 12 28 28v24h-54c-14 0-24 10-24 24v20H76z" fill="#38BDF8"/>
+<path d="M180 165c0 18-14 32-32 32h-36c-16 0-28-12-28-28v-24h54c14 0 24-10 24-24v-20h18z" fill="#34D399"/>
+<circle cx="111" cy="82" r="6" fill="#101827"/><circle cx="145" cy="174" r="6" fill="#101827"/>
+<path d="M105 128h46" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#F8FAFC" stroke-width="10"/>
+</svg>

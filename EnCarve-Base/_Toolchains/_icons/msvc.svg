@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><rect x="12" y="12" width="232" height="232" rx="54" fill="#101827"/>
+<rect x="18" y="18" width="220" height="220" rx="48" fill="none" stroke="#26364B" stroke-width="5"/>
+<!-- Native compiler/build chip, deliberately independent of Microsoft branding. -->
+<rect x="68" y="68" width="120" height="120" rx="20" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#A78BFA" stroke-width="12"/>
+<rect x="94" y="94" width="68" height="68" rx="10" fill="#26364B" stroke="#38BDF8" stroke-width="7"/>
+<path d="M111 114l-12 14 12 14M145 114l12 14-12 14" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#F8FAFC" stroke-width="9"/>
+<path d="M92 48v20M128 48v20M164 48v20M92 188v20M128 188v20M164 188v20M48 92h20M48 128h20M48 164h20M188 92h20M188 128h20M188 164h20" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#34D399" stroke-width="8"/>
+</svg>

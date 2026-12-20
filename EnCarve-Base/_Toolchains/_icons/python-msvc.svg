@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><rect x="12" y="12" width="232" height="232" rx="54" fill="#101827"/>
+<rect x="18" y="18" width="220" height="220" rx="48" fill="none" stroke="#26364B" stroke-width="5"/>
+<!-- Language modules feeding a native compiler chip. -->
+<rect x="40" y="54" width="64" height="54" rx="14" fill="#38BDF8"/>
+<path d="M56 70l-8 10 8 10M76 90h13" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#101827" stroke-width="7"/>
+<path d="M104 81h26v31" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#34D399" stroke-width="10"/>
+<rect x="91" y="112" width="112" height="96" rx="18" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#A78BFA" stroke-width="10"/>
+<rect x="116" y="137" width="62" height="46" rx="9" fill="#26364B" stroke="#38BDF8" stroke-width="6"/>
+<path d="M130 147l-8 13 8 13M164 147l8 13-8 13" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#F8FAFC" stroke-width="7"/>
+<path d="M111 96v16M183 96v16M111 208v12M147 208v12M183 208v12M79 128h12M79 164h12M203 128h12M203 164h12" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#34D399" stroke-width="7"/>
+</svg>

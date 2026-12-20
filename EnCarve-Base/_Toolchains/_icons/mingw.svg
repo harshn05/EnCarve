@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><rect x="12" y="12" width="232" height="232" rx="54" fill="#101827"/>
+<rect x="18" y="18" width="220" height="220" rx="48" fill="none" stroke="#26364B" stroke-width="5"/>
+<!-- Cross-target toolchain: one compiler node branching to multiple targets. -->
+<rect x="94" y="48" width="68" height="58" rx="14" fill="#38BDF8"/>
+<path d="M111 66l-10 11 10 11M145 66l10 11-10 11M124 88h8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#101827" stroke-width="7"/>
+<path d="M128 107v35M128 142H82v20M128 142h46v20" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#E6F4FF" stroke-width="10"/>
+<rect x="52" y="162" width="60" height="44" rx="12" fill="#34D399"/>
+<rect x="144" y="162" width="60" height="44" rx="12" fill="#FBBF24"/>
+<path d="M72 184h20M164 184h20" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#101827" stroke-width="7"/>
+</svg>
