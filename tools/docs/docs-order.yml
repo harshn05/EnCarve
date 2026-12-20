@@ -22,7 +22,7 @@ sections:
         source: GETTING-STARTED.md
       - source: tools/docs/FIRST-RUN-VERIFICATION.md
       - source: COMMAND-REFERENCE.md
-      - title: "Project Background and Evolution"
+      - title: "EnCarve Overview"
         source: README.md
 
   - title: "Part II | EnCarve Builders"
