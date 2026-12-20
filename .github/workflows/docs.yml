@@ -81,7 +81,7 @@ jobs:
         run: >-
           python tools/docs/inject_release_notice.py
           --site-dir site
-          --release-url https://github.com/harshn05/EnCarve/releases/tag/v0.1.0-alpha.1
+          --release-url https://github.com/harshn05/EnCarve/releases/
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3
