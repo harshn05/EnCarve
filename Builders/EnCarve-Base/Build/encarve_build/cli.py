@@ -30,6 +30,11 @@ def select_packages(packages, *, full: bool):
     return [p for p in packages if p.enabled and (full or p.required)]
 
 
+def build_log_path(output_root: Path, build_id: str) -> Path:
+    """Return the per-build Base log path, correlated with its build ID."""
+    return output_root / "Logs" / f"{MODULE}-{build_id}.log"
+
+
 def _status(*, build_id, state, started_at, output_root, final_root, log_path,
             error=None, validation=None, manifest_path=None) -> dict:
     return build_status_payload(
@@ -40,7 +45,6 @@ def _status(*, build_id, state, started_at, output_root, final_root, log_path,
         log_path=str(log_path.relative_to(output_root)),
         validation=validation or {"status": "not_run"}, error=error,
     )
-
 
 
 def _write_third_party_notices(
@@ -93,8 +97,8 @@ def _write_third_party_notices(
 
 
 def _run_build(args, *, build_dir: Path, repo_root: Path, output_root: Path,
-               source_base: Path, packages, required_directories, logger,
-               log_path: Path) -> int:
+               source_base: Path, packages, required_directories, logger=None,
+               log_path: Path | None = None) -> int:
     staging_parent = output_root / "Staging"
     downloads_root = output_root / "Downloads"
     work_root = output_root / "Work"
@@ -104,6 +108,10 @@ def _run_build(args, *, build_dir: Path, repo_root: Path, output_root: Path,
     with BuildLock(output_root, MODULE):
         build_id = new_build_id()
         started_at = utc_now()
+        if log_path is None:
+            log_path = build_log_path(output_root, build_id)
+        if logger is None:
+            logger = create_logger(log_path)
         candidate_root = staging_parent / f".{MODULE}-{build_id}.building"
         final_root = staging_parent / f"{MODULE}-{build_id}"
         candidate_base = candidate_root / MODULE
@@ -249,7 +257,6 @@ def _run_build(args, *, build_dir: Path, repo_root: Path, output_root: Path,
             ]
             if args.include_optional:
                 required_failures = failures
-            final_state = "failed" if required_failures else "completed"
 
             logger.info("[7/7] Writing build manifest")
             manifest_path = write_manifest(
@@ -346,10 +353,9 @@ def run(args) -> int:
     output_root = (args.output_root or (repo_root / "Build-Output")).resolve()
     config_path = build_dir / "config" / "packages.toml"
     packages, required_directories = load_config(config_path)
-    log_path = output_root / "Logs" / "Build.log"
-    logger = create_logger(log_path)
 
     if args.action == "plan":
+        logger = create_logger(output_root / "Logs" / "Build.log")
         full_mode = getattr(args, "full", False)
         print(f"EnCarve-Base package plan ({'full' if full_mode else 'minimal'} mode, latest upstream releases)")
         for package in packages:
@@ -372,6 +378,7 @@ def run(args) -> int:
         return 0
 
     if args.action == "validate":
+        logger = create_logger(output_root / "Logs" / "Build.log")
         validate_base(source_base, required_directories, source_base)
         logger.info("Source EnCarve-Base validation passed: %s", source_base)
         return 0
@@ -382,5 +389,5 @@ def run(args) -> int:
     return _run_build(
         args, build_dir=build_dir, repo_root=repo_root, output_root=output_root,
         source_base=source_base, packages=packages,
-        required_directories=required_directories, logger=logger, log_path=log_path,
+        required_directories=required_directories,
     )
