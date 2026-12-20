@@ -29,13 +29,21 @@ class EditorialCleanupTests(unittest.TestCase):
         self.assertIn("EnCarve-Python (Minimal)", internal)
         self.assertIn("20 December 2026", internal)
 
-    def test_technical_overview_uses_consistency_and_human_readable_breadcrumb(self):
-        path = ROOT / "tools" / "docs" / "EnCarve-Technical-Overview.md"
-        text = path.read_text(encoding="utf-8")
-        self.assertTrue(text.startswith('---\ntitle: "EnCarve Technical Overview"\n---\n'))
-        self.assertIn("precision, modularity, integration, and consistency", text)
-        self.assertNotIn("precision, modularity, integration, and reproducibility", text)
-        breadcrumb = build_docs.source_breadcrumb(path, ROOT, markdown=text)
+    def test_en_c_arve_meaning_is_on_homepage_and_technical_overview_breadcrumb_remains_human_readable(self):
+        readme_path = ROOT / "README.md"
+        readme_text = readme_path.read_text(encoding="utf-8")
+        overview_path = ROOT / "tools" / "docs" / "EnCarve-Technical-Overview.md"
+        overview_text = overview_path.read_text(encoding="utf-8")
+
+        self.assertIn("## The Meaning Behind EnCarve", readme_text)
+        self.assertIn("precision, modularity, integration, and consistency", readme_text)
+        self.assertNotIn("precision, modularity, integration, and reproducibility", readme_text)
+        self.assertNotIn("The Meaning Behind EnCarve", overview_text)
+        self.assertNotIn("precision, modularity, integration, and consistency", overview_text)
+        self.assertNotIn("precision, modularity, integration, and reproducibility", overview_text)
+
+        self.assertTrue(overview_text.startswith('---\ntitle: "EnCarve Technical Overview"\n---\n'))
+        breadcrumb = build_docs.source_breadcrumb(overview_path, ROOT, markdown=overview_text)
         self.assertIn("EnCarve Technical Overview", breadcrumb)
         self.assertNotIn("Encarve-Technical-Overview", breadcrumb)
 
