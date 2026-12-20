@@ -228,7 +228,7 @@ Build-All.cmd [--full] [--starter] [--package | --package-only]
 
 Options can be supplied in either order. The following combinations are invalid:
 
-- `--package` with `--package-only`.
+- `--package` and `--package-only` cannot be used together.
 - `--full` with `--package-only`.
 
 The following combinations are valid, including when supplied in the opposite order:
@@ -295,7 +295,7 @@ Packaging requires the shared CPython runtime created by EnCarve-Base and the Pa
 
 The following argument combinations are invalid:
 
-- `--package` with `--package-only`.
+- `--package` and `--package-only` cannot be used together.
 - `--full` with `--package-only`, because package-only does not build modules.
 
 Repeated options and unknown arguments are also rejected. Invalid arguments and missing required entry points return exit code `2`.
