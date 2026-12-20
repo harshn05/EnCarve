@@ -90,6 +90,11 @@ The repository-level [`Build-All.cmd --package-only`](../COMMAND-REFERENCE.md#pa
 
 The Starter Pack selector temporarily removes EnCarve-ToolChains and EnCarve-DotNet staging directories from the Packager's discovery area, then restores those directories after packaging. The Packager still removes stale release archives and manifests for modules absent from the selected set. See the [Build-All Orchestrator reference](../COMMAND-REFERENCE.md#build-all-orchestrator) for the complete command matrix and behaviour.
 
+!!! warning "Important: Starter Pack packaging cleanup"
+    Starter Pack packaging includes only EnCarve-Base, EnCarve-MSYS2, and EnCarve-Python. The EnCarve-ToolChains and EnCarve-DotNet staging directories are restored after packaging, but their previously generated ISO and `.iso.zst` release archives and associated packaging manifests may be removed because these modules are excluded from the selected packaging set.
+
+    This cleanup affects generated release artifacts, not the restored staging directories. Rebuild or repackage the omitted modules if you need those release archives again.
+
 ## Staged build selection
 
 The Packager reads from:
