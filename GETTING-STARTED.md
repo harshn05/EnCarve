@@ -23,7 +23,37 @@ cd EnCarve
 
 Use a writable directory. Build downloads, caches, logs, temporary work, and staged modules are stored under `Build-Output\` by default.
 
-## 2. Prepare 7-Zip
+## 2. Prepare Windows prerequisites
+
+Complete these prerequisites before running the EnCarve builders.
+
+### Install the Microsoft Visual C++ Redistributable (x64)
+
+**The Microsoft Visual C++ Redistributable for Visual Studio 2015–2022 (x64) is a Windows prerequisite for the EnCarve development and build environment.** It supplies Microsoft C/C++ runtime DLLs required by native Windows extensions and applications built with MSVC. A clean Windows installation, including Windows Sandbox, may not already have this runtime. Without it, Python packages containing native extensions can fail to import with errors such as `ImportError: DLL load failed`.
+
+Download and install the latest supported x64 redistributable directly from Microsoft:
+
+- [Microsoft Visual C++ Redistributable (x64) - official download](https://aka.ms/vc14/vc_redist.x64.exe)
+- [Microsoft documentation: Latest supported Visual C++ Redistributable downloads](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist)
+
+Run the installer and complete the installation. If it offers **Repair** because a compatible runtime is already installed, use that option when troubleshooting a damaged installation. Restart Windows if the installer requests it.
+
+To verify the installation from PowerShell, check the x64 runtime registration:
+
+```powershell
+$key = "HKLM:\SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\x64"
+
+if (Test-Path $key) {
+    Get-ItemProperty $key |
+        Format-List Installed, Version, Major, Minor, Bld
+} else {
+    Write-Host "Microsoft Visual C++ x64 Redistributable not detected."
+}
+```
+
+The `Installed` value should be `1`. The runtime DLLs are normally installed in `%SystemRoot%\System32` on 64-bit Windows. Do not download individual runtime DLLs from third-party sites or copy them manually from another computer; use Microsoft's redistributable installer.
+
+### Install 7-Zip
 
 **7-Zip is a prerequisite for the EnCarve-Base Minimal build.** Minimal Base includes selected MSYS2 utility packages distributed as `.pkg.tar.zst` archives, and the builder uses 7-Zip to extract them. The Minimal package selection does not install 7-Zip itself.
 
