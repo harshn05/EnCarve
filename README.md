@@ -63,7 +63,7 @@ The recommended starter configuration consists of **EnCarve-Base (Minimal) + EnC
 **Start here:**
 
 - [EnCarve First-Run Guide](GETTING-STARTED.md) — step-by-step instructions for building, deploying, launching, and checking the recommended three-module environment.
-- [First-Run Verification Record](tools/docs/FIRST-RUN-VERIFICATION.md) — the 20 December 2026 PASS record for the five-module Minimal profile, including build IDs, validation results, runtime checks, and evidence limitations.
+- [First-Run Verification Record](tools/docs/FIRST-RUN-VERIFICATION.md) — the 21 December 2026 updated PASS record for the five-module Minimal profile, including the original module-level evidence, the subsequent Build-All orchestration rerun, and evidence limitations.
 - [EnCarve Command Reference](COMMAND-REFERENCE.md) — builder, deployment, packaging, testing, and documentation commands.
 
 ### Recommended Minimal starter configuration
@@ -120,7 +120,7 @@ The following approximate measurements are recorded for the Minimal builds:
 
 These totals are arithmetic sums of the individual module measurements. They are not measured combined deployment footprints, download sizes, or guarantees of actual build time.
 
-The 20 December 2026 verification record documents a successful build and integrated deployment of all five Minimal modules. The recorded build times and sizes remain approximate module-level figures; their totals are arithmetic sums, not measurements of a combined deployment footprint. The run used available local caches and does not establish fully offline build capability.
+The original 20 December 2026 verification documented a successful build and integrated deployment of all five Minimal modules. The 21 December 2026 addendum records a successful rerun of the default `Build-All.cmd` orchestration workflow. The recorded build times and sizes remain approximate module-level figures; their totals are arithmetic sums, not measurements of a combined deployment footprint. The original run used available local caches and does not establish fully offline build capability.
 
 See the [First-Run Verification Record](tools/docs/FIRST-RUN-VERIFICATION.md) for the build IDs, builder validation results, runtime checks, operator-attested sample-program testing, and evidence limitations.
 

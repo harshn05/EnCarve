@@ -84,7 +84,7 @@ class EditorialCleanupTests(unittest.TestCase):
 
     def test_readme_reflects_completed_five_module_minimal_verification(self):
         text = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn("20 December 2026 PASS record", text)
+        self.assertIn("21 December 2026 updated PASS record", text)
         self.assertIn("successful build and integrated deployment of all five Minimal modules", text)
         self.assertNotIn("A fresh verification run is required", text)
         self.assertNotIn("preliminary build observations", text)
