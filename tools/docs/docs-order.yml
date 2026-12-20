@@ -17,13 +17,14 @@ defaults:
 sections:
   - title: "Part I | EnCarve Overview"
     children:
+      # Start with the repository README as the project introduction.
+      - title: "EnCarve Overview"
+        source: README.md
       - source: tools/docs/EnCarve-Technical-Overview.md
       - title: "EnCarve First-Run Guide"
         source: GETTING-STARTED.md
       - source: tools/docs/FIRST-RUN-VERIFICATION.md
       - source: COMMAND-REFERENCE.md
-      - title: "EnCarve Overview"
-        source: README.md
 
   - title: "Part II | EnCarve Builders"
     pages:
