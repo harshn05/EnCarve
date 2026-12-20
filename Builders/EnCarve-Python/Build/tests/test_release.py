@@ -1,7 +1,11 @@
 from __future__ import annotations
 
 import json
+import tempfile
+import time
 import unittest
+from pathlib import Path
+from urllib.error import HTTPError
 from unittest.mock import patch
 
 from encarve_python.release import _parse_version, _sha256_from_inventory, discover_latest
@@ -76,6 +80,77 @@ class ReleaseParsingTests(unittest.TestCase):
         release = self._discover(payload, (3, 14, 11), "slim")
         self.assertEqual(release.variant, "slim")
         self.assertEqual(release.python_version, (3, 14, 9))
+
+
+    def test_persists_release_and_checksum_metadata_and_reuses_fresh_cache(self):
+        payload = self._payload(["WinPython64-3.14.10.0dot.zip"])
+        filename = "WinPython64-3.14.10.0dot.zip"
+        inventory = f"MD5 | SHA-1 | SHA-256 | Binary\nabc | def | {'a' * 64} | {filename}\n"
+        with tempfile.TemporaryDirectory() as temp:
+            cache = Path(temp)
+            with patch("encarve_python.release._get_bytes", side_effect=[
+                json.dumps(payload).encode(), inventory.encode()
+            ]) as get_bytes:
+                first = discover_latest("https://example.invalid/api", (3, 14, 10), "dot",
+                                        "https://example.invalid/hashes", cache_dir=cache)
+            self.assertEqual(get_bytes.call_count, 2)
+            with patch("encarve_python.release._get_bytes", side_effect=AssertionError("network should not be used")):
+                second = discover_latest("https://example.invalid/api", (3, 14, 10), "dot",
+                                         "https://example.invalid/hashes", cache_dir=cache)
+            self.assertEqual(first, second)
+            self.assertTrue((cache / "winpython-releases.json").is_file())
+            self.assertTrue((cache / "winpython-checksum-inventory.json").is_file())
+
+    def test_http_403_uses_stale_release_and_checksum_cache(self):
+        payload = self._payload(["WinPython64-3.14.10.0dot.zip"])
+        filename = "WinPython64-3.14.10.0dot.zip"
+        inventory = f"MD5 | SHA-1 | SHA-256 | Binary\nabc | def | {'b' * 64} | {filename}\n"
+        with tempfile.TemporaryDirectory() as temp:
+            cache = Path(temp)
+            with patch("encarve_python.release._get_bytes", side_effect=[
+                json.dumps(payload).encode(), inventory.encode()
+            ]):
+                discover_latest("https://example.invalid/api", (3, 14, 10), "dot",
+                                "https://example.invalid/hashes", cache_dir=cache)
+            for path in cache.glob("*.json"):
+                entry = json.loads(path.read_text(encoding="utf-8"))
+                entry["fetched_at"] = time.time() - 10 * 86400
+                path.write_text(json.dumps(entry), encoding="utf-8")
+            limited = HTTPError("https://example.invalid/api", 403, "rate limit exceeded", {}, None)
+            with patch("encarve_python.release._get_bytes", side_effect=limited):
+                release = discover_latest("https://example.invalid/api", (3, 14, 10), "dot",
+                                          "https://example.invalid/hashes", cache_dir=cache)
+            self.assertEqual(release.sha256, "b" * 64)
+
+    def test_http_429_uses_stale_cache(self):
+        payload = self._payload(["WinPython64-3.14.10.0dot.zip"])
+        filename = "WinPython64-3.14.10.0dot.zip"
+        inventory = f"MD5 | SHA-1 | SHA-256 | Binary\nabc | def | {'c' * 64} | {filename}\n"
+        with tempfile.TemporaryDirectory() as temp:
+            cache = Path(temp)
+            with patch("encarve_python.release._get_bytes", side_effect=[json.dumps(payload).encode(), inventory.encode()]):
+                discover_latest("https://example.invalid/api", (3, 14, 10), "dot",
+                                "https://example.invalid/hashes", cache_dir=cache)
+            limited = HTTPError("https://example.invalid/api", 429, "too many requests", {}, None)
+            with patch("encarve_python.release._get_bytes", side_effect=limited):
+                release = discover_latest("https://example.invalid/api", (3, 14, 10), "dot",
+                                          "https://example.invalid/hashes", cache_dir=cache)
+            self.assertEqual(release.sha256, "c" * 64)
+
+    def test_rate_limit_without_cache_fails_clearly(self):
+        limited = HTTPError("https://example.invalid/api", 403, "rate limit exceeded", {}, None)
+        with tempfile.TemporaryDirectory() as temp, patch("encarve_python.release._get_bytes", side_effect=limited):
+            with self.assertRaisesRegex(RuntimeError, "no usable cache exists"):
+                discover_latest("https://example.invalid/api", (3, 14, 10), "dot", cache_dir=Path(temp))
+
+    def test_corrupt_cache_is_not_trusted(self):
+        with tempfile.TemporaryDirectory() as temp:
+            cache = Path(temp)
+            (cache / "winpython-releases.json").write_text("not-json", encoding="utf-8")
+            limited = HTTPError("https://example.invalid/api", 403, "rate limit exceeded", {}, None)
+            with patch("encarve_python.release._get_bytes", side_effect=limited):
+                with self.assertRaisesRegex(RuntimeError, "no usable cache exists"):
+                    discover_latest("https://example.invalid/api", (3, 14, 10), "dot", cache_dir=cache)
 
     def test_reads_official_inventory_sha256(self):
         filename = "WinPython64-3.14.10.0slim_post1.7z"

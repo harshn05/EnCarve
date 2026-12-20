@@ -82,3 +82,12 @@ python -m unittest discover -s Builders\EnCarve-Python\Build\tests -v
 ```
 
 Tests cover MSYS2 version parsing, WinPython asset selection/checksum parsing, and build lifecycle behavior. Lifecycle tests mock network access, downloads, extraction and pip operations.
+
+
+## WinPython release metadata cache
+
+The builder stores WinPython release metadata and the official checksum inventory under `Build-Output/Cache/WinPython`. Entries are URL-bound and written atomically. Fresh entries are reused for 24 hours by default; configure `discovery.cache_ttl_hours` in `Build/config/runtime.toml` to change the freshness window.
+
+If GitHub or the checksum host responds with HTTP 403 or 429, the builder may use an existing cached response even when it is stale. It fails with a clear error if no valid cache is available. This cache contains discovery metadata only. Downloaded WinPython archives continue to be checked against the selected official SHA-256 value, and missing or invalid checksum entries remain fatal.
+
+Run the Python builder tests from the repository root with `Builders\EnCarve-Python\Build\Run-Tests.cmd`. The CMD entry point invokes PowerShell, which runs the suite with EnCarve's shared embedded CPython.

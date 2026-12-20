@@ -34,15 +34,16 @@ class DiscoveryModeTests(unittest.TestCase):
     def test_minimal_selects_dot(self):
         with patch("encarve_python.cli.discover_python_package", return_value=self.package), \
              patch("encarve_python.cli.discover_latest", return_value="release") as discover:
-            package, release = _discover(self.config, "minimal")
+            package, release = _discover(self.config, "minimal", Path("output"))
         self.assertIs(package, self.package)
         self.assertEqual(release, "release")
         self.assertEqual(discover.call_args.args[1:3], ((3, 14, 10), "dot"))
+        self.assertEqual(discover.call_args.kwargs["cache_dir"], Path("output") / "Cache" / "WinPython")
 
     def test_full_selects_slim(self):
         with patch("encarve_python.cli.discover_python_package", return_value=self.package), \
              patch("encarve_python.cli.discover_latest", return_value="release") as discover:
-            _discover(self.config, "full")
+            _discover(self.config, "full", Path("output"))
         self.assertEqual(discover.call_args.args[1:3], ((3, 14, 10), "slim"))
 
 

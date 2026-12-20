@@ -1,12 +1,19 @@
 from __future__ import annotations
 
 import json
+import logging
+import os
 import re
+import tempfile
+import time
+import urllib.error
 import urllib.request
 from dataclasses import dataclass
 
 
 USER_AGENT = "EnCarve-Python-Builder/0.2"
+DEFAULT_CACHE_TTL_HOURS = 24
+LOGGER = logging.getLogger(__name__)
 
 
 @dataclass(frozen=True)
@@ -68,13 +75,79 @@ def _sha256_from_inventory(text: str, filename: str) -> str:
     raise ValueError(f"Official SHA-256 entry not found for {filename}")
 
 
+def _read_cache(path, url: str, ttl_seconds: int):
+    """Return (payload, is_fresh) for a URL-bound cache entry; reject malformed entries."""
+    try:
+        entry = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(entry, dict) or entry.get("schema_version") != 1 or entry.get("url") != url:
+            return None, False
+        fetched_at = float(entry["fetched_at"])
+        payload = entry["payload"]
+        age = max(0.0, time.time() - fetched_at)
+        return payload, age <= ttl_seconds
+    except (OSError, ValueError, TypeError, KeyError, json.JSONDecodeError):
+        return None, False
+
+
+def _write_cache(path, url: str, payload) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    entry = {"schema_version": 1, "url": url, "fetched_at": time.time(), "payload": payload}
+    fd, temporary = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as stream:
+            json.dump(entry, stream, ensure_ascii=False, separators=(",", ":"))
+            stream.write("\n")
+        os.replace(temporary, path)
+    finally:
+        try:
+            os.unlink(temporary)
+        except FileNotFoundError:
+            pass
+
+
+def _is_rate_limited(exc: urllib.error.HTTPError) -> bool:
+    return exc.code in (403, 429)
+
+
+def _cached_url_payload(url: str, path, ttl_seconds: int, *, expect_type):
+    cached, fresh = _read_cache(path, url, ttl_seconds)
+    if fresh and isinstance(cached, expect_type):
+        LOGGER.info("Using cached WinPython metadata: %s", path.name)
+        return cached
+    try:
+        payload = _get_bytes(url)
+        if expect_type is str:
+            value = payload.decode("utf-8", errors="replace")
+        else:
+            value = json.loads(payload.decode("utf-8"))
+        if not isinstance(value, expect_type):
+            raise RuntimeError(f"Unexpected response type while retrieving {url}")
+        _write_cache(path, url, value)
+        LOGGER.info("Updated WinPython metadata cache: %s", path.name)
+        return value
+    except urllib.error.HTTPError as exc:
+        if not _is_rate_limited(exc):
+            raise
+        if cached is None or not isinstance(cached, expect_type):
+            raise RuntimeError(
+                f"WinPython metadata request was rate-limited (HTTP {exc.code}) and no usable cache exists: {url}"
+            ) from exc
+        LOGGER.warning(
+            "WinPython metadata request rate-limited (HTTP %s); using stale cached %s metadata",
+            exc.code, path.name,
+        )
+        return cached
+
+
 def discover_latest(
     api_url: str,
     python_version: tuple[int, int, int],
     variant: str,
     checksum_inventory_url: str | None = None,
+    cache_dir=None,
+    cache_ttl_hours: int = DEFAULT_CACHE_TTL_HOURS,
 ) -> WinPythonRelease:
-    """Prefer an exact Python patch; otherwise use the newest stable patch in the same minor line."""
+    """Select WinPython using cached release/checksum metadata and fail-closed SHA-256 lookup."""
     variant = variant.lower()
     if variant not in {"dot", "slim"}:
         raise ValueError(f"Unsupported WinPython variant: {variant!r}")
@@ -82,16 +155,29 @@ def discover_latest(
     requested = tuple(python_version)
     if len(requested) != 3:
         raise ValueError(f"Expected a three-part Python version, got {requested!r}")
+    if cache_ttl_hours < 0:
+        raise ValueError("cache_ttl_hours must be non-negative")
 
-    payload = json.loads(_get_bytes(api_url).decode("utf-8"))
+    if cache_dir is None:
+        # Backward-compatible behavior for callers that do not configure a cache.
+        payload = json.loads(_get_bytes(api_url).decode("utf-8"))
+    else:
+        from pathlib import Path
+        cache_root = Path(cache_dir)
+        ttl_seconds = int(cache_ttl_hours * 3600)
+        payload = _cached_url_payload(
+            api_url, cache_root / "winpython-releases.json", ttl_seconds, expect_type=list
+        )
     if not isinstance(payload, list):
         raise RuntimeError("WinPython releases API returned an unexpected response")
 
     candidates = []
     for release in payload:
-        if release.get("draft") or release.get("prerelease"):
+        if not isinstance(release, dict) or release.get("draft") or release.get("prerelease"):
             continue
         for asset in release.get("assets") or []:
+            if not isinstance(asset, dict):
+                continue
             filename = str(asset.get("name", ""))
             parsed = _parse_version(filename)
             if not parsed:
@@ -117,7 +203,13 @@ def discover_latest(
     inventory_url = checksum_inventory_url or (
         "https://raw.githubusercontent.com/winpython/winpython.github.io/master/md5_sha1.txt"
     )
-    inventory = _get_bytes(inventory_url).decode("utf-8", errors="replace")
+    if cache_dir is None:
+        inventory = _get_bytes(inventory_url).decode("utf-8", errors="replace")
+    else:
+        inventory = _cached_url_payload(
+            inventory_url, cache_root / "winpython-checksum-inventory.json",
+            ttl_seconds, expect_type=str,
+        )
     digest = _sha256_from_inventory(inventory, archive["name"])
     parsed = _parse_version(archive["name"])
     return WinPythonRelease(

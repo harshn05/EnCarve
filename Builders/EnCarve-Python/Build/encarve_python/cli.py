@@ -119,7 +119,7 @@ def _new_build_id(output_root: Path) -> str:
     return candidate
 
 
-def _discover(runtime_config, build_mode: str):
+def _discover(runtime_config, build_mode: str, output_root: Path):
     discovery = runtime_config["discovery"]
     msys2_config = runtime_config["msys2"]
     msys2_package = discover_python_package(
@@ -131,6 +131,8 @@ def _discover(runtime_config, build_mode: str):
         msys2_package.python_version,
         variant,
         discovery.get("checksum_inventory_url"),
+        cache_dir=output_root / "Cache" / "WinPython",
+        cache_ttl_hours=int(discovery.get("cache_ttl_hours", 24)),
     )
     return msys2_package, release
 
@@ -223,8 +225,8 @@ def run(args) -> int:
 
     if args.action == "plan":
         build_mode = "full" if getattr(args, "full", False) else "minimal"
-        msys2_package, release = _discover(runtime_config, build_mode)
-        print("EnCarve-Python runtime plan (live MSYS2 + WinPython discovery)")
+        msys2_package, release = _discover(runtime_config, build_mode, output_root)
+        print("EnCarve-Python runtime plan (MSYS2 + cached WinPython discovery)")
         print(f"  Build mode        : {build_mode}")
         print(f"  MSYS2 package     : {runtime_config['msys2']['package_name']}")
         print(f"  MSYS2 Python      : {'.'.join(map(str, msys2_package.python_version))} (package {msys2_package.package_version})")
@@ -300,7 +302,7 @@ def _run_build(args, repo_root: Path, source: Path, output_root: Path,
         logger.info("Temporary staging: %s", temporary_stage)
         logger.info("Final staging: %s", final_stage)
 
-        msys2_package, release = _discover(runtime_config, build_mode)
+        msys2_package, release = _discover(runtime_config, build_mode, output_root)
         logger.info("MSYS2 UCRT64 Python package: %s %s", msys2_package.name, msys2_package.package_version)
         logger.info("Selected WinPython %s release: %s (%s)", release.variant, release.name, release.version)
         archive = downloads / release.archive_name
