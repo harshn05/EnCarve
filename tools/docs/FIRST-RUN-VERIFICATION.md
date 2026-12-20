@@ -42,10 +42,10 @@ The operator supplied terminal screenshots showing these executable resolutions 
 
 | Environment | Executable selected from EnCarve | Reported version |
 |---|---|---|
-| Python | `EnCarve-Python\\python\\python.exe` | Python 3.14.10 |
-| MinGW | `EnCarve-ToolChains\\mingw64\\bin\\gcc.exe` | GCC 16.2.0 |
-| MSVC | `EnCarve-ToolChains\\msvc\\...\\Hostx64\\x64\\cl.exe` | MSVC toolset 14.52.37025 |
-| .NET | `EnCarve-DotNet\\dotnet.exe` | .NET SDK 11.0.101 |
+| Python | `EnCarve-Python\python\python.exe` | Python 3.14.10 |
+| MinGW | `EnCarve-ToolChains\mingw64\bin\gcc.exe` | GCC 16.2.0 |
+| MSVC | `EnCarve-ToolChains\msvc\...\Hostx64\x64\cl.exe` | MSVC toolset 14.52.37025 |
+| .NET | `EnCarve-DotNet\dotnet.exe` | .NET SDK 11.0.101 |
 
 The screenshots showed EnCarve's staged executable paths ahead of system-installed Python and .NET executables in `where` output.
 
