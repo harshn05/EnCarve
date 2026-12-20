@@ -39,6 +39,21 @@ Build a portable, Linux-inspired workspace for scientific computing, C/C++, Pyth
 
 ---
 
+## The Meaning Behind EnCarve
+
+The name **EnCarve** is derived from *Environment Carving*.
+
+The idea reflects the central philosophy behind the project: transforming a collection of independent software components into a carefully structured and integrated development environment.
+
+Modern development environments are rarely built from a single tool. They bring together compilers, libraries, interpreters, package managers, build systems, utilities, and supporting applications, each evolving independently.
+
+EnCarve approaches this complexity through a process of deliberate selection, configuration, integration, and validation.
+
+Much like carving transforms raw material into a carefully shaped form, EnCarve takes upstream software components and shapes them into a cohesive, portable, and modular development environment.
+
+The name therefore represents more than the assembly of software packages. It represents an engineering approach built around **precision, modularity, integration, and consistency**.
+
+
 ## Quick Start
 
 EnCarve is built locally from this source repository. There are no prebuilt runtime bundles or public binary releases to download.
