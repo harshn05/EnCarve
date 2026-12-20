@@ -16,13 +16,13 @@ record; obsolete prior verification claims are not carried forward.
 
 BUILD STATUS AND MANIFEST EVIDENCE
 ----------------------------------
-EnCarve-Base
+EnCarve-Base (Minimal)
   Build ID: 20261220-103545-638925
   Status: completed
   Validation: passed
   Error: null
 
-EnCarve-MSYS2
+EnCarve-MSYS2 (Minimal)
   Build ID: 20261220-103552-100234
   Status: completed
   Validation: passed
@@ -30,7 +30,7 @@ EnCarve-MSYS2
   Build mode: minimal
   MSYS2 installer: cached
 
-EnCarve-Python
+EnCarve-Python (Minimal)
   Build ID: 20261220-103756-040365
   Status: completed
   Validation: passed
@@ -40,7 +40,7 @@ EnCarve-Python
   WinPython archive: cached
   WinPython release metadata and checksum inventory: cached during build
 
-EnCarve-ToolChains
+EnCarve-ToolChains (Minimal)
   Build ID: 20261220-103809-638456
   Status: completed
   Validation: passed
@@ -51,7 +51,7 @@ EnCarve-ToolChains
   Windows SDK: 10.0.28000.0
   MinGW archive: cached
 
-EnCarve-DotNet
+EnCarve-DotNet (Minimal)
   Build ID: 20261220-104008-336968
   Status: completed
   Validation: passed

@@ -27,7 +27,7 @@ class EditorialCleanupTests(unittest.TestCase):
         self.assertIn("EnCarve-Base (Minimal)", internal)
         self.assertIn("EnCarve-MSYS2 (Minimal)", internal)
         self.assertIn("EnCarve-Python (Minimal)", internal)
-        self.assertIn("19 December 2026", internal)
+        self.assertIn("20 December 2026", internal)
 
     def test_technical_overview_uses_consistency_and_human_readable_breadcrumb(self):
         path = ROOT / "tools" / "docs" / "EnCarve-Technical-Overview.md"
