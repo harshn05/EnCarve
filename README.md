@@ -10,7 +10,7 @@ EnCarve is a **source-first project**. This repository contains the builders, ru
 
 The runtime is organized into independently maintained modules. Each module can be built, validated, updated, and deployed separately, without maintaining one large monolithic installation.
 
-> **Project status: Pre-alpha / Active Development**
+> **Project status: Alpha / Active Development**
 >
 > EnCarve is actively evolving. Module contents, builder behaviour, deployment details, and launcher features may change as development continues.
 >
@@ -254,7 +254,7 @@ It may be useful when a developer wants to:
 - Rebuild and validate modules from upstream sources on the local machine.
 - Keep development runtimes and their configuration organized without requiring one monolithic installation.
 
-EnCarve is still pre-alpha. Its module coverage, automation, validation, and documentation continue to evolve. It is not presented as a universal replacement for conventional Windows package managers or as a guarantee that every upstream component is fully relocatable.
+EnCarve is still alpha. Its module coverage, automation, validation, and documentation continue to evolve. It is not presented as a universal replacement for conventional Windows package managers or as a guarantee that every upstream component is fully relocatable.
 
 ---
 
@@ -885,7 +885,7 @@ The `Builders/` directory contains build-time infrastructure. The module directo
 
 ## Known Limitations
 
-- EnCarve is pre-alpha and active development continues.
+- EnCarve is alpha and active development continues.
 - Some upstream package sources are rolling releases, so different builds may contain different versions. Check each module's `Build-Manifest.json`.
 - The .NET builder derives its SDK release channel from the current MicrostructureStudio project target framework.
 - Path-based deployment depends on the absolute staging paths written into `EnCarve-Modules.cmd`.

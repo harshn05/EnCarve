@@ -169,6 +169,6 @@ The module `Evolution.md` files provide historical context and explain how indiv
 
 ## 7. Scope and Project Status
 
-EnCarve currently targets Windows x64 and is in pre-alpha active development. Module contents, builder behaviour, deployment details, and launcher features may change between releases. The main branch may contain changes that are not yet reflected in the latest documentation PDF.
+EnCarve currently targets Windows x64 and is in alpha active development. Module contents, builder behaviour, deployment details, and launcher features may change between releases. The main branch may contain changes that are not yet reflected in the latest documentation PDF.
 
 For exact package inventories, upstream versions, builder options, compatibility details, and module-specific procedures, use the corresponding technical chapters in this manual. This overview is intended to explain how those pieces fit together, not to replace their detailed specifications.

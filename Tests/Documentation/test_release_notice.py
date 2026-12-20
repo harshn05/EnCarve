@@ -14,13 +14,13 @@ SPEC.loader.exec_module(release_notice)
 
 
 class ReleaseNoticeTests(unittest.TestCase):
-    RELEASE_URL = "https://github.com/harshn05/EnCarve/releases/tag/v0.1.0-alpha.1"
+    RELEASE_URL = "https://github.com/harshn05/EnCarve/releases"
     HOMEPAGE = (
         '<html><body><div class="md-content"><article class="md-content__inner md-typeset">'
         "<h1>EnCarve</h1></article></div></body></html>"
     )
 
-    def test_injects_notice_into_homepage_content(self):
+    def test_injects_evergreen_development_notice_into_homepage(self):
         with tempfile.TemporaryDirectory() as temporary:
             site = Path(temporary)
             (site / "index.html").write_text(self.HOMEPAGE, encoding="utf-8")
@@ -28,9 +28,18 @@ class ReleaseNoticeTests(unittest.TestCase):
             result = target.read_text(encoding="utf-8")
 
         self.assertIn(release_notice.MARKER, result)
-        self.assertIn("EnCarve v0.1.0-alpha.1 is coming", result)
+        self.assertIn("EnCarve Development Documentation", result)
+        self.assertIn("latest development documentation", result)
+        self.assertIn("<code>main</code>", result)
+        self.assertIn("release-specific PDF", result)
         self.assertIn(self.RELEASE_URL, result)
+        self.assertIn(">GitHub Releases</a>", result)
+        self.assertNotIn("is coming", result)
+        self.assertNotIn("pre-release", result)
         self.assertLess(result.index(release_notice.MARKER), result.index("<h1>EnCarve</h1>"))
+
+    def test_default_release_url_is_generic_releases_page(self):
+        self.assertEqual(release_notice.DEFAULT_RELEASE_URL, self.RELEASE_URL)
 
     def test_supports_div_based_material_content_container(self):
         html = '<html><body><div class="md-content__inner md-typeset"><h1>Home</h1></div></body></html>'
@@ -51,9 +60,8 @@ class ReleaseNoticeTests(unittest.TestCase):
             release_notice.inject_notice(site, self.RELEASE_URL)
             release_notice.inject_notice(site, self.RELEASE_URL)
             result = homepage.read_text(encoding="utf-8")
-
         self.assertEqual(result.count(release_notice.MARKER), 1)
-        self.assertEqual(result.count("EnCarve v0.1.0-alpha.1 is coming"), 1)
+        self.assertEqual(result.count("EnCarve Development Documentation"), 1)
 
     def test_only_homepage_is_modified(self):
         with tempfile.TemporaryDirectory() as temporary:

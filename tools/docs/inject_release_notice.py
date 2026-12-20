@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Inject the pre-release notice into the generated website homepage only.
+"""Inject the evergreen development-documentation notice into the website homepage only.
 
 This runs after MkDocs has generated the site and PDF, so the notice is not
 part of the Markdown source or the consolidated PDF.
@@ -14,6 +14,7 @@ from pathlib import Path
 
 MARKER = "<!-- ENCARVE-RELEASE-NOTICE:START -->"
 END_MARKER = "<!-- ENCARVE-RELEASE-NOTICE:END -->"
+DEFAULT_RELEASE_URL = "https://github.com/harshn05/EnCarve/releases"
 CONTENT_OPEN_RE = re.compile(
     r'<(?:div|article)\b(?=[^>]*\bclass=["\'][^"\']*\bmd-content__inner\b)[^>]*>',
     re.IGNORECASE,
@@ -23,12 +24,12 @@ CONTENT_OPEN_RE = re.compile(
 def render_notice(release_url: str) -> str:
     url = escape(release_url, quote=True)
     return f'''{MARKER}
-<aside class="encarve-release-notice" aria-label="EnCarve release announcement">
+<aside class="encarve-release-notice" aria-label="EnCarve development documentation">
   <div class="encarve-release-notice__copy">
-    <strong>EnCarve v0.1.0-alpha.1 is coming</strong>
-    <span>This documentation site tracks the latest development version on <code>main</code>. The first public pre-release, including its release PDF, will be published on GitHub Releases.</span>
+    <strong>EnCarve Development Documentation</strong>
+    <span>This site tracks the latest development documentation from the <code>main</code> branch. For documentation corresponding to a published release, see the release-specific PDF available on GitHub Releases.</span>
   </div>
-  <a class="encarve-release-notice__link" href="{url}">Release page</a>
+  <a class="encarve-release-notice__link" href="{url}">GitHub Releases</a>
 </aside>
 <style>
 .encarve-release-notice {{
@@ -67,7 +68,7 @@ def inject_notice(site_dir: Path, release_url: str) -> Path:
     if not match:
         raise ValueError(
             "Could not locate the MkDocs Material homepage content container "
-            "(.md-content__inner); refusing to inject the release notice."
+            "(.md-content__inner); refusing to inject the development notice."
         )
 
     notice = render_notice(release_url)
@@ -79,18 +80,18 @@ def inject_notice(site_dir: Path, release_url: str) -> Path:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--site-dir", type=Path, default=Path("site"))
-    parser.add_argument(
-        "--release-url",
-        default="https://github.com/harshn05/EnCarve/releases/tag/v0.1.0-alpha.1",
-    )
+    parser.add_argument("--release-url", default=DEFAULT_RELEASE_URL)
     args = parser.parse_args()
-    if not args.release_url.startswith("https://github.com/harshn05/EnCarve/releases/"):
+    if not (
+        args.release_url == DEFAULT_RELEASE_URL
+        or args.release_url.startswith(DEFAULT_RELEASE_URL + "/")
+    ):
         parser.error("--release-url must point to the EnCarve GitHub Releases page")
     try:
         target = inject_notice(args.site_dir, args.release_url)
     except (OSError, ValueError) as exc:
         parser.exit(1, f"ERROR: {exc}\n")
-    print(f"Injected EnCarve release notice into homepage only: {target}")
+    print(f"Injected EnCarve development notice into homepage only: {target}")
     return 0
 
 
