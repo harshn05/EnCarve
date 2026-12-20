@@ -83,10 +83,12 @@ class EditorialCleanupTests(unittest.TestCase):
 
     def test_first_run_verification_states_build_all_scope_and_full_mode_reference_wording(self):
         text = (ROOT / "tools" / "docs" / "FIRST-RUN-VERIFICATION.md").read_text(encoding="utf-8")
-        self.assertIn("The `Build-All.cmd` orchestration workflow was not exercised as part of this verification.", text)
-        self.assertIn("The Full-mode figures below are reference estimates. Full mode was not part of this verification.", text)
-        self.assertNotIn("previously recorded Full-mode estimates are retained unchanged", text)
-        self.assertIn("They are not claimed as freshly rerun or verified on 20 December 2026.", text)
+        self.assertIn("The later `Build-All.cmd` rerun also completed successfully", text)
+        self.assertIn("Full mode was not run as part of this update; the Full-mode figures remain reference estimates only.", text)
+        self.assertIn("The 21 December orchestration rerun is anchored to source revision `f455e1bcd4be19a507db47fe7d2bd23a11ed882a`.", text)
+        self.assertNotIn("The `Build-All.cmd` orchestration workflow was not exercised as part of this verification.", text)
+        self.assertNotIn("The Full-mode figures below are reference estimates. Full mode was not part of this verification.", text)
+        self.assertIn("They are not claimed as freshly rerun or verified on 21 December 2026.", text)
 
     def test_base_builder_tar_path_uses_single_backslashes(self):
         text = (ROOT / "Builders" / "EnCarve-Base" / "README.md").read_text(encoding="utf-8")
