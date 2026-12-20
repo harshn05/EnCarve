@@ -187,6 +187,11 @@ Use `python -m pip install <package>` to install additional Python packages as r
 
 At this point, you have a locally built and deployed EnCarve starter environment with its Base foundation, MSYS2 package management, and dedicated WinPython runtime.
 
+
+## Automated build and repeat packaging
+
+For a repository-level build workflow, use [`Build-All.cmd`](COMMAND-REFERENCE.md#build-all-orchestrator). It supports the recommended Base + MSYS2 + Python Starter Pack, optional full builds, and package-only runs that reuse existing staging without rebuilding or deploying.
+
 ## Troubleshooting the first run
 
 - **The Base build reports that 7-Zip was not found:** Check `where 7z.exe`. Ensure the directory containing both `7z.exe` and `7z.dll` is on PATH, or place both files in `EnCarve-Base\_Tools\`, then rerun the build.

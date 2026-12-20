@@ -585,6 +585,36 @@ The default build installs only the .NET SDK. It creates the portable NuGet dire
 
 Full mode performs the baseline and latest-stable dependency workflow and populates the portable NuGet package cache. It prefers a sibling local MicrostructureStudio checkout; the project file can also be selected explicitly with `--project-file`.
 
+
+### Build with the top-level orchestrator
+
+`Build-All.cmd` coordinates module builds, deployment, and optional local image packaging. It is intended for repeatable repository-level workflows; individual module builders remain available when a module needs to be built or validated independently.
+
+```bat
+:: Build every available module in Minimal mode, then deploy
+Build-All.cmd
+
+:: Build the recommended Starter Pack (Base + MSYS2 + Python), then deploy
+Build-All.cmd --starter
+
+:: Build the Starter Pack in Full mode
+Build-All.cmd --starter --full
+
+:: Build all available modules, deploy, and create local ISO/Zstandard images
+Build-All.cmd --package
+
+:: Build and package only the recommended Starter Pack
+Build-All.cmd --starter --package
+
+:: Repackage existing staging without rebuilding or deploying
+Build-All.cmd --package-only
+
+:: Repackage only the existing Starter Pack staging
+Build-All.cmd --starter --package-only
+```
+
+EnCarve-Base is mandatory for every build. In the general workflow, unavailable optional module builders are skipped; an available builder that fails stops the workflow. Starter mode requires the Base, MSYS2, and Python builders and scopes deployment/packaging to those three modules. Packaging is opt-in. For the complete option matrix, prerequisites, selection rules, and failure behaviour, see the [Build-All Orchestrator reference](COMMAND-REFERENCE.md#build-all-orchestrator).
+
 ### Builder documentation
 
 Each builder has its own documentation covering configuration, requirements, commands, output layout, validation, and tests:

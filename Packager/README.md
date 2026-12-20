@@ -83,6 +83,13 @@ Packager\mkisozst-oscdimg.cmd
 
 The PowerShell script accepts executable paths from the bootstrap through the `ENCARVE_OSCDIMG` and `ENCARVE_ZSTD` environment variables. It retains a local `Packager/oscdimg.exe` and `Packager/zstd.exe` fallback for manual use.
 
+
+## Using Build-All for repeat packaging
+
+The repository-level [`Build-All.cmd --package-only`](../COMMAND-REFERENCE.md#package-only-operation) entry point packages existing staged module builds without invoking module builders or deployment. Use `Build-All.cmd --starter --package-only` to package only the existing EnCarve-Base, EnCarve-MSYS2, and EnCarve-Python staging set.
+
+The Starter Pack selector temporarily removes EnCarve-ToolChains and EnCarve-DotNet staging directories from the Packager's discovery area, then restores those directories after packaging. The Packager still removes stale release archives and manifests for modules absent from the selected set. See the [Build-All Orchestrator reference](../COMMAND-REFERENCE.md#build-all-orchestrator) for the complete command matrix and behaviour.
+
 ## Staged build selection
 
 The Packager reads from:

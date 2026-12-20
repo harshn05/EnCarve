@@ -215,6 +215,81 @@ Builders\EnCarve-DotNet\Build\Build.cmd [build|plan|validate|clean] [options]
 
 **Project scope limitation:** `--project-file` does not make arbitrary solution layouts automatically supported. Projects that depend on sibling source files, `Directory.Build.*`, `global.json`, project references, custom imports, or other repository context need separate validation. See `Builders\EnCarve-DotNet\README.md` before using the override for a different project.
 
+
+## Build-All Orchestrator
+
+`Build-All.cmd` is the repository-level entry point for coordinating module builds, deployment, and optional local ISO/Zstandard packaging. Run it from any working directory; it resolves the repository root from its own location.
+
+### Command syntax
+
+```bat
+Build-All.cmd [--full] [--starter] [--package | --package-only]
+```
+
+Options can be supplied in either order unless they conflict.
+
+| Option | Purpose |
+|---|---|
+| *(none)* | Build all available modules in Minimal mode, then deploy all eligible staged modules. |
+| `--full` | Pass `--full` to each module builder that is invoked. |
+| `--starter` | Build/deploy only the recommended Starter Pack: EnCarve-Base, EnCarve-MSYS2, and EnCarve-Python. |
+| `--package` | After build and deployment, run the local Packager. |
+| `--package-only` | Skip all module builders and deployment; package the existing staged builds. |
+
+### Supported workflows
+
+| Command | Build | Deploy | Package |
+|---|---|---|---|
+| `Build-All.cmd` | All available modules, Minimal | All available staged modules | No |
+| `Build-All.cmd --full` | All available modules, Full | All available staged modules | No |
+| `Build-All.cmd --starter` | Base + MSYS2 + Python, Minimal | Starter Pack only | No |
+| `Build-All.cmd --starter --full` | Base + MSYS2 + Python, Full | Starter Pack only | No |
+| `Build-All.cmd --package` | All available modules, Minimal | All available staged modules | All available staged modules |
+| `Build-All.cmd --full --package` | All available modules, Full | All available staged modules | All available staged modules |
+| `Build-All.cmd --starter --package` | Starter Pack, Minimal | Starter Pack only | Starter Pack only |
+| `Build-All.cmd --starter --full --package` | Starter Pack, Full | Starter Pack only | Starter Pack only |
+| `Build-All.cmd --package-only` | None | None | All available staged modules |
+| `Build-All.cmd --starter --package-only` | None | None | Existing Starter Pack staging only |
+
+### Module selection and failure behaviour
+
+- **EnCarve-Base is mandatory.** The general workflow stops if its builder entry point is missing or the build fails.
+- **Optional modules in the general workflow:** EnCarve-MSYS2, EnCarve-Python, EnCarve-ToolChains, and EnCarve-DotNet. If an optional builder entry point is absent, that module is reported as skipped. If the builder exists but fails, the workflow stops rather than silently continuing.
+- **Starter mode requires all three builders:** EnCarve-Base, EnCarve-MSYS2, and EnCarve-Python. A missing required Starter Pack builder is an error.
+- Starter deployment and packaging are scoped to Base + MSYS2 + Python. Previously staged ToolChains and DotNet directories are temporarily moved out of the Packager's discovery area and restored after the operation, including when the operation fails.
+- In the general workflow, deployment discovers the newest eligible staged payload for each available module according to the deployment rules documented above.
+
+### Package-only operation
+
+`--package-only` is intended for the build-once, package-again workflow. It requires the existing Base build-time CPython runtime, Packager bootstrap, and a staging directory. The Packager then validates the required Base payload and discovers the available staged modules.
+
+```bat
+:: Package every module currently represented by valid staging
+Build-All.cmd --package-only
+
+:: Package only Base + MSYS2 + Python from existing staging
+Build-All.cmd --starter --package-only
+```
+
+Package-only does not invoke any `Build.cmd` entry point and does not run `Deploy.cmd`. It does not rebuild module payloads. The Packager may still regenerate missing or changed ISO/Zstandard outputs according to its incremental packaging manifests. Starter package-only requires completed staged payloads for all three Starter Pack modules.
+
+The Packager removes stale ISO/Zstandard outputs and metadata for modules absent from the selected packaging set. In Starter mode, ToolChains and DotNet staging directories are restored after packaging, but their old release archives may be removed because those modules are intentionally absent from the current selected set.
+
+### Packaging prerequisites
+
+Packaging requires the shared CPython runtime created by EnCarve-Base and the Packager bootstrap. The bootstrap prepares or locates OSCDIMG and Zstandard as described in [Packager documentation](Packager/README.md). Packaging is optional and is not run unless `--package` or `--package-only` is supplied.
+
+### Invalid argument combinations and exit status
+
+- `--package` and `--package-only` cannot be used together.
+- `--full` cannot be combined with `--package-only`, because package-only does not build modules.
+- Repeated options and unknown arguments are rejected.
+- Invalid arguments and missing required entry points return exit code `2`.
+- A failed build, deployment, or packaging stage returns a non-zero exit code and prevents later stages from running.
+- Successful completion returns exit code `0`.
+
+For lower-level module build commands, deployment details, and direct Packager invocation, see the corresponding sections in this Command Reference.
+
 ## Deployment and launcher
 
 Deployment is separate from the builders. It wires the newest eligible staged modules into a local launcher directory without copying the large runtime module payloads.
