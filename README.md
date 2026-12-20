@@ -90,6 +90,8 @@ The Python interpreter should resolve inside the staged EnCarve-Python module, r
 
 For the complete procedure, including deployment checks and troubleshooting, follow the [First-Run Guide](GETTING-STARTED.md).
 
+**Prefer a single command?** Run `Build-All.cmd --starter` to build and deploy the recommended Base + MSYS2 + Python Starter Pack. For Full builds, optional packaging, and repeat packaging from existing staging, see the [Build-All Orchestrator reference](COMMAND-REFERENCE.md#build-all-orchestrator).
+
 ### Observed Minimal build measurements
 
 The currently recorded Minimal build measurements are:

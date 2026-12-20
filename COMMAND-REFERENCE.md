@@ -271,7 +271,7 @@ Build-All.cmd --package-only
 Build-All.cmd --starter --package-only
 ```
 
-Package-only does not invoke any `Build.cmd` entry point and does not run `Deploy.cmd`. It does not rebuild module payloads. The Packager may still regenerate missing or changed ISO/Zstandard outputs according to its incremental packaging manifests. Starter package-only requires completed staged payloads for all three Starter Pack modules.
+Package-only does not invoke any `Build.cmd` entry point and does not run `Deploy.cmd`. It does not rebuild module payloads. The Packager may still regenerate missing or changed ISO/Zstandard outputs according to its incremental packaging manifests. Starter package-only requires completed staged payloads for all three Starter Pack modules. It does not require the Base, MSYS2, or Python `Build.cmd` entry points; it does require the existing Base build-time CPython runtime, Packager bootstrap, and Starter Pack selection helper.
 
 The Packager removes stale ISO/Zstandard outputs and metadata for modules absent from the selected packaging set. In Starter mode, ToolChains and DotNet staging directories are restored after packaging, but their old release archives may be removed because those modules are intentionally absent from the current selected set.
 
