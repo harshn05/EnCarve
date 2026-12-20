@@ -24,7 +24,7 @@ The Minimal inventory currently contains 17 required package entries. These prov
 - Windows x64.
 - Internet connectivity for package resolution and downloads.
 - The shared builder-host CPython 3.14.11 runtime under `Build/runtime`. The normal Base builder wrapper bootstraps it when missing or invalid. The other four module builders use this same bootstrap automatically, so a fresh checkout does not require a system Python installation. This runtime is build-time infrastructure and is not copied into the EnCarve-Base runtime module.
-- `curl.exe`, `certutil.exe`, and `%SystemRoot%\\System32\\tar.exe` for the first-run CPython bootstrap.
+- `curl.exe`, `certutil.exe`, and `%SystemRoot%\System32\tar.exe` for the first-run CPython bootstrap.
 - WinGet for packages configured to use WinGet.
 - Windows Installer (`msiexec`) for MSI-based package extraction.
 - **7-Zip for both Minimal and Full builds.** Minimal includes required MSYS2 utility packages whose `.pkg.tar.zst` archives are extracted with 7-Zip. Provide `7z.exe` in `EnCarve-Base/_Tools/` or on `PATH` before starting the build. Full mode can also install the configured portable 7-Zip package for subsequent use.

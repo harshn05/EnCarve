@@ -75,7 +75,7 @@ These are arithmetic sums of the same per-module measurements, not a separately 
 
 ## Full build reference measurements
 
-The previously recorded Full-mode estimates are retained unchanged for reference. Full mode was not part of this 20 December 2026 first-run verification.
+The Full-mode figures below are reference estimates. Full mode was not part of this verification.
 
 | Module | Approx. build time | Approx. reported size |
 |---|---:|---:|
@@ -86,7 +86,7 @@ The previously recorded Full-mode estimates are retained unchanged for reference
 | EnCarve-DotNet | 9 min | 3.6 GB |
 | **All five modules** | **103 min** | **Approx. 26.9 GB** |
 
-These Full-mode figures are retained as reference estimates, not claimed as freshly rerun or verified on 20 December 2026.
+They are not claimed as freshly rerun or verified on 20 December 2026.
 
 ## Build and cache observations
 
@@ -95,6 +95,8 @@ The supplied manifests record cached downloads for the MSYS2 installer, WinPytho
 This run therefore demonstrates successful operation with the available local caches. It is not evidence of a fully offline build.
 
 ## Evidence and scope
+
+The verification covers the five module builds and their integrated deployment. The `Build-All.cmd` orchestration workflow was not exercised as part of this verification.
 
 The verification is based on:
 

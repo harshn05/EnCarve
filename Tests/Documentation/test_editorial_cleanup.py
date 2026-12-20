@@ -81,6 +81,24 @@ class EditorialCleanupTests(unittest.TestCase):
         self.assertNotIn("A fresh verification run is required", text)
         self.assertNotIn("preliminary build observations", text)
 
+    def test_first_run_verification_states_build_all_scope_and_full_mode_reference_wording(self):
+        text = (ROOT / "tools" / "docs" / "FIRST-RUN-VERIFICATION.md").read_text(encoding="utf-8")
+        self.assertIn("The `Build-All.cmd` orchestration workflow was not exercised as part of this verification.", text)
+        self.assertIn("The Full-mode figures below are reference estimates. Full mode was not part of this verification.", text)
+        self.assertNotIn("previously recorded Full-mode estimates are retained unchanged", text)
+        self.assertIn("They are not claimed as freshly rerun or verified on 20 December 2026.", text)
+
+    def test_base_builder_tar_path_uses_single_backslashes(self):
+        text = (ROOT / "Builders" / "EnCarve-Base" / "README.md").read_text(encoding="utf-8")
+        self.assertIn("`%SystemRoot%\\System32\\tar.exe`", text)  # Python literal represents single backslashes
+        self.assertNotIn("`%SystemRoot%\\\\System32\\\\tar.exe`", text)
+
+    def test_first_run_guide_integrates_terminal_choices_without_orphan_table(self):
+        text = (ROOT / "GETTING-STARTED.md").read_text(encoding="utf-8")
+        self.assertIn("Choose Windows Terminal, ConEmu, or Alacritty + Zellij", text)
+        self.assertNotIn("## Terminal choices", text)
+        self.assertNotIn("| Option | Terminal |", text)
+
     def test_pdf_markdown_lists_are_separated_from_prose(self):
         command_reference = (ROOT / "COMMAND-REFERENCE.md").read_text(encoding="utf-8")
         tools = (ROOT / "EnCarve-Base" / "_Tools" / "README.md").read_text(encoding="utf-8")

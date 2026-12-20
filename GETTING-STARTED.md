@@ -150,7 +150,7 @@ Launch the deployed executable:
 EnCarve\EnCarve.exe
 ```
 
-Choose Windows Terminal from the terminal selection menu. If you do not make a selection, Windows Terminal is selected automatically after three seconds.
+Choose Windows Terminal, ConEmu, or Alacritty + Zellij from the terminal selection menu. Windows Terminal is selected automatically if you make no selection within three seconds.
 
 ### Verify MSYS2
 
@@ -202,13 +202,3 @@ For a repository-level build workflow, use [`Build-All.cmd`](COMMAND-REFERENCE.m
 - **Deployment says the launcher is missing:** Confirm that `EnCarveLauncherBuilder\EnCarve.exe` exists in the checkout. A normal fresh clone includes this tracked executable; rebuilding it is only necessary if it is absent or you changed its source.
 - **The Python environment is unavailable:** Inspect `EnCarve\EnCarve-Modules.cmd` and confirm that `ENCARVE_MODULE_PYTHON_DIR` points to the completed Python staging directory. Re-run `Deploy.cmd` after rebuilding or moving a module.
 
-## Terminal choices
-
-The native launcher offers these terminal choices:
-
-| Option | Terminal |
-|---|---|
-| 1 | Windows Terminal |
-| 2 | ConEmu |
-| 3 | Alacritty + Zellij |
-| Q | Exit |
