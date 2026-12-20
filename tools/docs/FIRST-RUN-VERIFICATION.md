@@ -1,33 +1,53 @@
-# EnCarve Verification Record
+# EnCarve First-Run Verification
 
-This document records the current EnCarve build observations and defines the
-recommended starter configuration.
+**Verification date:** 20 December 2026  
+**Repository:** https://github.com/harshn05/EnCarve  
+**Source commit:** `8defbeffbe61c918a72dc7dee0429aadd4825d99`  
+**Profile verified:** All five modules, Minimal mode  
+**Overall result:** PASS
 
-## Recommended starter configuration
+## Verification outcome
 
-The recommended starter environment consists of:
+The complete EnCarve Minimal profile was built, deployed, launched, and exercised successfully.
 
-**EnCarve-Base (Minimal) + EnCarve-MSYS2 (Minimal) + EnCarve-Python (Minimal)**
+All five module builders reported `completed`, and each corresponding `Build-Status.json` recorded `validation.status: passed` with `error: null`. The operator then confirmed that all five modules worked together in the deployed EnCarve environment and that their own sample programs compiled and ran successfully.
 
-This combination provides the base runtime, MSYS2 package management through
-`pacman`, and Python package management through `pip`. Users can install
-additional development tools and libraries as required instead of including
-the larger ToolChains and .NET modules in the default starter environment.
+This is an end-to-end operator verification, not merely a record of independent builder completion.
 
-### Observed Minimal build measurements
+## Verified module set
 
-| Module | Approx. build time | Approx. reported size |
-|---|---:|---:|
-| EnCarve-Base | 1 min | 327 MB |
-| EnCarve-MSYS2 | 2.5 min | 252 MB |
-| EnCarve-Python | 1 min | 75 MB |
-| **Recommended starter set** | **4.5 min** | **Approx. 654 MB** |
+| Module | Mode | Build ID | Builder validation | Runtime / integration result |
+|---|---|---|---|---|
+| EnCarve-Base | Minimal | `20261220-103545-638925` | PASS | Integrated launcher base; operator confirmed environment working |
+| EnCarve-MSYS2 | Minimal | `20261220-103552-100234` | PASS | MSYS2 environment launched and worked |
+| EnCarve-Python | Minimal | `20261220-103756-040365` | PASS | Python 3.14.10 launched from EnCarve runtime |
+| EnCarve-ToolChains | Minimal | `20261220-103809-638456` | PASS | GCC 16.2.0 and MSVC 14.52 discovered and exercised |
+| EnCarve-DotNet | Minimal | `20261220-104008-336968` | PASS | .NET SDK 11.0.101 launched from EnCarve runtime |
 
-The time and size totals are arithmetic sums of the individual module
-measurements. The size total is not a measurement of the combined deployed
-installation footprint.
+## First-run runtime checks
 
-### Complete Minimal profile
+The operator supplied terminal screenshots showing these executable resolutions and version outputs:
+
+| Environment | Executable selected from EnCarve | Reported version |
+|---|---|---|
+| Python | `EnCarve-Python\\python\\python.exe` | Python 3.14.10 |
+| MinGW | `EnCarve-ToolChains\\mingw64\\bin\\gcc.exe` | GCC 16.2.0 |
+| MSVC | `EnCarve-ToolChains\\msvc\\...\\Hostx64\\x64\\cl.exe` | MSVC toolset 14.52.37025 |
+| .NET | `EnCarve-DotNet\\dotnet.exe` | .NET SDK 11.0.101 |
+
+The screenshots showed EnCarve's staged executable paths ahead of system-installed Python and .NET executables in `where` output.
+
+The operator additionally confirmed:
+- The EnCarve launcher starts successfully.
+- All five modules are detected and work together.
+- The configured environment entries are available.
+- The operator's own sample programs were compiled and run successfully.
+
+MSYS2 was also opened and exercised as part of the integrated environment verification. Its exact shell/package-manager version output was not separately captured in the supplied screenshots.
+
+## Minimal build measurements
+
+The previously reported build-time and size figures are retained unchanged.
 
 | Module | Approx. build time | Approx. reported size |
 |---|---:|---:|
@@ -38,7 +58,23 @@ installation footprint.
 | EnCarve-DotNet | 20 sec | 857 MB |
 | **All five modules** | **6 min 50 sec** | **Approx. 3.6 GB** |
 
-## Full build measurements
+The total duration and size are arithmetic sums of the displayed per-module figures. The size total is not a measurement of the combined deployed installation footprint.
+
+### Recommended starter configuration
+
+The recommended starter configuration remains unchanged:
+
+**EnCarve-Base (Minimal) + EnCarve-MSYS2 (Minimal) + EnCarve-Python (Minimal)**
+
+| Module set | Approx. build time | Approx. reported size |
+|---|---:|---:|
+| Recommended three-module starter set | 4.5 min | Approx. 654 MB |
+
+These are arithmetic sums of the same per-module measurements, not a separately measured combined installation.
+
+## Full build reference measurements
+
+The previously recorded Full-mode estimates are retained unchanged for reference. Full mode was not part of this 20 December 2026 first-run verification.
 
 | Module | Approx. build time | Approx. reported size |
 |---|---:|---:|
@@ -49,24 +85,30 @@ installation footprint.
 | EnCarve-DotNet | 9 min | 3.6 GB |
 | **All five modules** | **103 min** | **Approx. 26.9 GB** |
 
-## Measurement conditions and limitations
+These Full-mode figures are retained as reference estimates, not claimed as freshly rerun or verified on 20 December 2026.
 
-The operator supplied the Minimal and Full build-summary screenshots on
-19 December 2026. Both summaries state that cached downloads were used to
-reduce the effect of internet speed.
+## Build and cache observations
 
-All times and sizes are approximate operator-reported observations, not
-performance guarantees. Totals are arithmetic sums of individual module
-figures. They are not asserted to be combined deployed footprints, download
-sizes, or cache sizes.
+The supplied manifests record cached downloads for the MSYS2 installer, WinPython archive, and MinGW archive. The WinPython release metadata and checksum inventory were also reported as served from the local metadata cache during the successful Python build.
 
-The screenshots do not provide build IDs, manifests, validation results,
-machine specifications, or source commit identifiers. Consequently, these
-measurements establish observed build time and size only. They do not prove
-builder validation or successful integration of the three-module starter
-configuration as one deployed environment.
+This run therefore demonstrates successful operation with the available local caches. It is not evidence of a fully offline build.
 
-Fresh EnCarve verification should capture each module's build ID, manifest,
-`Build-Status.json`, validation result, and source commit. The recommended
-three-module starter environment should also receive a combined deployment
-and integration test.
+## Evidence and scope
+
+The verification is based on:
+- Five uploaded `Build-Status.json` records.
+- Five corresponding uploaded `Build-Manifest.json` records.
+- Launcher and environment terminal screenshots supplied by the operator.
+- Operator confirmation that all five modules work together and that their sample programs compile and run.
+
+The uploaded status records show successful completion and passed builder validation. The manifests identify the module build IDs and selected runtime/toolchain versions. Runtime screenshots independently show Python, GCC, MSVC, and .NET executable resolution and version output.
+
+The operator's sample-code compilation and execution confirmation is recorded as operator attestation. The individual source files, compiler command transcripts, and program output logs were not included in the evidence package.
+
+Build times and sizes remain approximate reported measurements. They are preserved exactly from the existing record as requested; the uploaded manifests do not provide per-module size measurements.
+
+## Verification conclusion
+
+**PASS: EnCarve's complete five-module Minimal profile was built, deployed, launched, and verified as an integrated working environment.**
+
+The first-run verification milestone is complete for the Minimal profile. Full-mode verification remains a separate future activity.
