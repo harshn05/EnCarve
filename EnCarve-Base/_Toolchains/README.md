@@ -39,6 +39,4 @@ Compiler loaders use `resolve_ToolChains.cmd` to locate the EnCarve-ToolChains m
 
 ## Notes
 
-- These scripts configure the current terminal environment; they do not install the toolchains themselves.
-- Environment variables and PATH entries are configured by the respective loader scripts.
-- Some helpers depend on EnCarve runtime variables and the corresponding modules being available.
+These scripts configure the current terminal environment and PATH; they do not install toolchains. Some helpers require EnCarve runtime variables and the corresponding modules to be available.
