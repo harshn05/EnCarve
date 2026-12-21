@@ -49,6 +49,8 @@ jobs:
         run: |
           python tools/docs/build_docs.py
           python tools/docs/prepare_pdf_content.py --docs-root docs
+          mkdir -p docs
+          cp tools/docs/assets/google5561831836238fe9.html docs/google5561831836238fe9.html
 
       - name: Generate PDF build timestamp stylesheet
         run: python tools/docs/generate_pdf_timestamp.py
