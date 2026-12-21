@@ -146,7 +146,12 @@ The two verification runs are anchored to build source commit:
 
 The subsequent Yazi inventory correction is recorded at:
 
-`9dfca545cc994dc53e4e03759d99b9c601260e10`
+[`6ba14934fb7734e4da383d5121c56ad59300b583`](https://github.com/harshn05/EnCarve/commit/6ba14934fb7734e4da383d5121c56ad59300b583)
+
+and
+
+[`9dfca545cc994dc53e4e03759d99b9c601260e10`](https://github.com/harshn05/EnCarve/commit/9dfca545cc994dc53e4e03759d99b9c601260e10)
+
 
 The correction does not change the runtime payload or build assembly. It is therefore documented separately rather than presented as a new build baseline.
 
