@@ -114,10 +114,9 @@ The validator expected the executable at the root of `_Tools`. The inventory ent
 
 `Builders/EnCarve-Base/Build/encarve_build/validator.py`
 
-**Fix commit:** 
-The correction was applied in two commits: [`6ba14934fb7734e4da383d5121c56ad59300b583`](https://github.com/harshn05/EnCarve/commit/6ba14934fb7734e4da383d5121c56ad59300b583) (initial path correction, which left an unnecessary quote character in the inventory entry) and [`9dfca545cc994dc53e4e03759d99b9c601260e10`](https://github.com/harshn05/EnCarve/commit/9dfca545cc994dc53e4e03759d99b9c601260e10)(removed the extra quote). The final correction is 9dfca54. Neither commit changes the Yazi package definition, installation destination, launcher, runtime payload, or either completed build.
+**Fix commits:** The correction was applied in two commits: [`6ba14934fb7734e4da383d5121c56ad59300b583`](https://github.com/harshn05/EnCarve/commit/6ba14934fb7734e4da383d5121c56ad59300b583) (initial path correction, which left an unnecessary quote character in the inventory entry) and [`9dfca545cc994dc53e4e03759d99b9c601260e10`](https://github.com/harshn05/EnCarve/commit/9dfca545cc994dc53e4e03759d99b9c601260e10) (removed the extra quote). The final correction is `9dfca54`.
 
-The correction updates the audit's expected relative path. It does not change the Yazi package definition, installation destination, launcher, runtime payload, or either completed build. It therefore does not invalidate the 21 December verification results. The original Full manifest is retained as evidence of the pre-fix warning. The source correction is recorded separately from the build source baseline.
+Neither commit changes the Yazi package definition, installation destination, launcher, runtime payload, or either completed build. The original Full manifest is retained as evidence of the pre-fix warning. The source correction is recorded separately from the build source baseline.
 
 ## Build cache and network conditions
 
@@ -137,17 +136,18 @@ The canonical raw evidence package is the author's 21 December 2026 verification
 - The author's laptop and internet-speed notes.
 
 All ten status files and all ten manifests were inspected for this record. The profile-specific terminal/log documents contain the complete orchestration output and the embedded screenshots.
+
 ## 9. Verification Baseline and Post-Verification Change Audit
 
 The First-Run Verification evidence is anchored to build source commit:
 
 `609aca7920c5ea6f66b9b3dbc1961eb60648899a`
 
-This commit represents the source baseline against which the Minimal and Full profiles were built and verified on 21 December 2026.
+This is the source revision against which the Minimal and Full profiles were built and verified on 21 December 2026. Subsequent repository changes are assessed against this fixed baseline so that the original verification evidence remains traceable.
 
 ### Post-Verification Builder Change Audit
 
-To assess whether the original verification results remain applicable to the release, the `Builders` directory was audited against the verification baseline using the following Git commands:
+To assess whether changes made under the `Builders` directory affect the applicability of the original verification results, the following Git commands were run against the verification baseline and the current release candidate:
 
 ```bash
 git log --oneline 609aca7..HEAD -- Builders
@@ -155,32 +155,30 @@ git diff --stat 609aca7..HEAD -- Builders
 git diff --find-renames 609aca7..HEAD -- Builders
 ```
 
-The commit history, change summary and cumulative source diff were inspected to identify and assess changes introduced under the `Builders` directory after the verification baseline.
+The commit history, change summary and cumulative source diff were inspected to identify and assess changes introduced under `Builders` after the verification baseline.
 
-The inspection identified a correction to the Yazi executable path in:
+The inspection identified a single-file validator inventory-path correction for Yazi in:
 
 `Builders/EnCarve-Base/Build/encarve_build/validator.py`
 
-The correction aligns the standalone-file inventory entry with the existing packaged directory layout, changing the expected relative path from `yazi.exe` to `yazi/yazi.exe`.
-
-This is a validator inventory-path correction only. It does not modify module build logic, package assembly, installer destinations, runtime payloads or generated module contents.
+The correction changes the expected relative path from `yazi.exe` to `yazi/yazi.exe`, aligning the validator's standalone-file inventory with the existing packaged directory layout. It does not modify module build logic, package assembly, installation destinations, runtime payloads or generated module contents.
 
 ### Verification Impact Assessment
 
-Based on the inspected changes, no modifications affecting the build and packaging behaviour covered by the original First-Run Verification were identified.
+Based on the inspection of changes under the `Builders` directory, no modifications affecting the build and packaging behaviour covered by the original First-Run Verification were identified.
 
-Consequently, the post-verification Builder changes do not invalidate the Minimal or Full verification results obtained against source baseline `609aca7920c5ea6f66b9b3dbc1961eb60648899a`.
+The identified change is limited to the validator's expected inventory path. It does not alter the build or packaging behaviour exercised by the Minimal and Full runs. Therefore, the original verification results remain applicable to the release with respect to the audited Builder changes. Repeating the complete First-Run Verification solely because of this validator correction is not necessary.
 
-**Assessment: The original First-Run Verification results remain applicable and valid for the release. Repeating the complete verification solely because of the identified Yazi validator correction is not necessary.**
+This assessment is scoped to the inspected `Builders` changes. It is not a claim that every path in the repository has been audited for post-baseline changes.
 
 ### Future Maintenance and Re-Verification
 
-Any subsequent changes to builders, runtime modules, build configuration, package definitions or deployment logic should be assessed for their potential impact on the verified behaviour. Relevant verification should be repeated whenever a change affects, or may affect, previously verified functionality.
+Subsequent changes to builders, runtime modules, build configuration, package definitions, deployment logic or other components that can affect verified behaviour should be assessed before release. Relevant verification should be repeated whenever a change affects, or may affect, functionality covered by the original verification.
 
-Documentation-only edits and PDF regeneration do not, by themselves, constitute changes to the runtime verification baseline.
+Documentation-only edits and PDF regeneration do not, by themselves, change the runtime verification baseline. However, any documentation change that alters a build procedure, configuration instruction or operational requirement should be assessed for its effect on the verification record.
 
 ## Verification conclusion
 
-**PASS: Both the five-module Minimal and five-module Full EnCarve profiles completed successfully on 21 December 2026 against build source commit `609aca7920c5ea6f66b9b3dbc1961eb60648899a`.** All ten module status records report completed builds with passed validation, and both Build-All workflows report successful deployment.
+**PASS:** Both the five-module Minimal and five-module Full EnCarve profiles completed successfully on 21 December 2026 against build source commit `609aca7920c5ea6f66b9b3dbc1961eb60648899a`. All ten module status records report completed builds with passed validation, and both Build-All workflows report successful deployment.
 
-The Yazi inventory warning was traced to an incorrect audit path and corrected in the subsequent commit. The original verification results remain valid.
+The subsequent Yazi validator correction addresses an inventory-path false positive and does not invalidate the original build and packaging verification results.
