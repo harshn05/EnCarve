@@ -2,146 +2,209 @@ EnCarve First-Run Verification Evidence
 =======================================
 
 Repository: https://github.com/harshn05/EnCarve
-Verification date: 20 December 2026
-Verification evidence baseline: 8defbeffbe61c918a72dc7dee0429aadd4825d99
-Profile: All five modules, Minimal mode
-Overall result: PASS
+Verification date: 21 December 2026
+Build source revision: 609aca7920c5ea6f66b9b3dbc1961eb60648899a
+Profiles: All five modules, Minimal and Full
+Overall result: PASS for both profiles
 
 PURPOSE
 -------
-Internal evidence register for tools/docs/FIRST-RUN-VERIFICATION.md.
-This is a fresh record for the 20 December 2026 Minimal build and
-integration verification. It replaces the previous verification evidence
-record; obsolete prior verification claims are not carried forward.
+Canonical internal evidence register for tools/docs/FIRST-RUN-VERIFICATION.md.
+This replaces the prior verification register as the current verification
+record. Earlier build IDs, old profile measurements, and obsolete baseline
+claims are not carried forward as current evidence. Raw earlier artifacts may
+be retained separately for historical traceability, but are not authoritative
+for the 21 December verification.
 
-BUILD STATUS AND MANIFEST EVIDENCE
-----------------------------------
-EnCarve-Base (Minimal)
-  Build ID: 20261220-103545-638925
+WORKFLOW RESULTS
+----------------
+Minimal
+  Command: Build-All.cmd
+  Reported duration: 12 min 17 sec
+  Overall workflow: completed successfully
+
+Full
+  Command: Build-All.cmd --full
+  Reported duration: 1 hr 16 min 27.322 sec
+  Overall workflow: completed successfully
+
+Both profiles built all five modules and completed path-based deployment.
+The runs were sequential on the same Windows x64 machine, Minimal first.
+
+MINIMAL BUILD STATUS AND MANIFEST EVIDENCE
+------------------------------------------
+EnCarve-Base
+  Build ID: 20261221-133526-204717
   Status: completed
   Validation: passed
   Error: null
 
-EnCarve-MSYS2 (Minimal)
-  Build ID: 20261220-103552-100234
+EnCarve-MSYS2
+  Build ID: 20261221-133631-936317
   Status: completed
   Validation: passed
   Error: null
   Build mode: minimal
-  MSYS2 installer: cached
+  Installed packages recorded: 84
+  Installer: msys2-base-x86_64-20261120.sfx.exe (Downloaded)
 
-EnCarve-Python (Minimal)
-  Build ID: 20261220-103756-040365
+EnCarve-Python
+  Build ID: 20261221-134010-666149
   Status: completed
   Validation: passed
   Error: null
   Build mode: minimal
-  WinPython: 3.14.10, dot variant
-  WinPython archive: cached
-  WinPython release metadata and checksum inventory: cached during build
+  WinPython/Python: 3.14.10
+  pip: 26.3.1
+  Additional Python packages: none
 
-EnCarve-ToolChains (Minimal)
-  Build ID: 20261220-103809-638456
+EnCarve-ToolChains
+  Build ID: 20261221-134121-008231
   Status: completed
   Validation: passed
   Error: null
   Build mode: minimal
   MinGW: GCC 16.2.0 / MinGW-w64 14.0.0 (r3)
   MSVC toolset: 14.52.37025
-  Windows SDK: 10.0.28000.0
-  MinGW archive: cached
 
-EnCarve-DotNet (Minimal)
-  Build ID: 20261220-104008-336968
+EnCarve-DotNet
+  Build ID: 20261221-134614-927483
   Status: completed
   Validation: passed
   Error: null
   .NET SDK: 11.0.101
+  NuGet resolved packages: 0 (Minimal mode)
 
-RUNTIME SCREENSHOT EVIDENCE
----------------------------
-Operator supplied screenshots show:
-- Python selected from the EnCarve-Python staging directory; Python 3.14.10.
-- gcc selected from EnCarve-ToolChains; GCC 16.2.0.
-- cl selected from EnCarve-ToolChains MSVC Hostx64/x64; toolset 14.52.
-- dotnet selected from EnCarve-DotNet; SDK 11.0.101.
-- EnCarve launcher with configured environment entries.
+FULL BUILD STATUS AND MANIFEST EVIDENCE
+---------------------------------------
+EnCarve-Base
+  Build ID: 20261221-141122-238770
+  Status: completed
+  Validation: passed
+  Error: null
+  Configured packages: 52 resolved/installed
+  Inventory warning: missing_standalone_files contains yazi.exe
+  Note: Yazi is installed under _Tools/yazi/yazi.exe. The inventory
+  expectation was subsequently corrected to yazi/yazi.exe.
 
-INTEGRATION AND SAMPLE-CODE EVIDENCE
-------------------------------------
-Operator confirmation:
-- All five modules work together in the deployed EnCarve environment.
-- The operator compiled and ran each of their own sample programs successfully.
+EnCarve-MSYS2
+  Build ID: 20261221-143149-614881
+  Status: completed
+  Validation: passed
+  Error: null
+  Build mode: full
+  Installed package records: 440
+  ITK/HDF5 compatibility integration: applied
 
-Classification: OPERATOR CONFIRMATION.
-The individual sample source files, command transcripts, and program output
-logs were not supplied. Do not describe this as independently reproduced
-by the documentation process.
+EnCarve-Python
+  Build ID: 20261221-145931-460665
+  Status: completed
+  Validation: passed
+  Error: null
+  Build mode: full
+  WinPython/Python: 3.14.10
+  Configured Python packages: 7
+  Includes Mayavi, PyVista, PySide6 and PyInstaller.
 
-BUILD TIME AND SIZE MEASUREMENTS
---------------------------------
-Retain existing approximate figures unchanged:
+EnCarve-ToolChains
+  Build ID: 20261221-151539-730527
+  Status: completed
+  Validation: passed
+  Error: null
+  Build mode: full
+  MinGW: GCC 16.2.0 / MinGW-w64 14.0.0 (r3)
+  MSVC toolset: 14.52.37025
+  LLVM/Clang: included and validated
 
-Module              Minimal time    Minimal reported size
-EnCarve-Base        1 min            327 MB
-EnCarve-MSYS2       2.5 min          252 MB
-EnCarve-Python      1 min            75 MB
-EnCarve-ToolChains  2 min            2.10 GB
-EnCarve-DotNet      20 sec           857 MB
+EnCarve-DotNet
+  Build ID: 20261221-152255-811766
+  Status: completed
+  Validation: passed
+  Error: null
+  .NET SDK: 11.0.101
+  Portable NuGet package folders copied: 50
+  Full dependency workflow: completed
 
-All-five Minimal arithmetic totals:
-  Duration: 6 min 50 sec
-  Size: approximately 3.6 GB
+ALL STATUS/MANIFEST ASSERTIONS
+------------------------------
+Ten Build-Status.json records were inspected:
+  - all ten: status=completed
+  - all ten: validation.status=passed
+  - all ten: error=null
 
-Recommended starter set (Base + MSYS2 + Python):
-  Duration: 4 min 30 sec
-  Size: approximately 654 MB
+Ten Build-Manifest.json records were inspected:
+  - all ten: build_status=completed
 
-Full-mode reference figures, unchanged and not rerun in this verification:
-  Base: 15 min / 5.3 GB
-  MSYS2: 29 min / 7.3 GB
-  Python: 25 min / 4.5 GB
-  ToolChains: 25 min / 6.2 GB
-  DotNet: 9 min / 3.6 GB
-  All-five arithmetic total: 103 min / approximately 26.9 GB
+DEPLOYMENT AND APPLICATION EVIDENCE
+----------------------------------
+Both Build-All workflows report successful path-based deployment of all
+five staged modules.
 
-All time and size figures above are approximate measurements carried forward
-from the earlier project record. The supplied manifests do not include
-per-module size measurements. Size totals are arithmetic sums, not measured
-combined deployed footprints.
+Author-provided application evidence:
+  - EvoSim (closed source): tested in the MSYS2 + Python environment.
+  - MicrostructureStudio (open source): tested in the MSVC + .NET environment.
 
-SCOPE AND LIMITATIONS
----------------------
-- Builder completion and validation are directly evidenced by uploaded
-  Build-Status and Build-Manifest JSON records.
-- Runtime versions and executable resolution are evidenced by operator
-  screenshots.
-- Launcher and cross-module integration are operator-confirmed.
-- Sample-code compilation and execution are operator-confirmed.
-- Cached downloads were used. This is not a clean-network or fully offline
-  benchmark.
-- Full-mode reference values are not part of the 20 December 2026 fresh
-  verification.
-- No claim is made that this documentation process independently executed
-  the user's sample programs.
+The Minimal and Full DOCX evidence records each contain five embedded
+screenshots. Application operation is recorded as evidence from the author;
+the documentation process did not independently reproduce the applications.
 
-VERIFICATION BASELINE AND MAINTENANCE
-------------------------------------
-Evidence source revision: 8defbeffbe61c918a72dc7dee0429aadd4825d99
+NETWORK AND CACHE CONDITIONS
+----------------------------
+Author-reported conditions:
+  - No pre-existing EnCarve download cache before the verification runs.
+  - Internet connection approximately 40 Mbps / 5 MB/s.
+  - Minimal was completed before Full on the same machine.
 
-This revision identifies the builder and runtime source state covered by the
-supplied build and integration evidence. Do not record the PDF-generation
-revision here: rebuilding documentation or regenerating the PDF does not
-create a new runtime verification result and must not change this reference.
+Qualification from the logs:
+  - The logs show WinPython release/checksum metadata cache updates.
+  - pip logs contain "Using cached" package output.
+  - Portable MSVC bootstrap is reported as cached.
+  - MSYS2 uses its persistent Build-Output/Cache/MSYS2/pkg directory.
+  - The pinned MSYS2 installer was downloaded in each profile.
 
-If a later repository change modifies a builder, runtime module, build
-configuration, or deployment logic covered by this record, assess the impact
-and repeat the relevant verification before relying on this result.
-Documentation-only changes and PDF regeneration do not, by themselves,
-invalidate the recorded runtime evidence.
+Therefore describe this as a fresh EnCarve build-cache verification as
+reported by the author. Do not claim every possible upstream, metadata,
+pip, bootstrap, or pacman cache was empty.
+
+FULL .NET TRANSIENT DOWNLOAD EVENTS
+-----------------------------------
+The Full .NET log recorded premature-response errors for several NuGet
+package transfers. Restore then completed, package-update passes succeeded,
+50 package folders were copied into the portable cache, validation passed,
+and the module was published successfully. Classify this as a recovered
+transient network issue, not a failed build.
+
+YAZI INVENTORY AUDIT CORRECTION
+-------------------------------
+The Full Base manifest reported yazi.exe missing from the root of _Tools.
+The evidence archive and author's inspection showed:
+  - Actual executable: _Tools/yazi/yazi.exe
+  - Launcher: _Tools/yazi.cmd
+  - Launcher target: "%~dp0yazi\\yazi.exe" %*
+
+The inventory expectation was corrected in:
+  Builders/EnCarve-Base/Build/encarve_build/validator.py
+
+Correction commit:
+  9dfca545cc994dc53e4e03759d99b9c601260e10
+
+The corrected relative path is yazi/yazi.exe. The correction changes the
+inventory audit expectation and does not alter the package definition,
+installation destination, launcher, or runtime payload. It does not
+invalidate the completed 21 December build results.
+
+SOURCE BASELINES
+----------------
+Build source revision:
+  609aca7920c5ea6f66b9b3dbc1961eb60648899a
+
+Subsequent Yazi inventory correction:
+  9dfca545cc994dc53e4e03759d99b9c601260e10
 
 CONCLUSION
 ----------
-PASS: The complete five-module EnCarve Minimal profile built, deployed,
-launched, and was verified by the operator as an integrated working
-development environment.
+PASS: Both five-module profiles, Minimal and Full, completed successfully
+on 21 December 2026. All ten module status records report completed with
+passed validation, and both Build-All orchestrations report successful
+deployment. The Yazi inventory expectation was subsequently corrected
+without changing the completed runtime payloads or build results.

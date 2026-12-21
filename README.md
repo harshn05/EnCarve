@@ -1,4 +1,4 @@
-# EnCarve
+﻿# EnCarve
 
 **Portable · Scientific · Development**
 
@@ -63,7 +63,7 @@ The recommended starter configuration consists of **EnCarve-Base (Minimal) + EnC
 **Start here:**
 
 - [EnCarve First-Run Guide](GETTING-STARTED.md) — step-by-step instructions for building, deploying, launching, and checking the recommended three-module environment.
-- [First-Run Verification Record](tools/docs/FIRST-RUN-VERIFICATION.md) — the 21 December 2026 updated PASS record for the five-module Minimal profile, including the original module-level evidence, the subsequent Build-All orchestration rerun, and evidence limitations.
+- [First-Run Verification Record](tools/docs/FIRST-RUN-VERIFICATION.md) - the canonical 21 December 2026 PASS record covering fresh Minimal and Full builds of all five modules, deployment, application demonstrations, and the subsequent Yazi inventory-audit correction.
 - [EnCarve Command Reference](COMMAND-REFERENCE.md) — builder, deployment, packaging, testing, and documentation commands.
 
 ### Recommended Minimal starter configuration
@@ -107,25 +107,15 @@ For the complete procedure, including deployment checks and troubleshooting, fol
 
 **Prefer a single command?** Run `Build-All.cmd --starter` to build and deploy the recommended Base + MSYS2 + Python Starter Pack. For Full builds, optional packaging, and repeat packaging from existing staging, see the [Build-All Orchestrator reference](COMMAND-REFERENCE.md#build-all-orchestrator).
 
-### Recorded Minimal build measurements
+### Recorded 21 December 2026 verification
 
-The following approximate measurements are recorded for the Minimal builds:
+On 21 December 2026, all five modules completed successfully in both Minimal and Full profiles. The recorded orchestration durations were **12 min 17 sec** for Minimal and **1 hr 16 min 27.322 sec** for Full.
 
-| Module | Approx. build time | Approx. reported size |
-|---|---:|---:|
-| EnCarve-Base | 1 min | 327 MB |
-| EnCarve-MSYS2 | 2.5 min | 252 MB |
-| EnCarve-Python | 1 min | 75 MB |
-| **Recommended starter set** | **4.5 min** | **Approx. 654 MB** |
+The verification was performed against build source commit `609aca7920c5ea6f66b9b3dbc1961eb60648899a`. The author reported a fresh EnCarve build-cache run over an approximately **40 Mbps (5 MB/s)** connection. Cache activity at metadata, pip and bootstrap layers is documented in the verification record.
 
-These totals are arithmetic sums of the individual module measurements. They are not measured combined deployment footprints, download sizes, or guarantees of actual build time.
+The subsequent Yazi inventory-audit correction is recorded separately in commit `9dfca545cc994dc53e4e03759d99b9c601260e10`. It corrects the audit's expected relative path and does not change the completed build results.
 
-The original 20 December 2026 verification documented a successful build and integrated deployment of all five Minimal modules. The 21 December 2026 addendum records a successful rerun of the default `Build-All.cmd` orchestration workflow. The recorded build times and sizes remain approximate module-level figures; their totals are arithmetic sums, not measurements of a combined deployment footprint. The original run used available local caches and does not establish fully offline build capability.
-
-See the [First-Run Verification Record](tools/docs/FIRST-RUN-VERIFICATION.md) for the build IDs, builder validation results, runtime checks, operator-attested sample-program testing, and evidence limitations.
-
----
-
+See the [First-Run Verification Record](tools/docs/FIRST-RUN-VERIFICATION.md) for all ten build IDs, status and manifest results, application evidence, network/cache qualifications, and the Yazi correction.
 ## The Story Behind EnCarve
 
 EnCarve did not begin as a project to build a portable Windows development environment. Its origins go back to my personal development workflow and the practical requirements of my PhD research.
