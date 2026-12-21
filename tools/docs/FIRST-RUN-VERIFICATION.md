@@ -137,25 +137,47 @@ The canonical raw evidence package is the author's 21 December 2026 verification
 - The author's laptop and internet-speed notes.
 
 All ten status files and all ten manifests were inspected for this record. The profile-specific terminal/log documents contain the complete orchestration output and the embedded screenshots.
+## 9. Verification Baseline and Post-Verification Change Audit
 
-## Verification baseline and maintenance
-
-The two verification runs are anchored to build source commit:
+The First-Run Verification evidence is anchored to build source commit:
 
 `609aca7920c5ea6f66b9b3dbc1961eb60648899a`
 
-The subsequent Yazi inventory correction is recorded at:
+This commit represents the source baseline against which the Minimal and Full profiles were built and verified on 21 December 2026.
 
-[`6ba14934fb7734e4da383d5121c56ad59300b583`](https://github.com/harshn05/EnCarve/commit/6ba14934fb7734e4da383d5121c56ad59300b583)
+### Post-Verification Builder Change Audit
 
-and
+To assess whether the original verification results remain applicable to the release, the `Builders` directory was audited against the verification baseline using the following Git commands:
 
-[`9dfca545cc994dc53e4e03759d99b9c601260e10`](https://github.com/harshn05/EnCarve/commit/9dfca545cc994dc53e4e03759d99b9c601260e10)
+```bash
+git log --oneline 609aca7..HEAD -- Builders
+git diff --stat 609aca7..HEAD -- Builders
+git diff --find-renames 609aca7..HEAD -- Builders
+```
 
+The commit history, change summary and cumulative source diff were inspected to identify and assess changes introduced under the `Builders` directory after the verification baseline.
 
-The correction does not change the runtime payload or build assembly. It is therefore documented separately rather than presented as a new build baseline.
+The inspection identified a correction to the Yazi executable path in:
 
-A later change to builders, runtime modules, build configuration, or deployment logic should be assessed for impact and reverified as appropriate. Documentation-only edits and PDF regeneration do not, by themselves, create a new runtime verification result.
+`Builders/EnCarve-Base/Build/encarve_build/validator.py`
+
+The correction aligns the standalone-file inventory entry with the existing packaged directory layout, changing the expected relative path from `yazi.exe` to `yazi/yazi.exe`.
+
+This is a validator inventory-path correction only. It does not modify module build logic, package assembly, installer destinations, runtime payloads or generated module contents.
+
+### Verification Impact Assessment
+
+Based on the inspected changes, no modifications affecting the build and packaging behaviour covered by the original First-Run Verification were identified.
+
+Consequently, the post-verification Builder changes do not invalidate the Minimal or Full verification results obtained against source baseline `609aca7920c5ea6f66b9b3dbc1961eb60648899a`.
+
+**Assessment: The original First-Run Verification results remain applicable and valid for the release. Repeating the complete verification solely because of the identified Yazi validator correction is not necessary.**
+
+### Future Maintenance and Re-Verification
+
+Any subsequent changes to builders, runtime modules, build configuration, package definitions or deployment logic should be assessed for their potential impact on the verified behaviour. Relevant verification should be repeated whenever a change affects, or may affect, previously verified functionality.
+
+Documentation-only edits and PDF regeneration do not, by themselves, constitute changes to the runtime verification baseline.
 
 ## Verification conclusion
 
