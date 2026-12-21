@@ -27,7 +27,7 @@ STANDALONE_FILES = [
     "pandoc.exe", "typst.exe",
     "fd.exe", "fs.exe", "fzf.exe", "hyperfine.exe", "lazygit.exe",
     "nano.exe", "nu.exe", "rg.exe", "tinta.exe", "tokei.exe",
-    "yazi.exe", "7z.exe", "aria2c.exe", "zstd.exe", "cpldd.exe",
+    ""yazi/yazi.exe", "7z.exe", "aria2c.exe", "zstd.exe", "cpldd.exe",
 ]
 
 
