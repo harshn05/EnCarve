@@ -60,6 +60,34 @@ Full manifest highlights:
 
 The Full .NET log records several interrupted NuGet package transfers during restore. The restore subsequently completed, package-update passes succeeded, the portable package cache was populated, validation passed, and the module was published. This is recorded as a recovered transient network issue, not a failed build.
 
+## Module build time and size comparison
+
+The following approximate module-level build times and sizes were recorded for the Minimal and Full profiles during the 21 December 2026 verification.
+
+### Minimal profile
+
+| Module | Approx. build time | Reported size |
+|---|---:|---:|
+| EnCarve-Base | 1 min | 327 MB |
+| EnCarve-MSYS2 | 4 min | 252 MB |
+| EnCarve-Python | 1 min | 75 MB |
+| EnCarve-ToolChains | 5 min | 2.10 GB |
+| EnCarve-DotNet | 1 min | 867 MB |
+| **Sum of rounded module build times** | **12 min** | |
+
+### Full profile
+
+| Module | Approx. build time | Reported size |
+|---|---:|---:|
+| EnCarve-Base | 20 min | 5.3 GB |
+| EnCarve-MSYS2 | 27 min | 7.3 GB |
+| EnCarve-Python | 15 min | 4.5 GB |
+| EnCarve-ToolChains | 7 min | 6.2 GB |
+| EnCarve-DotNet | 7 min | 3.6 GB |
+| **Sum of rounded module build times** | **76 min** | **26.9 GB** |
+
+These are approximate, author-recorded module measurements. Build times are rounded to whole minutes, so their sums are not expected to equal the more precise Build-All orchestration durations shown in the verification summary. The reported sizes are the individual module sizes recorded for each profile. The Full size sum is an arithmetic sum of those module figures, not a separately measured combined deployment footprint or download size.
+
 ## Deployment and application evidence
 
 Both workflow logs report successful path-based deployment of all five staged modules. The generated deployment references the staged payloads directly; it does not copy the complete module payloads into the launcher directory or create directory junctions.
