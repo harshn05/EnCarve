@@ -114,7 +114,8 @@ The validator expected the executable at the root of `_Tools`. The inventory ent
 
 `Builders/EnCarve-Base/Build/encarve_build/validator.py`
 
-**Fix commit:** [`9dfca545cc994dc53e4e03759d99b9c601260e10`](https://github.com/harshn05/EnCarve/commit/9dfca545cc994dc53e4e03759d99b9c601260e10)
+**Fix commit:** 
+The correction was applied in two commits: [`6ba14934fb7734e4da383d5121c56ad59300b583`](https://github.com/harshn05/EnCarve/commit/6ba14934fb7734e4da383d5121c56ad59300b583) (initial path correction, which left an unnecessary quote character in the inventory entry) and [`9dfca545cc994dc53e4e03759d99b9c601260e10`](https://github.com/harshn05/EnCarve/commit/9dfca545cc994dc53e4e03759d99b9c601260e10)(removed the extra quote). The final correction is 9dfca54. Neither commit changes the Yazi package definition, installation destination, launcher, runtime payload, or either completed build.
 
 The correction updates the audit's expected relative path. It does not change the Yazi package definition, installation destination, launcher, runtime payload, or either completed build. It therefore does not invalidate the 21 December verification results. The original Full manifest is retained as evidence of the pre-fix warning. The source correction is recorded separately from the build source baseline.
 
