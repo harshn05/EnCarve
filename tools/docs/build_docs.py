@@ -432,16 +432,19 @@ def stage_documentation(root: Path = REPOSITORY_ROOT, markdown_files: list[Path]
 
 
 def stage_website_assets(root: Path = REPOSITORY_ROOT):
-    """Copy persistent website branding and CSS into the disposable docs tree.
+    """Copy persistent website branding, social preview image and CSS.
 
-    MkDocs resolves theme.logo and theme.favicon relative to docs_dir. Keep
-    their source files under tools/docs/assets so they survive docs/ cleanup.
+    MkDocs resolves theme.logo, theme.favicon and extra_css relative to
+    docs_dir. Keep their source files under tools/docs so they survive docs/
+    cleanup. The Material template override is loaded directly from the
+    configured tools/docs/overrides directory and is not duplicated into docs/.
     """
     source_assets = root / "tools" / "docs" / "assets"
     docs = root / "docs"
     required = {
         source_assets / "EnCarve-icon.png": docs / "assets" / "EnCarve-icon.png",
         source_assets / "favicon.ico": docs / "assets" / "favicon.ico",
+        source_assets / "encarve-evo-sim-social.jpg": docs / "assets" / "encarve-evo-sim-social.jpg",
         root / "tools" / "docs" / "site.css": docs / "stylesheets" / "site.css",
     }
     missing = [source for source in required if not source.is_file()]
@@ -468,7 +471,7 @@ def main():
         return 1
     print(f"Discovered and staged {count} Markdown files with source breadcrumbs and document titles.")
     print(f"Copied {assets} locally referenced assets.")
-    print(f"Staged {website_assets} website branding and stylesheet assets.")
+    print(f"Staged {website_assets} website branding, social preview and stylesheet assets.")
     if config:
         print(f"Prepared explicit MkDocs navigation: {config.name}")
     else:

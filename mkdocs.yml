@@ -16,6 +16,7 @@ theme:
   name: material
   logo: assets/EnCarve-icon.png
   favicon: assets/favicon.ico
+  custom_dir: tools/docs/overrides
   features:
     - navigation.instant
     - navigation.tracking

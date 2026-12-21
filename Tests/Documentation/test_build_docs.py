@@ -85,22 +85,26 @@ class WebsiteAssetStagingTests(unittest.TestCase):
         config = (build_docs.REPOSITORY_ROOT / "mkdocs.yml").read_text(encoding="utf-8")
         self.assertIn("logo: assets/EnCarve-icon.png", config)
         self.assertIn("favicon: assets/favicon.ico", config)
+        self.assertIn("custom_dir: tools/docs/overrides", config)
 
-    def test_stages_logo_favicon_and_css_into_generated_docs_tree(self):
+    def test_stages_logo_favicon_social_preview_and_css_into_generated_docs_tree(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             source_assets = root / "tools" / "docs" / "assets"
             source_assets.mkdir(parents=True)
             (source_assets / "EnCarve-icon.png").write_bytes(b"logo-png")
             (source_assets / "favicon.ico").write_bytes(b"favicon-ico")
+            (source_assets / "encarve-evo-sim-social.jpg").write_bytes(b"social-jpeg")
             css = root / "tools" / "docs" / "site.css"
             css.write_text("body { color: black; }", encoding="utf-8")
 
             copied = build_docs.stage_website_assets(root)
 
-            self.assertEqual(copied, 3)
+            self.assertEqual(copied, 4)
             self.assertEqual((root / "docs" / "assets" / "EnCarve-icon.png").read_bytes(), b"logo-png")
             self.assertEqual((root / "docs" / "assets" / "favicon.ico").read_bytes(), b"favicon-ico")
+            self.assertEqual((root / "docs" / "assets" / "encarve-evo-sim-social.jpg").read_bytes(), b"social-jpeg")
+            self.assertFalse((root / "docs" / "overrides").exists())
             self.assertEqual((root / "docs" / "stylesheets" / "site.css").read_text(encoding="utf-8"), "body { color: black; }")
 
     def test_missing_required_branding_asset_fails_clearly(self):
@@ -109,10 +113,19 @@ class WebsiteAssetStagingTests(unittest.TestCase):
             source_assets = root / "tools" / "docs" / "assets"
             source_assets.mkdir(parents=True)
             (source_assets / "EnCarve-icon.png").write_bytes(b"logo-png")
+            (source_assets / "favicon.ico").write_bytes(b"favicon-ico")
             (root / "tools" / "docs" / "site.css").write_text("body {}", encoding="utf-8")
 
-            with self.assertRaisesRegex(FileNotFoundError, "favicon.ico"):
+            with self.assertRaisesRegex(FileNotFoundError, "encarve-evo-sim-social.jpg"):
                 build_docs.stage_website_assets(root)
+
+    def test_template_exposes_site_wide_large_social_preview_metadata(self):
+        template = (build_docs.REPOSITORY_ROOT / "tools" / "docs" / "overrides" / "main.html").read_text(encoding="utf-8")
+        self.assertIn('{% block extrahead %}', template)
+        self.assertNotIn('page.is_homepage', template)
+        self.assertIn('property="og:image"', template)
+        self.assertIn('name="twitter:card"', template)
+        self.assertIn("encarve-evo-sim-social.jpg", template)
 
 
 class BreadcrumbTests(unittest.TestCase):
