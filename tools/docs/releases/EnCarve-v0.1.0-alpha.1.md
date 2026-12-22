@@ -19,11 +19,11 @@ This initial Alpha release makes the EnCarve source repository and documentation
 ## Highlights
 
 - **Modular architecture:** Five independently maintained modules:
-  - EnCarve-Base
-  - EnCarve-MSYS2
-  - EnCarve-Python
-  - EnCarve-ToolChains
-  - EnCarve-DotNet
+    - EnCarve-Base
+    - EnCarve-MSYS2
+    - EnCarve-Python
+    - EnCarve-ToolChains
+    - EnCarve-DotNet
 
 - **Automated builders:** Dedicated builders for assembling and validating each module.
 
