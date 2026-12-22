@@ -4,12 +4,6 @@ exporter:
     enabled: false
 ---
 
----
-exporter:
-  pdf:
-    enabled: false
----
-
 # EnCarve v0.1.0-alpha.1
 
 **First public Alpha release of EnCarve**
