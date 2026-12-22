@@ -4,43 +4,95 @@ exporter:
     enabled: false
 ---
 
+---
+exporter:
+  pdf:
+    enabled: false
+---
+
 # EnCarve v0.1.0-alpha.1
+
+**First public Alpha release of EnCarve**
 
 **Release date:** 21 December 2026  
 **Release status:** Pre-release  
 **Git tag:** `v0.1.0-alpha.1`
 
-EnCarve `v0.1.0-alpha.1` is the first public alpha release of the EnCarve source repository and its documentation.
+EnCarve is a modular, source-first Windows development environment designed to bring together portable development tools, compilers, language runtimes, terminals, and development workflows under one integrated structure.
 
-## Release highlights
+This initial Alpha release makes the EnCarve source repository and documentation publicly available.
 
-- Introduces the EnCarve modular Windows development environment and its five independently maintained modules: EnCarve-Base, EnCarve-MSYS2, EnCarve-Python, EnCarve-ToolChains, and EnCarve-DotNet.
-- Provides builders that fetch, validate, stage, and assemble upstream components locally.
-- Documents first-run verification for Minimal and Full builds across the five modules.
-- Includes example scientific-computing workflows covering EvoSim and MicrostructureStudio.
-- Publishes the EnCarve documentation website and consolidated technical reference manual.
+## Highlights
 
-## Verification
+- **Modular architecture:** Five independently maintained modules:
+  - EnCarve-Base
+  - EnCarve-MSYS2
+  - EnCarve-Python
+  - EnCarve-ToolChains
+  - EnCarve-DotNet
 
-The first-run verification record documents successful Minimal and Full build validation for all five modules. The recorded validation evidence and its scope are described in the [First-Run Verification](../FIRST-RUN-VERIFICATION.md) chapter.
+- **Automated builders:** Dedicated builders for assembling and validating each module.
 
-The verification record distinguishes the original verification baseline from the later builder audit. Refer to that chapter for the exact commits, build IDs, conditions, and limitations.
+- **Minimal and Full profiles:** Choose between a smaller required-component setup and a more comprehensive development environment.
+
+- **Integrated development workflows:** Windows-native toolchains, MSYS2, Python, .NET, terminal configurations, and supporting development utilities.
+
+- **Portable environment integration:** Environment loaders and configuration scripts connect independently built modules into a unified development workflow.
+
+## First-Run Verification
+
+On 21 December 2026, both Minimal and Full build profiles were successfully verified on Windows x64.
+
+- All five modules completed in each profile.
+- All ten module validation records passed.
+- Both Build-All workflows completed successfully.
+- Path-based deployment was verified.
+- Application-level demonstrations included EvoSim and MicrostructureStudio.
+
+See the [First-Run Verification record](https://harshn05.github.io/EnCarve/tools/docs/FIRST-RUN-VERIFICATION/) for the detailed results and evidence.
+
+## Distribution
+
+This is a **source-and-documentation release**.
+
+- Source code and builder scripts are available in this repository.
+- Documentation is available on the EnCarve website.
+- No prebuilt runtime modules, runtime archives, or ISO images are distributed with this release.
+- Users build the required modules locally using the provided builders.
+
+Project-owned helper executables included in the repository are not prebuilt EnCarve runtime distributions.
+
+Third-party components obtained by the builders remain subject to their respective upstream licenses and terms.
 
 ## Documentation
 
-- [EnCarve Documentation Website](https://harshn05.github.io/EnCarve/)
-- [Consolidated Documentation PDF](https://harshn05.github.io/EnCarve/pdf/EnCarve-Documentation.pdf)
-- [First-Run Verification](../FIRST-RUN-VERIFICATION.md)
-- [Release errata](../errata/EnCarve-Documentation-Erratum_v0.1.0-alpha.1.md)
+- [EnCarve Documentation](https://harshn05.github.io/EnCarve/)
+- [Technical Overview](https://harshn05.github.io/EnCarve/tools/docs/EnCarve-Technical-Overview/)
+- [First-Run Verification](https://harshn05.github.io/EnCarve/tools/docs/FIRST-RUN-VERIFICATION/)
+- [Consolidated Documentation PDF](https://github.com/harshn05/EnCarve/releases/download/v0.1.0-alpha.1/EnCarve-Documentation_v0.1.0-alpha.1.pdf)
+- [GitHub Repository](https://github.com/harshn05/EnCarve)
 
-## GitHub release
+## Documentation Erratum
 
-[EnCarve v0.1.0-alpha.1 on GitHub](https://github.com/harshn05/EnCarve/releases/tag/v0.1.0-alpha.1)
+Following publication, a documentation error was identified in the released reference PDF.
 
-## Distribution model
+The full audit target revision in the First-Run Verification chapter contains one extra character. The abbreviated revision is correct, and the error does not affect the recorded verification results or underlying build evidence.
 
-EnCarve is built locally from the source repository. This release does not provide prebuilt runtime module bundles, runtime archives, ISO images, or installer binaries as public runtime downloads. The builders retrieve and validate upstream components and assemble the local environment.
+The original release PDF is intentionally preserved. A separate erratum document provides the exact correction, impact assessment, and verification instructions.
 
-## Known documentation correction
+- [Read the Documentation Erratum](https://harshn05.github.io/EnCarve/tools/docs/errata/EnCarve-Documentation-Erratum_v0.1.0-alpha.1/)
+- [Download the Erratum PDF](https://github.com/harshn05/EnCarve/releases/download/v0.1.0-alpha.1/EnCarve-Documentation-Erratum_v0.1.0-alpha.1.pdf)
 
-A documentation erratum records an extra character in the full audit target revision printed in the released PDF. The abbreviated revision is correct, and the correction does not affect the recorded verification results. See [EnCarve Documentation Erratum: v0.1.0-alpha.1](../errata/EnCarve-Documentation-Erratum_v0.1.0-alpha.1.md) for the exact correction and impact assessment.
+## Alpha Status
+
+EnCarve is at an early stage of development. This release establishes the initial public source baseline and documents the verified build workflows.
+
+Expect ongoing development, refinements, compatibility improvements, and changes to module configuration and tooling.
+
+Feedback, bug reports, and contributions are welcome.
+
+---
+
+**License:** MIT
+
+**Version:** `v0.1.0-alpha.1`
