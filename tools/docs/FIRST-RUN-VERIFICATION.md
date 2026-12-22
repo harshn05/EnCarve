@@ -154,7 +154,7 @@ git log --oneline 609aca7..HEAD -- Builders
 git diff --stat 609aca7..HEAD -- Builders
 git diff --find-renames 609aca7..HEAD -- Builders
 ```
-**Audit target revision (HEAD at the time of audit):** `29ebb952f281b01a607ae65a3e170d311ac19b71d`
+**Audit target revision (HEAD at the time of audit):** `29ebb95f281b01a607ae65a3e170d311ac19b71d`
 
 The commit history, change summary and cumulative source diff were inspected to identify and assess changes introduced under `Builders` after the verification baseline.
 
