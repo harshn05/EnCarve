@@ -18,6 +18,10 @@ Set `defaults.ordering` to `auto`, `manual`, or `mixed`. Manual mode requires ev
 
 When explicit navigation is requested, the build creates the temporary `mkdocs.generated.yml` configuration. It is generated output and must not be edited or committed. With auto ordering, the normal `mkdocs.yml` is used.
 
+## Releases and errata
+
+Version-specific release information and formal documentation corrections are maintained as repository Markdown under `tools/docs/releases/` and `tools/docs/errata/`. Both collections are included in the explicit navigation manifest, so they appear as separate top-level sections on the documentation website. Both page types are excluded from the consolidated reference PDF using the MkDocs Exporter per-page PDF configuration. Add each new release or erratum as a separate Markdown file and register it in `tools/docs/docs-order.yml`; do not overwrite earlier records. Release pages link to the corresponding GitHub release, while errata pages identify the affected artifact, exact correction, impact, and verification method.
+
 ## Local preview
 
 ```cmd

@@ -128,6 +128,32 @@ class WebsiteAssetStagingTests(unittest.TestCase):
         self.assertIn("encarve-evo-sim-social.jpg", template)
 
 
+class ReleaseAndErrataDocumentationTests(unittest.TestCase):
+    def test_release_and_errata_pages_are_present_and_in_manual_navigation(self):
+        root = build_docs.REPOSITORY_ROOT
+        release = root / "tools" / "docs" / "releases" / "EnCarve-v0.1.0-alpha.1.md"
+        erratum = root / "tools" / "docs" / "errata" / "EnCarve-Documentation-Erratum_v0.1.0-alpha.1.md"
+        manifest = (root / "tools" / "docs" / "docs-order.yml").read_text(encoding="utf-8")
+
+        self.assertTrue(release.is_file())
+        self.assertTrue(erratum.is_file())
+        self.assertIn('title: "Part VII | Releases and Errata"', manifest)
+        self.assertIn('source: tools/docs/releases/EnCarve-v0.1.0-alpha.1.md', manifest)
+        self.assertIn('source: tools/docs/errata/EnCarve-Documentation-Erratum_v0.1.0-alpha.1.md', manifest)
+
+    def test_erratum_records_exact_correction_and_impact(self):
+        path = build_docs.REPOSITORY_ROOT / "tools" / "docs" / "errata" / "EnCarve-Documentation-Erratum_v0.1.0-alpha.1.md"
+        content = path.read_text(encoding="utf-8")
+        incorrect = "29ebb952f281b01a607ae65a3e170d311ac19b71d"
+        corrected = "29ebb95f281b01a607ae65a3e170d311ac19b71d"
+        self.assertIn(incorrect, content)
+        self.assertIn(corrected, content)
+        self.assertEqual(len(incorrect), 41)
+        self.assertEqual(len(corrected), 40)
+        self.assertIn("Impact on verification results: None.", content)
+        self.assertIn("a933366", content)
+
+
 class BreadcrumbTests(unittest.TestCase):
     def test_builder_and_runtime_with_same_module_name_are_distinguished(self):
         with tempfile.TemporaryDirectory() as temporary:

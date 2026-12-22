@@ -84,3 +84,10 @@ sections:
       - title: "Documentation Site and PDF Pipeline"
         source: tools/docs/README.md
       - source: EnCarveLauncherBuilder/README.md
+
+  - title: "Part VII | Releases and Errata"
+    children:
+      - title: "Releases"
+        source: tools/docs/releases/EnCarve-v0.1.0-alpha.1.md
+      - title: "Errata"
+        source: tools/docs/errata/EnCarve-Documentation-Erratum_v0.1.0-alpha.1.md
