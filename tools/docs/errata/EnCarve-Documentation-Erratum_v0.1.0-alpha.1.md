@@ -68,6 +68,12 @@ The documentation PDF attached to release `v0.1.0-alpha.1` is intentionally left
 
 This erratum is the formal correction for the released PDF. The corrected value will be incorporated into subsequent releases of the EnCarve documentation.
 
+## Fixed in the Main Branch
+
+The documentation source has been corrected in the `main` branch.
+
+**Fix commit:** [80fb9d400e7b50fd131fc9bd4600aa8f67577d26](https://github.com/harshn05/EnCarve/commit/80fb9d400e7b50fd131fc9bd4600aa8f67577d26)
+
 ---
 
 **EnCarve Project**  
