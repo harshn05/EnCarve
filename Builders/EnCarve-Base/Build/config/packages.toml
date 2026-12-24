@@ -191,13 +191,13 @@ notes = "Official SWIG for Windows 4.5.1 ZIP from SourceForge."
 enabled = true
 required = false
 source_type = "direct"
-source = "https://gitlab.com/api/v4/projects/4207231/packages/generic/graphviz-releases/16.1.1/windows_10_cmake_Release_Graphviz-16.1.1-win64.zip"
+source = "https://gitlab.com/api/v4/projects/4207231/packages/generic/graphviz-releases/16.1.2/windows_10_cmake_Release_Graphviz-16.1.2-win64.zip"
 asset_pattern = ""
 install_type = "program_folder"
 destination = "_Tools/graphviz"
 executable = "dot.exe"
 strip_root = true
-notes = "Graphviz 16.1.1 Windows x64 CMake Release ZIP. Full package tree is preserved, including bin and bundled runtime DLLs."
+notes = "Graphviz 16.1.2 Windows x64 CMake Release ZIP. Full package tree is preserved, including bin and bundled runtime DLLs."
 
 [packages.cppcheck]
 enabled = true
