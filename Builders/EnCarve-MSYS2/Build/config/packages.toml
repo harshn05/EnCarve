@@ -1,8 +1,7 @@
 [installer]
-# Pinned official MSYS2 Base SFX release.
-version = "20261120"
-url = "https://repo.msys2.org/distrib/x86_64/msys2-base-x86_64-20261120.sfx.exe"
-filename = "msys2-base-x86_64-20261120.sfx.exe"
+version = "20261216"
+url = "https://repo.msys2.org/distrib/x86_64/msys2-base-x86_64-20261216.sfx.exe"
+filename = "msys2-base-x86_64-20261216.sfx.exe"
 
 [build]
 # MSYS2 recommends a full update. Core updates can terminate their shell,
